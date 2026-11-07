@@ -60,19 +60,19 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Autonomy (A):  The risk level of an agent's attempted action, measured on a scale of 0-100.  Higher values indicate greater potential impact.
+Autonomy (A):  See "Action Risk (A)" in {{KTP-CORE}}.
 
 Capability Attenuation:  The enforcement mechanism that applies physical constraints to agents based on environmental conditions and action risk.  Also known as Digital Gravity.
 
-Environmental Stability (E):  The environment's current capacity to absorb risk, derived from Context Signal measurements. E = E_base × (1 - R).
+Environmental Stability (E):  See "Effective Trust Score (E_trust)" in {{KTP-CORE}}.
 
-E_base:  Base trust level derived from agent's Proof of Resilience and trajectory history.
+E_base:  See "Base Trust (E_base)" in {{KTP-CORE}}.
 
 Gravity Well:  A region of increased constraint around high-risk actions or degraded environmental conditions.
 
 Latency Injection:  The deliberate introduction of delay into agent operations as a constraint mechanism.
 
-Risk Factor (R):  Environmental risk derived from Context Signal measurements, ranging from 0.0 (minimal risk) to 1.0 (maximum risk).
+Risk Factor (R):  See {{KTP-CORE}}.
 
 Time Dilation:  The apparent slowing of agent-experienced time relative to wall-clock time, achieved through latency injection and processing delays.
 

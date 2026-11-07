@@ -94,13 +94,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Blue Zone: A network segment where KTP is fully enforced, including all seven Constitutional Laws.
+Blue Zone: A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-ZONES sets. The Wild enforces no KTP and is not a Blue Zone.
 
 Class Step: A boundary across which a Ring's Enforcement Class is strictly harder than its Enclosure's.
 
-Cyan Zone: A network segment with partial KTP enforcement, typically excluding some advanced features.
+Cyan Zone: See "Blue Zone".
 
-Deep Blue Zone: A network segment with maximum KTP enforcement, requiring high agent mass and full trajectory verification.
+Deep Blue Zone: See "Blue Zone".
 
 Depth: A ring's depth is its number of enclosures; an outermost ring has depth 0. Deployment depth is the greatest ring depth in the deployment.
 
@@ -114,7 +114,7 @@ Exit Attestation: A signed statement from a zone's Trust Oracle attesting to an 
 
 Federation: A trust relationship between zones that allows portable trust and cross-zone attestations.
 
-Green Zone: A network segment with minimal KTP enforcement, primarily passthrough Trust Proof validation.
+Green Zone: See "Blue Zone".
 
 Ingress: The process of entering a zone, including Trust Proof validation and mass verification.
 
@@ -169,7 +169,7 @@ Deep Blue Zones provide maximum structural enforcement. They are designed for cr
 
 Requirements:
 
-1. Full KTP enforcement (all seven Constitutional Laws)
+1. Full KTP enforcement
 2. Minimum agent mass: E_base >= 70
 3. Full trajectory chain verification
 4. Guarantor lineage required (generation 7+)
@@ -201,7 +201,7 @@ Blue Zones provide full KTP enforcement suitable for enterprise and regulated in
 
 Requirements:
 
-1. Full KTP enforcement (all seven Constitutional Laws)
+1. Full KTP enforcement
 2. Minimum agent mass: E_base >= 50
 3. Trajectory chain verification (sampling)
 4. Independent or Guarantor lineage (generation 3+)

@@ -727,6 +727,77 @@ or what an adjudication token binds.
 Five MUST-bearing sentences enter L11, so this requires a MAJOR release under
 `VERSIONING.md`. It remains unreleased; published tags are unchanged.
 
+
+### Definitions: one home per term
+
+**Finding:** a term defined in more than one document was defined more than
+once, and the copies had drifted. Core's Silent Veto denied an action when
+A > E_trust and Enforce's when A > E; Attenuation derived E_base from Proof of
+Resilience and trajectory history, Core from Proof of Resilience and lineage;
+Audit's Attestation was issued by the Trust Oracle after a successful
+transaction, while Oracle's confirmed some fact about an agent or transaction.
+Attenuation headed its entries for A and E with the law's plain glosses,
+"Autonomy" and "Environmental Stability". Lineage named one agent's history
+while the governance, composition and repair texts used it for the group a
+rule binds. Trajectory, Risk Factors, Sponsorship, Mass, Context Signals, the
+Kinetic Envelope and four of the five Trust Tiers had no Terminology entry in
+any specification. The release proposal published the rules and the
+directions (#182 §2); the definitions are the maintainer's.
+
+- Each term below is defined once, in the Terminology section of its home.
+  Every other entry for it is a one-line pointer to that home and defines
+  nothing.
+  - KTP-CORE: Base Trust (E_base), Action Risk (A), Effective Trust Score
+    (E_trust), Trajectory, Risk Factors, Soul (Sovereignty Veto), Soul Veto,
+    Mass, Context Signals, Kinetic Envelope, External Root and Person.
+  - KTP-ENFORCE: Trust Tier, Silent Veto, and the five tiers: Admin Mode,
+    Operator Mode, Analyst Mode, Observer Mode and Hibernation.
+  - KTP-IDENTITY: Proof of Resilience, Lineage and Sponsorship.
+  - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
+    System.
+- The pointers: in Core, Blue Zone, Lineage, Proof of Resilience, Silent
+  Veto, Sponsorship Bond and Trust Tier; in Enforce, Action Risk (A),
+  Effective Trust Score (E_trust), Hibernation Mode and Soul Veto; in
+  Attenuation, Autonomy (A), Environmental Stability (E), E_base and Risk
+  Factor (R); in Identity, Trajectory Chain; in Audit, Attestation; in Zones,
+  Cyan Zone, Deep Blue Zone and Green Zone; in Migration, Green Zone and
+  Legacy System. "Autonomy" and "environmental stability" stay the law's
+  plain glosses and head no definition.
+- The fifth tier is Hibernation, as the threshold table, the Trust Tier list
+  and SN-004 name it.
+- Blue Zone is one generic head: a zone in which KTP is enforced at a
+  declared Enforcement Class, Green, Cyan, Blue or Deep Blue, each with the
+  requirements of its section of KTP-ZONES. The Wild enforces no KTP and is
+  not a Blue Zone.
+- The Risk Factors are five weighted inputs and the Soul veto, the count
+  #164 set, carried on the wire under `context`. Soul is never a weighted
+  input, and the criticality of the moment is a demand-side input that
+  raises `A` (L14). The count departs from #182 §2.1's "six weighted inputs"
+  and "no wire change", which predate #164.
+- The Soul Veto has one home, in Core beside Soul. Its entry names a declared
+  framework that cannot answer, which KTP-SENSORS already resolves to the
+  veto.
+- Lineage carries both senses: a line of agents linked by sponsorship
+  descent with each agent's stage in it, and the party a rule binds. A person
+  has no lineage.
+- Three requirements change with the vocabulary (#182 §2.3). KTP-PRIVACY's
+  PBD-001 cites the DECISIONS.md process where it named a Privacy Working
+  Group, and a new purpose no longer requires Technical Committee approval.
+  Neither body was ever constituted; KTP-PROBLEMS keeps both as history.
+  "Constitutional Laws" is HISTORICAL: the Deep Blue and Blue class profiles
+  require full KTP enforcement, and the parenthetical "all seven
+  Constitutional Laws" is struck.
+- `constitution.txt`, Article IV: Section 1 read A > E_trust and said the
+  veto "generates no appeal". It now reads A > E, and a correctly evaluated
+  veto cannot be overridden while explanation, review and factual correction
+  remain available. The Article table reads "Denial without override".
+- `glossary.md` follows the homes. Each entry with a home carries that
+  home's definition and names the home, and E_base, E_trust, R and Soul take
+  their heads' full names.
+
+Class: Vocabulary, through the release decision (#182); this entry rides it.
+No MUST is added and nothing on the wire changes. The old-to-new mapping is
+in MIGRATION.md.
 ### R is defined once; Risk Domains are an informative technique
 
 **Finding:** Sensors Section 2.3 and Core Section 5.2.1 defined the Risk

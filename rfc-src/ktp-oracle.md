@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Trust Oracle Specification"
 abbrev: "KTP-ORACLE"
-date: 2026-10-28
+date: 2026-11-07
 category: exp
 ipr: trust200902
 
@@ -63,7 +63,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Attestation: A signed statement by the Oracle confirming some fact about an agent or transaction.
+Attestation: A signed statement of a fact about a subject, an act or a crossing, made by a party that witnessed it. Each attestation type in this set states its own issuer and condition.
 
 Consensus: Agreement among multiple Oracle nodes on trust state.
 

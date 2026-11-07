@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Legacy Integration Specification"
 abbrev: "KTP-LEGACY"
-date: 2026-10-14
+date: 2026-11-07
 category: exp
 ipr: trust200902
 
@@ -59,7 +59,7 @@ Credential Translation:  Converting legacy credentials to KTP Trust Proofs or vi
 
 Hybrid Agent:  An agent that can operate in both KTP and legacy contexts.
 
-Legacy System:  Any authentication/authorization system predating KTP.
+Legacy System:  An authentication or authorization system in use before this deployment adopted KTP, such as OAuth, SAML or API keys.
 
 Migration Path:  A defined sequence for transitioning from legacy to KTP-native.
 

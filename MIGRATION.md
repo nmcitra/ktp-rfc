@@ -1051,3 +1051,34 @@ half_life`, so an Extended Trust Proof's e_trust halves every half-life. One
 coded to the text of v1.0.0 through v2.1.0, `ln(0.5) / half_life`, raised
 e_trust with time out of contact; its curve now falls. The linear and step
 curves are unchanged. No wire change.
+
+**Unreleased definitions migration (#182 §2):** Nothing on the wire changes.
+A document that cites a KTP term cites its home, the one Terminology entry
+that defines it, as the table below names it; an entry for the same term in
+any other document is a pointer and defines nothing. Read "autonomy" and
+"environmental stability" as the plain glosses of A ≤ E, never as the names
+of A and E. Count the Risk Factors as five weighted inputs and the Soul veto.
+Read a Green, Cyan, Blue or Deep Blue Zone as a Blue Zone at that Enforcement
+Class, with the requirements its section of KTP-ZONES sets. A change to the
+specification that affects privacy goes through the process in DECISIONS.md;
+there is no Privacy Working Group or Technical Committee to approve it.
+
+| v2.1.0 | 3.0.0 |
+|---|---|
+| Hibernation Mode, Enforce's head for the fifth tier | Hibernation (KTP-ENFORCE); "Hibernation Mode" points to it |
+| Blue Zone: "a network segment where KTP is fully enforced, including all seven Constitutional Laws" (Zones); "a network segment where KTP is enforced" (Core) | Blue Zone (KTP-ZONES): a zone in which KTP is enforced at a declared Enforcement Class |
+| Green Zone, Cyan Zone, Deep Blue Zone, each its own head (Zones; Green Zone also in Migration) | a Blue Zone at that Enforcement Class, with the requirements of its section of KTP-ZONES; each old head points to Blue Zone |
+| Constitutional Laws ("all seven", in the Deep Blue and Blue requirements) | the class profile; HISTORICAL |
+| Autonomy (A), Attenuation's head | Action Risk (A) (KTP-CORE); "autonomy" stays the law's plain gloss |
+| Environmental Stability (E), Attenuation's head | Effective Trust Score (E_trust) (KTP-CORE); "environmental stability" stays the law's plain gloss |
+| E_base, Attenuation's head | Base Trust (E_base) (KTP-CORE) |
+| "seven inputs"; Soul as "the seventh named measurement" | the Risk Factors (KTP-CORE): five weighted inputs and the Soul veto; Soul is never weighted |
+| Lineage: one agent's evolutionary history, Sponsored → Independent → Guarantor | Lineage (KTP-IDENTITY): a line of agents linked by sponsorship descent, each agent's stage in it, and the party a rule binds |
+| Proof of Resilience: an agent's successful transactions, weighted by the friction encountered | Proof of Resilience (KTP-IDENTITY): a subject's successful acts, each weighted by the friction under which it was made |
+| Attestation: issued by the Trust Oracle after a successful transaction (Audit), or confirming some fact about an agent or transaction (Oracle) | Attestation (KTP-ORACLE): a signed statement of a fact about a subject, an act or a crossing, by a party that witnessed it |
+| Legacy System: "predating KTP" (Legacy); "operating before KTP adoption" (Migration) | Legacy System (KTP-LEGACY): in use before this deployment adopted KTP |
+| Silent Veto: denial when A > E_trust (Core; Enforce adds "without human intervention or appeal"); "generates no appeal" (constitution, Article IV) | Silent Veto (KTP-ENFORCE): denial when A > E, for any subject; a correctly evaluated veto cannot be overridden, and explanation, review and factual correction remain available |
+| Soul Veto: denial when sovereignty constraints are violated (Core, Enforce) | Soul Veto (KTP-CORE): the denial when a declared framework finds a constraint violated or cannot answer, as KTP-SENSORS already required; Enforce's entry points to it |
+| Action Risk (A), Effective Trust Score (E_trust), Risk Factor (R), Trust Tier, Trajectory Chain and Sponsorship Bond, each defined in two documents | one definition each: Trust Tier in KTP-ENFORCE, Sponsorship Bond in KTP-IDENTITY, the rest in KTP-CORE; the other entry points to it |
+| Privacy Working Group reviews all changes (PBD-001); Technical Committee approval of a new purpose | the DECISIONS.md process; neither body was ever constituted |
+| no entry | Terminology entries for Trajectory, Risk Factors, Sponsorship, Mass, Context Signals, Kinetic Envelope, Admin Mode, Operator Mode, Analyst Mode and Observer Mode |

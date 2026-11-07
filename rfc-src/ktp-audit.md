@@ -75,7 +75,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Attestation: A cryptographically signed statement about an agent's behavior, issued by the Trust Oracle after successful transaction.
+Attestation: See {{KTP-ORACLE}}.
 
 Decision Geometry: The portable deterministic evaluation record defined by specifications/decision-geometry.md; distinct from Flight Recorder storage, a Trajectory Chain record, and execution outcome.
 

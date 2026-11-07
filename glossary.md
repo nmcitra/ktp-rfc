@@ -2,13 +2,13 @@
 
 **A ≤ E** — The Zeroth Law. Autonomy cannot exceed environmental stability.
 
-**Blue Zone** — A network segment where KTP is enforced. Defined in KTP-Zones, with the zone types from Deep Blue to Wild.
+**Base Trust (E_base)** — A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage, and a person's trajectory is the ledger of acts the person signed under this protocol (KTP-Core Section 5.1). It is one zone's measure of its subject, never a general score for a person. Defined in KTP-Core.
 
-**Context Tensor** — Retired at v2.0.0. Split into Context Signals (the measurement catalogue, `catalog/`) and the Risk Factors (six weighted inputs plus the Soul veto). See KTP-Core Section 6.
+**Blue Zone** — A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-Zones sets. The Wild enforces no KTP and is not a Blue Zone. Defined in KTP-Zones.
 
-**E_base** — Intrinsic capability of an agent, earned through trajectory.
+**Context Tensor** — Retired at v2.0.0. Split into Context Signals (the measurement catalogue, `catalog/`) and the Risk Factors (five weighted inputs plus the Soul veto). See KTP-Core Section 6.
 
-**E_trust** — Effective capability after environmental risk is applied.
+**Effective Trust Score (E_trust)** — The standing of the subject-environment relationship at the moment of the act, measured by the zone the subject is in and calculated as E_base × (1 - R). It supplies E for that subject's capacity check; for a person, operation eligibility and operational capacity remain separate requirements under KTP-Human. Trust Score is its short form. Defined in KTP-Core.
 
 **Genesis Problem** — The bootstrap challenge: how does a new agent earn trust?
 
@@ -18,20 +18,20 @@
 
 **Independent** — Lineage stage 2. The sponsorship bond has closed; the agent's standing is its own, and the sponsor's residual liability remains.
 
-**Lineage** — The lifecycle of trust: Sponsored → Independent → Guarantor.
+**Lineage** — A line of agents linked by sponsorship descent, and each agent's stage in it: Sponsored while its sponsor's bond tethers it, Independent after tether release, and Guarantor once its intrinsic E_base reaches 80. A lineage is also the party a rule binds (KTP-Governance) and the scope over which Ancestral Authority and Ancestral Liability run. A person has no lineage. Defined in KTP-Identity.
 
 **Onyx Recorder** — The flight recorder of the Blue Net. Captures decision geometry.
 
-**R (Risk Factor)** — Environmental friction, between 0 and 1.
+**Risk Factor (R)** — A normalized value (0-1) representing aggregated environmental stress. Derived from Context Signals. Defined in KTP-Core.
 
-**Silent Veto** — Automatic denial when A exceeds E.
+**Silent Veto** — The automatic denial of an action when A > E, executed without requiring human intervention, for any subject of this specification. A correctly evaluated veto cannot be overridden; explanation, review, and factual correction remain available. For a person, operation eligibility and operational capacity remain separate requirements beside standing, under the reviewed adapter. Defined in KTP-Enforce.
 
-**Soul** — The seventh dimension. Binary. Sacred boundaries that cannot be overridden.
+**Soul (Sovereignty Veto)** — The named measurement of the ethical, legal and spiritual constraints of data or location, queried from the sovereignty frameworks a deployment declares. It is a binary veto evaluated before aggregation and never a weighted input to the Risk Factor. Defined in KTP-Core.
 
 **Sponsored** — Lineage stage 1. A new agent operating under a live sponsorship bond.
 
-**Sponsorship** — Staking your trust on a new agent. Liability, not recommendation.
+**Sponsorship** — Liability, not recommendation: a sponsor stakes part of its own standing on an agent through a Sponsorship Bond and is penalized if the sponsored agent misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-Federation Section 5.4). Defined in KTP-Identity.
 
-**Trajectory** — Identity as motion. The shape of how you've moved through the world.
+**Trajectory** — A subject's ledger of acts under this protocol: its transactions for a software agent, the acts the person signed for a person. The Trajectory Chain is its cryptographically linked form, and a trajectory record is one signed entry in it (specifications/trajectory-signatures.md). Defined in KTP-Core.
 
 **Trust Equation** — E_trust = E_base × (1 - R)

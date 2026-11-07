@@ -94,15 +94,25 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a requested action, independent of who is requesting it.
+Action Risk (A): See {{KTP-CORE}}.
 
 Adaptive Dormancy: The progressive reduction of agent capabilities as environmental conditions degrade, allowing agents to "hibernate" rather than fail completely.
 
+Admin Mode: The highest Trust Tier, at E_trust 85 or above: full infrastructure control, available only in zones whose Mass Ceiling is at least 95.
+
+Analyst Mode: The Trust Tier from E_trust 58 to below 72: data queries and read-only operations.
+
 Capability Matrix: A mapping of Trust Tiers to permitted action classes, defining what each tier is allowed to do.
 
-Effective Trust Score (E_trust): The current Trust Score after environmental deflation, used to determine the subject's Trust Tier.
+Effective Trust Score (E_trust): See {{KTP-CORE}}.
 
-Hibernation Mode: The most restrictive operational state, where an agent awaits recovery and may emit a heartbeat only when that action is independently authorized under the requirements below.
+Hibernation: The lowest Trust Tier, below E_trust 22: the subject awaits recovery and may emit a heartbeat only when that action is independently authorized.
+
+Hibernation Mode: See "Hibernation".
+
+Observer Mode: The Trust Tier from E_trust 22 to below 58: logging, monitoring and heartbeat.
+
+Operator Mode: The Trust Tier from E_trust 72 to below 85: service management and configuration changes.
 
 Policy Decision Point (PDP): The logical component that evaluates Trust Proofs and makes authorization decisions. In KTP, this is typically the Trust Oracle or a local cache.
 
@@ -110,7 +120,7 @@ Policy Enforcement Point (PEP): A component that intercepts agent requests and e
 
 Silent Veto: The automatic denial of an action when A > E, executed without requiring human intervention, for any subject of this specification. A correctly evaluated veto cannot be overridden; explanation, review, and factual correction remain available. For a person, operation eligibility and operational capacity remain separate requirements beside standing, under the reviewed adapter.
 
-Soul Veto: The automatic denial of an action when sovereignty constraints are violated (S = 1), taking precedence over Trust Score evaluation.
+Soul Veto: See {{KTP-CORE}}.
 
 Trust Tier: A capability level (Admin Mode, Operator Mode, Analyst Mode, Observer Mode, Hibernation) determined by E_trust thresholds, for any subject of this specification. Operation eligibility and operational capacity are separate requirements beside it, not tiers.
 

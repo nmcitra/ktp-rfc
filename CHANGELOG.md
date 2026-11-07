@@ -749,17 +749,19 @@ directions (#182 §2); the definitions are the maintainer's.
   nothing.
   - KTP-CORE: Base Trust (E_base), Action Risk (A), Effective Trust Score
     (E_trust), Trajectory, Risk Factors, Soul (Sovereignty Veto), Soul Veto,
-    Mass, Context Signals, Kinetic Envelope, External Root and Person.
-  - KTP-ENFORCE: Trust Tier, Silent Veto, and the five tiers: Admin Mode,
-    Operator Mode, Analyst Mode, Observer Mode and Hibernation.
+    Mass, Context Signals, Kinetic Envelope, External Root, Person and the
+    Zeroth Law.
+  - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, and the five
+    tiers: Admin Mode, Operator Mode, Analyst Mode, Observer Mode and
+    Hibernation.
   - KTP-IDENTITY: Proof of Resilience, Lineage and Sponsorship.
   - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
     System.
-- The pointers: in Core, Blue Zone, Lineage, Proof of Resilience, Silent
-  Veto, Sponsorship Bond and Trust Tier; in Enforce, Action Risk (A),
+- The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Proof of
+  Resilience, Silent Veto, Sponsorship Bond and Trust Tier; in Enforce, Action Risk (A),
   Effective Trust Score (E_trust), Hibernation Mode and Soul Veto; in
-  Attenuation, Autonomy (A), Environmental Stability (E), E_base and Risk
-  Factor (R); in Identity, Trajectory Chain; in Audit, Attestation; in Zones,
+  Attenuation, Autonomy (A), Environmental Stability (E), E_base, Risk
+  Factor (R) and Zeroth Law; in Identity, Trajectory Chain; in Audit, Attestation; in Zones,
   Cyan Zone, Deep Blue Zone and Green Zone; in Migration, Green Zone and
   Legacy System. "Autonomy" and "environmental stability" stay the law's
   plain glosses and head no definition.

@@ -76,7 +76,7 @@ Risk Factor (R):  See {{KTP-CORE}}.
 
 Time Dilation:  The apparent slowing of agent-experienced time relative to wall-clock time, achieved through latency injection and processing delays.
 
-Zeroth Law:  The fundamental constraint A ≤ E that governs all KTP operations.
+Zeroth Law:  See {{KTP-CORE}}.
 
 # The Zeroth Law
 

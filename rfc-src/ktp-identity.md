@@ -115,7 +115,7 @@ Lineage: A line of agents linked by sponsorship descent, and each agent's stage 
 
 Proof of Resilience: A ledger of attestations of a subject's successful acts, each weighted by the friction under which it was made; a calm act enters at the weight calm earns. It is the primary input to E_base.
 
-Sponsorship: Liability, not recommendation: a sponsor stakes part of its own standing on an agent through a Sponsorship Bond and is penalized if the sponsored agent misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-FEDERATION Section 5.4).
+Sponsorship: Liability, not recommendation: a sponsor stakes part of its own standing on an agent through a Sponsorship Bond and is penalized if the sponsored agent misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-FEDERATION Section 5.4 (Cross-Zone Sponsorship)).
 
 Sponsorship Bond: A cryptographic commitment in which a sponsor stakes a portion of the sponsor's own E_base on behalf of a new agent or a new person; the sponsor of a person is a person. The sponsor is penalized if the sponsored subject misbehaves.
 

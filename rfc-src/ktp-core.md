@@ -126,7 +126,7 @@ This section defines terms used throughout this specification.
 
 Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a requested action, independent of who is requesting it. Higher values indicate more dangerous actions (e.g., "read public data" = 10, "delete database" = 85). Declared moment criticality raises it (L14).
 
-Adaptive Dormancy: The progressive reduction of agent capabilities as environmental conditions degrade. Agents "hibernate" rather than fail.
+Adaptive Dormancy: See {{KTP-ENFORCE}}.
 
 Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage, and a person's trajectory is the ledger of acts the person signed under this protocol (Section 5.1). It is one zone's measure of its subject, never a general score for a person.
 
@@ -180,7 +180,7 @@ Sponsorship Bond: See {{KTP-IDENTITY}}.
 
 Trajectory: A subject's ledger of acts under this protocol: its transactions for a software agent, the acts the person signed for a person. The Trajectory Chain is its cryptographically linked form, and a trajectory record is one signed entry in it (specifications/trajectory-signatures.md).
 
-Trajectory Chain: A cryptographically linked chain of agent transactions, where each link includes agent signature, environment attestation, and previous state hash. See {{KTP-IDENTITY}}.
+Trajectory Chain: A cryptographically linked chain of agent transactions, where each link includes agent signature, environment attestation, and previous state hash.
 
 Trust Leash: The metaphorical constraint on agent autonomy that tightens (shorter leash) as environmental risk increases.
 

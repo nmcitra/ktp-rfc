@@ -1617,8 +1617,8 @@ Note (informative): W <= J is the should-gate of Tamed Autonomy, the normative
 layer that runs on top of KTP. W is the judgment an act demands and J the
 judgment its actor has earned. A <= E asks whether the environment can carry an
 act; W <= J asks whether the act should be automated at all. This specification
-defines neither term and evaluates neither; this limit names J only to record
-that a measured J can be gamed.
+defines neither term and evaluates neither; this limit names J to record that a
+measured J can be gamed.
 
 ## L5. The terminal generation ceiling never binds arithmetically
 

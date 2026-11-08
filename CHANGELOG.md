@@ -751,14 +751,15 @@ directions (#182 §2); the definitions are the maintainer's.
     (E_trust), Trajectory, Risk Factors, Soul (Sovereignty Veto), Soul Veto,
     Mass, Context Signals, Kinetic Envelope, External Root, Person, Episode
     and the Zeroth Law.
-  - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, and the five
-    tiers: Admin Mode, Operator Mode, Analyst Mode, Observer Mode and
-    Hibernation.
+  - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, Policy Decision
+    Point (PDP), Policy Enforcement Point (PEP), and the five tiers: Admin
+    Mode, Operator Mode, Analyst Mode, Observer Mode and Hibernation.
   - KTP-IDENTITY: Proof of Resilience, Lineage and Sponsorship.
   - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
     System.
-- The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Proof of
-  Resilience, Silent Veto, Sponsorship Bond and Trust Tier; in Enforce,
+- The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Policy
+  Decision Point (PDP), Policy Enforcement Point (PEP), Proof of Resilience,
+  Silent Veto, Sponsorship Bond and Trust Tier; in Enforce,
   Action Risk (A), Effective Trust Score (E_trust), Hibernation Mode and
   Soul Veto; in Attenuation, Autonomy (A), Environmental Stability (E),
   E_base, Risk Factor (R) and Zeroth Law; in Identity, Trajectory Chain; in
@@ -786,6 +787,9 @@ directions (#182 §2); the definitions are the maintainer's.
   requires. A person has no lineage.
 - The episode, which Limits L1 and L6 use and no entry defined, gains a
   minimal entry in Core (#182 §2.3).
+- Limits L4 gains an informative note: W <= J is the should-gate of Tamed
+  Autonomy, which this specification neither defines nor evaluates (#182
+  §2.3).
 - Three requirements change with the vocabulary (#182 §2.3). KTP-PRIVACY's
   PBD-001 cites the DECISIONS.md process where it named a Privacy Working
   Group, and a new purpose no longer requires Technical Committee approval.
@@ -797,6 +801,8 @@ directions (#182 §2); the definitions are the maintainer's.
   veto "generates no appeal". It now reads A > E, and a correctly evaluated
   veto cannot be overridden while explanation, review and factual correction
   remain available. The Article table reads "Denial without override".
+  Section 2(b) drops "no explanation beyond the numbers", which Section 1
+  and KTP-HUMAN's explanation requirement contradict.
 - `glossary.md` follows the homes. Each entry with a home carries that
   home's definition and names the home, and E_base, E_trust, R and Soul take
   their heads' full names. Sponsored, Independent and Guarantor name their

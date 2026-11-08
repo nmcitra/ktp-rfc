@@ -162,9 +162,9 @@ Mass: An agent's accumulated standing, measured as its E_base: the slow variable
 
 Person: A human subject of this specification, as an account in a zone. A person's trajectory is the ledger of acts they signed under the protocol; nothing else about the person enters it.
 
-Policy Decision Point (PDP): A component that evaluates Trust Proofs and makes authorization decisions based on A <= E.
+Policy Decision Point (PDP): See {{KTP-ENFORCE}}.
 
-Policy Enforcement Point (PEP): A component that enforces PDP decisions by allowing, blocking, or throttling agent actions.
+Policy Enforcement Point (PEP): See {{KTP-ENFORCE}}.
 
 Proof of Resilience: See {{KTP-IDENTITY}}.
 
@@ -1612,6 +1612,13 @@ v2 records this as an **open limitation**. No repair is claimed.
 Adjacent but distinct: J also fails to survive actor substitution unless the
 actor-binding law is stated and enforced. That failure has a named repair and is
 carried as a spec obligation, not a limit.
+
+Note (informative): W <= J is the should-gate of Tamed Autonomy, the normative
+layer that runs on top of KTP. W is the judgment an act demands and J the
+judgment its actor has earned. A <= E asks whether the environment can carry an
+act; W <= J asks whether the act should be automated at all. This specification
+defines neither term and evaluates neither; this limit names J only to record
+that a measured J can be gamed.
 
 ## L5. The terminal generation ceiling never binds arithmetically
 

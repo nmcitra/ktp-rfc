@@ -28,7 +28,7 @@
 
 **Soul (Sovereignty Veto)** — The named measurement of the ethical, legal and spiritual constraints of data or location, queried from the sovereignty frameworks a deployment declares. It is a binary veto evaluated before aggregation and never a weighted input to the Risk Factor. Defined in KTP-Core.
 
-**Sponsored** — Lineage stage 1, generations 0-2. A new agent operating under a live sponsorship bond; its sponsor is fully liable for it.
+**Sponsored** — Lineage stage 1, generations 0-2. A new agent whose root instrument is its sponsor's bond; while the bond is live, its sponsor is fully liable for it.
 
 **Sponsorship** — Liability, not recommendation: a sponsor stakes part of its own standing on an agent through a Sponsorship Bond and is penalized if the sponsored agent misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-Federation Section 5.4). Defined in KTP-Identity.
 

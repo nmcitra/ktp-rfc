@@ -116,7 +116,7 @@ Operator Mode: The Trust Tier from E_trust 72 to below 85: service management an
 
 Policy Decision Point (PDP): The logical component that evaluates Trust Proofs and makes authorization decisions under A <= E. In KTP, this is typically the Trust Oracle or a local cache.
 
-Policy Enforcement Point (PEP): A component that intercepts agent requests and enforces PDP decisions by allowing, denying, throttling, or modifying actions.
+Policy Enforcement Point (PEP): A component that intercepts agent requests and enforces PDP decisions by allowing, denying, throttling, or tightening actions.
 
 Silent Veto: The automatic denial of an action when A > E, executed without requiring human intervention, for any subject of this specification. A correctly evaluated veto cannot be overridden; explanation, review, and factual correction remain available. For a person, operation eligibility and operational capacity remain separate requirements beside standing, under the reviewed adapter.
 

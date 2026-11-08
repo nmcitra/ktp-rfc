@@ -170,7 +170,7 @@ Proof of Resilience: See {{KTP-IDENTITY}}.
 
 Risk Factor (R): A normalized value (0-1) representing aggregated environmental stress. Derived from Context Signals.
 
-Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. In the Trust Proof the five weighted inputs are carried under `context`; Soul is carried separately under `soul`. The criticality of the moment is not a Risk Factor; it is a demand-side input that raises A (L14).
+Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. In the Trust Proof the five weighted inputs are carried under `context`; Soul is carried separately under `soul`. The criticality of the moment is not a Risk Factor and does not enter R; it is an externally supplied input on the demand or supervision side (L14).
 
 Silent Veto: See {{KTP-ENFORCE}}.
 

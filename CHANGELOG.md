@@ -773,11 +773,11 @@ directions (#182 §2); the definitions are the maintainer's.
   requirements of its section of KTP-ZONES. The Wild enforces no KTP and is
   not a Blue Zone.
 - The Risk Factors are five weighted inputs and the Soul veto, the count
-  #164 set. In the Trust Proof the five travel under `context` and the Soul
-  under `soul`. Soul is never a weighted input, and the criticality of the
-  moment is a demand-side input that raises `A` (L14). The count departs
-  from #182 §2.1's "six weighted inputs" and "no wire change", which predate
-  #164.
+  #164 set. In the Trust Proof the five travel under `context` and Soul
+  separately under `soul`. Soul is never a weighted input, and the
+  criticality of the moment is an externally supplied input on the demand or
+  supervision side that never enters R (L14). The count departs from #182
+  §2.1's "six weighted inputs" and "no wire change", which predate #164.
 - The Soul Veto has one home, in Core beside Soul. Its entry names a declared
   framework that cannot answer, which KTP-SENSORS already resolves to the
   veto.

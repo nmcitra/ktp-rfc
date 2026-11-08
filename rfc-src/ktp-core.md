@@ -134,13 +134,15 @@ Blue Zone: See {{KTP-ZONES}}.
 
 Clearance: See specifications/hand-back.md.
 
-Context Signals: The catalogue of what can be measured about an environment, organized in seven domains and kept in catalog/. No decision reads it directly; each Risk Factor is a named aggregation over a declared subset of it.
+Context Signals: The catalogue of what can be measured about an environment, organized in seven domains and kept in catalog/. Each Risk Factor is a named aggregation over a declared subset of it.
 
 Context Tensor: Retired name for what is now split into Context Signals (the measurement catalogue) and the Risk Factors (five weighted inputs plus the Soul veto). See Section 6.
 
 Data Sovereignty: The principle that data is subject to the laws, customs, and governance structures of the nation or community from which it originates or to which it pertains.
 
-Effective Trust Score (E_trust): The standing of the subject-environment relationship at the moment of the act, measured by the zone the subject is in and calculated as E_base * (1 - R). It supplies E for that subject's capacity check; for a person, operation eligibility and operational capacity remain separate requirements under {{KTP-HUMAN}}. Trust Score is its short form.
+Effective Trust Score (E_trust): The standing of the subject-environment relationship at the moment of the act, measured by the zone the subject is in and calculated as E_base * (1 - R). It supplies E for a software agent's capacity check. A person's operational E is established separately under the reviewed adapter, and eligibility is a separate requirement ({{KTP-HUMAN}}). Trust Score is its short form.
+
+Episode: A unit of activity that one adjudication governs, named by a parent episode identifier that is fixed before execution and carried by every event in it (L1). One event may belong to several episodes; precedence between them, and how an episode terminates or merges, are not yet specified (L6).
 
 Execution Observation: A record made at the execution boundary, bound to the decision it answers, of whether a consequential action was dispatched. It attests what the decision record never does, that the action was or was not sent; a dispatch is not an effect, and an effect needs its own evidence. See Section 7.6 (Execution Observation).
 
@@ -168,7 +170,7 @@ Proof of Resilience: See {{KTP-IDENTITY}}.
 
 Risk Factor (R): A normalized value (0-1) representing aggregated environmental stress. Derived from Context Signals.
 
-Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. They are carried on the wire under the key `context`. The criticality of the moment is not a Risk Factor; it is a demand-side input that raises A (L14).
+Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. In the Trust Proof the five weighted inputs are carried under the key `context` and the Soul under `soul`. The criticality of the moment is not a Risk Factor; it is a demand-side input that raises A (L14).
 
 Silent Veto: See {{KTP-ENFORCE}}.
 
@@ -178,7 +180,7 @@ Soul Veto: The automatic denial of an action when a declared framework finds a s
 
 Sponsorship Bond: See {{KTP-IDENTITY}}.
 
-Trajectory: A subject's ledger of acts under this protocol: its transactions for a software agent, the acts the person signed for a person. The Trajectory Chain is its cryptographically linked form, and a trajectory record is one signed entry in it (specifications/trajectory-signatures.md).
+Trajectory: A subject's ledger of acts under this protocol: its transactions for a software agent, the acts the person signed for a person. For a software agent, the Trajectory Chain is its cryptographically linked form, and a trajectory record is one signed entry in it (specifications/trajectory-signatures.md).
 
 Trajectory Chain: A cryptographically linked chain of agent transactions, where each link includes agent signature, environment attestation, and previous state hash.
 

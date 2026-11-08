@@ -111,9 +111,9 @@ Genesis Transaction: The first transaction in an agent's Trajectory Chain, creat
 
 Laminar Flow: Smooth, consistent agent behavior with predictable velocity and trajectory. Indicates legitimate operation.
 
-Lineage: A line of agents linked by sponsorship descent, and each agent's stage in it: Sponsored while its sponsor's bond tethers it, Independent after tether release, and Guarantor once its intrinsic E_base reaches 80. A lineage is also the party a rule binds (KTP-GOVERNANCE) and the scope over which Ancestral Authority and Ancestral Liability run. A person has no lineage.
+Lineage: A line of agents linked by sponsorship descent, and each agent's stage in it, which derives from its generation alone: Sponsored at generations 0-2, Independent at 3-6, and Guarantor at 7 and above (Section 8.4). A lineage is also the party a rule binds (KTP-GOVERNANCE) and the scope over which Ancestral Authority and Ancestral Liability run. A person has no lineage.
 
-Proof of Resilience: A ledger of attestations of a subject's successful acts, each weighted by the friction under which it was made; a calm act enters at the weight calm earns. It is the primary input to E_base.
+Proof of Resilience: A ledger of attestations of a subject's successful acts under stress, each weighted by the friction under which it was made; routine operation under calm conditions earns no attestation. It is the primary input to E_base.
 
 Sponsorship: Liability, not recommendation: a sponsor stakes part of its own standing on an agent through a Sponsorship Bond and is penalized if the sponsored agent misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-FEDERATION Section 5.4 (Cross-Zone Sponsorship)).
 

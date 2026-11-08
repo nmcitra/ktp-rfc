@@ -749,8 +749,8 @@ directions (#182 §2); the definitions are the maintainer's.
   nothing.
   - KTP-CORE: Base Trust (E_base), Action Risk (A), Effective Trust Score
     (E_trust), Trajectory, Risk Factors, Soul (Sovereignty Veto), Soul Veto,
-    Mass, Context Signals, Kinetic Envelope, External Root, Person and the
-    Zeroth Law.
+    Mass, Context Signals, Kinetic Envelope, External Root, Person, Episode
+    and the Zeroth Law.
   - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, and the five
     tiers: Admin Mode, Operator Mode, Analyst Mode, Observer Mode and
     Hibernation.
@@ -758,13 +758,13 @@ directions (#182 §2); the definitions are the maintainer's.
   - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
     System.
 - The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Proof of
-  Resilience, Silent Veto, Sponsorship Bond and Trust Tier; in Enforce, Action Risk (A),
-  Effective Trust Score (E_trust), Hibernation Mode and Soul Veto; in
-  Attenuation, Autonomy (A), Environmental Stability (E), E_base, Risk
-  Factor (R) and Zeroth Law; in Identity, Trajectory Chain; in Audit, Attestation; in Zones,
-  Cyan Zone, Deep Blue Zone and Green Zone; in Migration, Green Zone and
-  Legacy System. "Autonomy" and "environmental stability" stay the law's
-  plain glosses and head no definition.
+  Resilience, Silent Veto, Sponsorship Bond and Trust Tier; in Enforce,
+  Action Risk (A), Effective Trust Score (E_trust), Hibernation Mode and
+  Soul Veto; in Attenuation, Autonomy (A), Environmental Stability (E),
+  E_base, Risk Factor (R) and Zeroth Law; in Identity, Trajectory Chain; in
+  Audit, Attestation; in Zones, Cyan Zone, Deep Blue Zone and Green Zone; in
+  Migration, Green Zone and Legacy System. "Autonomy" and "environmental
+  stability" stay the law's plain glosses and head no definition.
 - The fifth tier is Hibernation, as the threshold table, the Trust Tier list
   and SN-004 name it.
 - Blue Zone is one generic head: a zone in which KTP is enforced at a
@@ -772,16 +772,20 @@ directions (#182 §2); the definitions are the maintainer's.
   requirements of its section of KTP-ZONES. The Wild enforces no KTP and is
   not a Blue Zone.
 - The Risk Factors are five weighted inputs and the Soul veto, the count
-  #164 set, carried on the wire under `context`. Soul is never a weighted
-  input, and the criticality of the moment is a demand-side input that
-  raises `A` (L14). The count departs from #182 §2.1's "six weighted inputs"
-  and "no wire change", which predate #164.
+  #164 set. In the Trust Proof the five travel under `context` and the Soul
+  under `soul`. Soul is never a weighted input, and the criticality of the
+  moment is a demand-side input that raises `A` (L14). The count departs
+  from #182 §2.1's "six weighted inputs" and "no wire change", which predate
+  #164.
 - The Soul Veto has one home, in Core beside Soul. Its entry names a declared
   framework that cannot answer, which KTP-SENSORS already resolves to the
   veto.
 - Lineage carries both senses: a line of agents linked by sponsorship
-  descent with each agent's stage in it, and the party a rule binds. A person
-  has no lineage.
+  descent with each agent's stage in it, and the party a rule binds. The
+  stage derives from generation alone, as KTP-IDENTITY Section 8.4 already
+  requires. A person has no lineage.
+- The episode, which Limits L1 and L6 use and no entry defined, gains a
+  minimal entry in Core (#182 §2.3).
 - Three requirements change with the vocabulary (#182 §2.3). KTP-PRIVACY's
   PBD-001 cites the DECISIONS.md process where it named a Privacy Working
   Group, and a new purpose no longer requires Technical Committee approval.
@@ -795,7 +799,9 @@ directions (#182 §2); the definitions are the maintainer's.
   remain available. The Article table reads "Denial without override".
 - `glossary.md` follows the homes. Each entry with a home carries that
   home's definition and names the home, and E_base, E_trust, R and Soul take
-  their heads' full names.
+  their heads' full names. Sponsored, Independent and Guarantor name their
+  generations, and Independent no longer says the bond has closed, which
+  KTP-IDENTITY Section 8.2 contradicts.
 
 Class: Vocabulary, through the release decision (#182); this entry rides it.
 No MUST is added and nothing on the wire changes. The old-to-new mapping is

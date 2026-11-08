@@ -63,7 +63,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Attestation: A signed statement of a fact about a subject, an act or a crossing, made by a party that witnessed it. Each attestation type in this set states its own issuer and condition.
+Attestation: A signed statement about a subject, an act or a crossing: a fact stated by a party that witnessed it, or, at the External Root, an accountable party's statement that it stands behind the subject now ({{KTP-CORE}}). Each attestation type in this set states its own issuer and condition.
 
 Consensus: Agreement among multiple Oracle nodes on trust state.
 

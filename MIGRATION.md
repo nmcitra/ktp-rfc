@@ -744,7 +744,9 @@ same lineage at the same decay.
 Two v1 defects go with it: the published stake taper returned **negative** above
 `intrinsic_E_base` 80, crediting a sponsor for a descendant's standing; and the
 stage-3 threshold was stated twice, twenty points apart, in adjacent
-subsections. The threshold is `intrinsic_E_base > 80`.
+subsections. No phase turns on it now, since phase derives from generation
+(Section 2.6); `intrinsic_E_base` 80 stays as one of the bond's closure
+conditions (KTP-IDENTITY Section 6.4).
 
 Note also that the bond halving and the stake taper are **not inputs to the
 `E_base` composition**. They are bond accounting. If your implementation fed
@@ -1074,6 +1076,7 @@ there is no Privacy Working Group or Technical Committee to approve it.
 | E_base, Attenuation's head | Base Trust (E_base) (KTP-CORE) |
 | "seven inputs"; Soul as "the seventh named measurement" | the Risk Factors (KTP-CORE): five weighted inputs and the Soul veto; Soul is never weighted |
 | Lineage: one agent's evolutionary history, Sponsored → Independent → Guarantor | Lineage (KTP-IDENTITY): a line of agents linked by sponsorship descent, each agent's stage in it, and the party a rule binds |
+| "the Guarantor threshold", intrinsic E_base 80 (KTP-IDENTITY Section 6.4); a stage-3 threshold of `intrinsic_E_base > 80` (Section 2.7 above) | one of the bond's closure conditions and no stage boundary: the stage derives from generation alone (KTP-IDENTITY Section 8.4) |
 | Proof of Resilience: an agent's successful transactions, weighted by the friction encountered | Proof of Resilience (KTP-IDENTITY): a subject's successful acts under stress, each weighted by the friction under which it was made; calm operation (R <= 0.3) earns no attestation |
 | Attestation: issued by the Trust Oracle after a successful transaction (Audit), or confirming some fact about an agent or transaction (Oracle) | Attestation (KTP-ORACLE): a signed statement about a subject, an act or a crossing, by a party that witnessed it or, at the External Root, by the accountable party that stands behind the subject |
 | Legacy System: "predating KTP" (Legacy); "operating before KTP adoption" (Migration) | Legacy System (KTP-LEGACY): in use before this deployment adopted KTP |

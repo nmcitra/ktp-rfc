@@ -652,7 +652,7 @@ A Sponsorship Bond closes (the sponsor recovers its staked E_base above the Ance
 
 1. Duration expires without violations, OR
 
-1. The sponsored agent or person reaches intrinsic E_base 80, the Guarantor threshold at which the taper of Section 8.2 (Phase 2: Independent) has reached its floor
+1. The sponsored agent or person reaches intrinsic E_base 80, at which the taper of Section 8.2 (Phase 2: Independent) has reached its floor
 
 Upon closure:
 

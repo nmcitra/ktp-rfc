@@ -785,6 +785,12 @@ directions (#182 §2); the definitions are the maintainer's.
   descent with each agent's stage in it, and the party a rule binds. The
   stage derives from generation alone, as KTP-IDENTITY Section 8.4 already
   requires. A person has no lineage.
+- KTP-IDENTITY Section 6.4 no longer calls intrinsic E_base 80 "the
+  Guarantor threshold", and MIGRATION.md Section 2.7 no longer sets a
+  stage-3 threshold at `intrinsic_E_base > 80`. Both read as a stage
+  boundary, which Section 8.4 rules out. 80 stays one of the bond's closure
+  conditions; when a stake ends is L21's question. Vector FD27's reason text
+  drops the phrase too. The 2.0.0 entry below stands as released.
 - The episode, which Limits L1 and L6 use and no entry defined, gains a
   minimal entry in Core (#182 §2.3).
 - Limits L4 gains an informative note: W <= J is the should-gate of Tamed

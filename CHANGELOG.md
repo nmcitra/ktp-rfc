@@ -775,9 +775,10 @@ directions (#182 §2); the definitions are the maintainer's.
 - The Risk Factors are five weighted inputs and the Soul veto, the count
   #164 set. In the Trust Proof the five travel under `context` and Soul
   separately under `soul`. Soul is never a weighted input, and the
-  criticality of the moment is an externally supplied input on the demand or
-  supervision side that never enters R (L14). The count departs from #182
-  §2.1's "six weighted inputs" and "no wire change", which predate #164.
+  criticality of the moment is a demand-side input that raises A and never
+  enters R (L14). The count departs from #182 §2.1's "six weighted inputs"
+  and "no wire change", which predate #164. The `context` and `soul`
+  wording follows @martherus on #182.
 - The Soul Veto has one home, in Core beside Soul. Its entry names a declared
   framework that cannot answer, which KTP-SENSORS already resolves to the
   veto.
@@ -788,9 +789,10 @@ directions (#182 §2); the definitions are the maintainer's.
 - KTP-IDENTITY Section 6.4 no longer calls intrinsic E_base 80 "the
   Guarantor threshold", and MIGRATION.md Section 2.7 no longer sets a
   stage-3 threshold at `intrinsic_E_base > 80`. Both read as a stage
-  boundary, which Section 8.4 rules out. 80 stays one of the bond's closure
-  conditions; when a stake ends is L21's question. Vector FD27's reason text
-  drops the phrase too. The 2.0.0 entry below stands as released.
+  boundary, which KTP-IDENTITY Section 8.4 rules out. 80 stays one of the
+  bond's closure conditions, beside duration expiry, and L21 now names
+  both; when a stake ends is L21's question. Vector FD27's reason text drops
+  the phrase too. The 2.0.0 entry below stands as released.
 - The episode, which Limits L1 and L6 use and no entry defined, gains a
   minimal entry in Core (#182 §2.3).
 - Limits L4 gains an informative note: W <= J is the should-gate of Tamed

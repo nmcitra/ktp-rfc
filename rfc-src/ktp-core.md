@@ -134,7 +134,7 @@ Blue Zone: See {{KTP-ZONES}}.
 
 Clearance: See specifications/hand-back.md.
 
-Context Signals: The catalogue of what can be measured about an environment, organized in seven domains and kept in catalog/. Each Risk Factor is a named aggregation over a declared subset of it.
+Context Signals: The catalogue of what can be measured about an environment, organized in seven domains and kept in catalog/. No decision reads it directly; each Risk Factor is a named aggregation over a declared subset of it.
 
 Context Tensor: Retired name for what is now split into Context Signals (the measurement catalogue) and the Risk Factors (five weighted inputs plus the Soul veto). See Section 6.
 
@@ -170,7 +170,7 @@ Proof of Resilience: See {{KTP-IDENTITY}}.
 
 Risk Factor (R): A normalized value (0-1) representing aggregated environmental stress. Derived from Context Signals.
 
-Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. In the Trust Proof the five weighted inputs are carried under `context`; Soul is carried separately under `soul`. The criticality of the moment is not a Risk Factor and does not enter R; it is an externally supplied input on the demand or supervision side (L14).
+Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. In the Trust Proof the five weighted inputs are carried under `context`; Soul is carried separately under `soul`. The criticality of the moment is not a Risk Factor; it is a demand-side input that raises A (L14).
 
 Silent Veto: See {{KTP-ENFORCE}}.
 
@@ -2095,9 +2095,9 @@ administration.
 This specification does not yet state when a sponsorship stake ends: Section
 5.1 (Base Trust (E_base)) ends it at tether release, between the second and
 third generation, as the phase table of {{KTP-IDENTITY}} does, while the bond
-of {{KTP-IDENTITY}} closes only when the agent's intrinsic Base Trust reaches
-80, which the generation ceilings put out of reach before the sixth
-generation.
+of {{KTP-IDENTITY}} closes when its duration expires without violations or
+when the agent's intrinsic Base Trust reaches 80, which the generation
+ceilings put out of reach before the sixth generation.
 
 Converts to spec text when one end condition is stated and the other text
 cites it.

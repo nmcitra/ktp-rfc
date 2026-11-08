@@ -140,7 +140,7 @@ Choose the path that matches your role and goals:
 > **Autonomy cannot exceed environmental stability.**  
 > $A \leq E$
 
-When an agent's autonomy (A) exceeds the environment's ability to safely contain it (E), the action is **silently vetoed**. No appeal. No exception. The environment marks the boundary no system should cross.
+When an agent's autonomy (A) exceeds the environment's ability to safely contain it (E), the action is **silently vetoed**. No override. No exception. The environment marks the boundary no system should cross.
 
 ### The Trust Equation
 

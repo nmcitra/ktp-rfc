@@ -128,7 +128,7 @@ Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a re
 
 Adaptive Dormancy: See {{KTP-ENFORCE}}.
 
-Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage, and a person's trajectory is the ledger of acts the person signed under this protocol (Section 5.1). It is one zone's measure of its subject, never a general score for a person.
+Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
 
 Blue Zone: See {{KTP-ZONES}}.
 
@@ -146,7 +146,7 @@ Episode: A unit of activity that one adjudication governs, named by a parent epi
 
 Execution Observation: A record made at the execution boundary, bound to the decision it answers, of whether a consequential action was dispatched. It attests what the decision record never does, that the action was or was not sent; a dispatch is not an effect, and an effect needs its own evidence. See Section 7.6 (Execution Observation).
 
-External Root: The person at the end of the accountability chain behind an agent, and the terminator behind that person: an employer, a licensing body, or a board. In the E_base composition, the External Root term is the share the instrument that person stands behind supplies. See Section 5.1.1.
+External Root: The person at the end of the accountability chain behind a subject, and the terminator behind that person: an employer, a licensing body, or a board. In the E_base composition, the External Root term is the share the instrument that person stands behind supplies. See Section 5.1.1.
 
 Hand-Back: See specifications/hand-back.md.
 

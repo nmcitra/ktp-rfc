@@ -731,8 +731,7 @@ Five MUST-bearing sentences enter L11, so this requires a MAJOR release under
 ### Definitions: one home per term
 
 **Finding:** a term defined in more than one document was defined more than
-once, and the copies had drifted. Core's Silent Veto denied an action when
-A > E_trust and Enforce's when A > E; Attenuation derived E_base from Proof of
+once, and the copies had drifted. Attenuation derived E_base from Proof of
 Resilience and trajectory history, Core from Proof of Resilience and lineage;
 Audit's Attestation was issued by the Trust Oracle after a successful
 transaction, while Oracle's confirmed some fact about an agent or transaction.
@@ -805,10 +804,10 @@ directions (#182 §2); the definitions are the maintainer's.
   "Constitutional Laws" is HISTORICAL: the Deep Blue and Blue class profiles
   require full KTP enforcement, and the parenthetical "all seven
   Constitutional Laws" is struck.
-- `constitution.txt`, Article IV: Section 1 read A > E_trust and said the
-  veto "generates no appeal". It now reads A > E, and a correctly evaluated
-  veto cannot be overridden while explanation, review and factual correction
-  remain available. The Article table reads "Denial without override".
+- `constitution.txt`, Article IV: Section 1 said the veto "generates no
+  appeal". It now says a correctly evaluated veto cannot be overridden while
+  explanation, review and factual correction remain available. The Article
+  table reads "Denial without override".
   Section 2(b) drops "no explanation beyond the numbers", which Section 1
   and KTP-HUMAN's explanation requirement contradict.
 - `glossary.md` follows the homes. Each entry with a home carries that

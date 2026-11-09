@@ -2,7 +2,7 @@
 
 **A ≤ E** — The Zeroth Law. Autonomy cannot exceed environmental stability.
 
-**Base Trust (E_base)** — A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage, and a person's trajectory is the ledger of acts the person signed under this protocol (KTP-Core Section 5.1). It is one zone's measure of its subject, never a general score for a person. Defined in KTP-Core.
+**Base Trust (E_base)** — A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (KTP-Core Section 5.1.1). It is one zone's measure of its subject, never a general score for a person. Defined in KTP-Core.
 
 **Blue Zone** — A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-Zones sets. The Wild enforces no KTP and is not a Blue Zone. Defined in KTP-Zones.
 
@@ -30,7 +30,7 @@
 
 **Sponsored** — Lineage stage 1, generations 0-2. A new agent whose only admissible root instrument is its sponsor's bond; while the bond is live, its sponsor is fully liable for it.
 
-**Sponsorship** — Liability, not recommendation: a sponsor stakes part of its own standing on an agent through a Sponsorship Bond and is penalized if the sponsored agent misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-Federation Section 5.4). Defined in KTP-Identity.
+**Sponsorship** — Liability, not recommendation: a sponsor stakes part of its own standing on an agent or a person through a Sponsorship Bond and is penalized if the sponsored subject misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-Federation Section 5.4). Defined in KTP-Identity.
 
 **Trajectory** — A subject's ledger of acts under this protocol: its transactions for a software agent, the acts the person signed for a person. For a software agent, the Trajectory Chain is its cryptographically linked form, and a trajectory record is one signed entry in it (specifications/trajectory-signatures.md). Defined in KTP-Core.
 

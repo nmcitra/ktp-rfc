@@ -25,6 +25,14 @@ informative:
     title: "Secure Production Identity Framework for Everyone"
     author:
       - name: Chris Perkins
+  KTP-LEGACY:
+    title: "Kinetic Trust Protocol - Legacy Integration Specification"
+    author:
+      - name: Chris Perkins
+  KTP-ZONES:
+    title: "Kinetic Trust Protocol - Blue Zone Specification"
+    author:
+      - name: Chris Perkins
 
 --- abstract
 

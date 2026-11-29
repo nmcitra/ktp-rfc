@@ -128,7 +128,7 @@ Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a re
 
 Adaptive Dormancy: See {{KTP-ENFORCE}}.
 
-Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
+Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, composed from its Proof of Resilience, computed over its trajectory, and from its External Root term (Section 5.1), and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
 
 Blue Zone: See {{KTP-ZONES}}.
 
@@ -150,7 +150,7 @@ External Root: The person at the end of the accountability chain behind a subjec
 
 Hand-Back: See specifications/hand-back.md.
 
-Kinetic Envelope: The per-action decision of whether an environment can safely carry an action, right now, on its path: it applies A <= E and raises supervision as the action's demand approaches what the environment can carry. Its interface, decision contract and conformance vectors are in specifications/kinetic-envelope.md.
+Kinetic Envelope: The per-action decision of whether an environment can safely carry an action, right now, on its path: it applies A <= E and raises supervision as the action's demand approaches what the environment can carry. Its interface, decision contract and conformance suite are fixed by specifications/kinetic-envelope.md; the vectors are in specifications/conformance/.
 
 Kinetic Permission: Authorization that depends on real-time environmental state rather than static credentials.
 
@@ -188,7 +188,7 @@ Trust Leash: The metaphorical constraint on agent autonomy that tightens (shorte
 
 Trust Oracle: A distributed authority responsible for calculating Trust Scores, signing Trust Proofs, and attesting to agent transactions.
 
-Trust Proof: A signed token (extending JWT) that carries the current Trust Score, its velocity, and environmental context.
+Trust Proof: A signed token (extending JWT), issued by the Trust Oracle, that carries the current Trust Score, its velocity, and environmental context. Its contract is specifications/trust-proof.md.
 
 Trust Score: See "Effective Trust Score (E_trust)".
 
@@ -319,7 +319,7 @@ The Zeroth Law is the foundational constraint of KTP:
 Where:
 
 ~~~
-   A (Autonomy): The intrinsic risk score of the requested action,
+   A (Action Risk): The intrinsic risk score of the requested action,
    expressed as a value from 0 to 100. This value is determined by
    the action's potential impact and is assigned by the system
    administrator or derived from action classification rules.

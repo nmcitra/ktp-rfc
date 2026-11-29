@@ -224,7 +224,7 @@ Environmental state is captured through 1,644 measurements organized into seven 
 
 <div class="ktp-animate" markdown>
 
-Trust doesn't exist in isolation—it exists in environments. Blue Zones are network segments where KTP is enforced, creating safe harbors where agents can operate with cryptographic trust guarantees.(1)
+Trust doesn't exist in isolation—it exists in environments. Blue Zones are zones where KTP is enforced, creating safe harbors where agents can operate with cryptographic trust guarantees.(1)
 { .annotate }
 
 1. :material-star-four-points-circle: Blue Zone architecture and governance is specified in [KTP-ZONES](../rfcs/ktp-zones.md), covering zone types, discovery, ingress/egress, and the zone gradient.

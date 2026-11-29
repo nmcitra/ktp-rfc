@@ -2,9 +2,9 @@
 
 **A ≤ E** — The Zeroth Law. Autonomy cannot exceed environmental stability.
 
-**Base Trust (E_base)** — A numeric value (0-100) representing a subject's intrinsic capability in one zone, derived from its Proof of Resilience, computed over its trajectory, and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (KTP-Core Section 5.1.1). It is one zone's measure of its subject, never a general score for a person. Defined in KTP-Core.
+**Base Trust (E_base)** — A numeric value (0-100) representing a subject's intrinsic capability in one zone, composed from its Proof of Resilience, computed over its trajectory, and from its External Root term (KTP-Core Section 5.1), and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (KTP-Core Section 5.1.1). It is one zone's measure of its subject, never a general score for a person. Defined in KTP-Core.
 
-**Blue Zone** — A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-Zones sets. The Wild enforces no KTP and is not a Blue Zone. Defined in KTP-Zones.
+**Blue Zone** — A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-Zones sets. The Wild enforces no KTP and is not a Blue Zone. Blue also names one of the four classes; a class is written with the word class or by its section. Defined in KTP-Zones.
 
 **Context Tensor** — Retired at v2.0.0. Split into Context Signals (the measurement catalogue, `catalog/`) and the Risk Factors (five weighted inputs plus the Soul veto). See KTP-Core Section 6.
 

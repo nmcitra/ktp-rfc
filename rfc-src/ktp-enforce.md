@@ -98,7 +98,7 @@ Action Risk (A): See {{KTP-CORE}}.
 
 Adaptive Dormancy: The progressive reduction of agent capabilities as environmental conditions degrade, allowing agents to "hibernate" rather than fail completely.
 
-Admin Mode: The highest Trust Tier, at E_trust 85 or above: full infrastructure control, available only in zones whose Mass Ceiling is at least 95.
+Admin Mode: The highest Trust Tier, at E_trust 85 or above: full infrastructure control, available to a software agent only in zones whose Mass Ceiling is at least 95.
 
 Analyst Mode: The Trust Tier from E_trust 58 to below 72: data queries and read-only operations.
 
@@ -106,7 +106,7 @@ Capability Matrix: A mapping of Trust Tiers to permitted action classes, definin
 
 Effective Trust Score (E_trust): See {{KTP-CORE}}.
 
-Hibernation: The lowest Trust Tier, below E_trust 22: the subject awaits recovery and may emit a heartbeat only when that action is independently authorized.
+Hibernation: The lowest Trust Tier, below E_trust 22: the subject awaits recovery and may emit a heartbeat only when that action is independently authorized. Leaving it requires E_trust 24 or above, sustained (Section 8.4 (Hibernation)).
 
 Hibernation Mode: See "Hibernation".
 
@@ -645,7 +645,7 @@ Restricted actions:
 - Cannot call APIs
 - Cannot perform any writes
 
-5.1.5. Hibernation Mode (E_trust < 22)
+5.1.5. Hibernation (E_trust < 22)
 
 Emergency survival mode when environmental conditions are severe.
 
@@ -971,7 +971,7 @@ Recovery SHOULD be gradual to avoid oscillation:
    7. Notify orchestrator: "capability restored to operator"
 ~~~
 
-## Hibernation Mode
+## Hibernation
 
 Hibernation is the most extreme dormancy state, entered when E_trust falls below 22.
 

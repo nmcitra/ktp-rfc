@@ -15,6 +15,20 @@ normative:
   RFC2119:
   RFC8174:
 
+informative:
+  KTP-CORE:
+    title: "Kinetic Trust Protocol - Core Specification"
+    author:
+      - name: Chris Perkins
+  KTP-HUMAN:
+    title: "Kinetic Trust Protocol - Human Integration"
+    author:
+      - name: Chris Perkins
+  KTP-REPAIR:
+    title: "Kinetic Trust Protocol - Repair"
+    author:
+      - name: Chris Perkins
+
 --- abstract
 
 This document specifies capability attenuation for the Kinetic Trust Protocol (KTP).  Capability attenuation is the enforcement mechanism that constrains agent autonomy based on environmental stability.  When the Zeroth Law (A ≤ E) is at risk of violation, capability attenuation applies physical constraints—latency injection, time dilation, compute throttling, network isolation, and capability reduction—to restore equilibrium.
@@ -100,9 +114,9 @@ This inequality MUST be evaluated for every agent action.  If the inequality hol
 
 ## Component Calculation
 
-### Autonomy (A)
+### Action Risk (A)
 
-Autonomy is the risk level of an attempted action.  It is calculated based on:
+Action Risk is the risk level of an attempted action.  It is calculated based on:
 
 ~~~
    A = base_risk(action_type) × target_sensitivity(resource) ×
@@ -136,9 +150,9 @@ Example calculations:
       A = 90 × 2.0 × 5.0 × 2.0 = 1800 (capped at 100)
 ~~~
 
-### Environmental Stability (E)
+### Effective Trust Score (E_trust)
 
-Environmental Stability represents the system's current capacity to absorb risk:
+The Effective Trust Score supplies E, the system's current capacity to absorb risk:
 
 ~~~
    E = E_base × (1 - R)

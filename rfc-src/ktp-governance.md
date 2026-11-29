@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Governance Specification"
 abbrev: "KTP-GOVERNANCE"
-date: 2026-11-08
+date: 2026-11-29
 category: exp
 ipr: trust200902
 
@@ -97,11 +97,11 @@ The recursive constraint is the fundamental governance principle:
    Governors are subject to KTP's constraints.
 ~~~
 
-Governor actions have autonomy (A):
+Governor actions have Action Risk (A):
 
 - A = autonomy_requested(governance_action)
 
-Governors have environmental stability (E):
+Governors have E:
 
 - E = E_base * (1 - R) for a governing system; for a person, the operational E the reviewed adapter authenticates (KTP-Core Section 4.1 (Definition))
 
@@ -137,7 +137,7 @@ Governance actions have autonomy costs:
 
 ~~~
    +-----------------------------+----------------------+
-   | Action                      | Base Autonomy (A)    |
+   | Action                      | Base Action Risk (A) |
    +-----------------------------+----------------------+
    | Modify tier boundaries      | 25                   |
    | Adjust E_base for agent     | 35                   |

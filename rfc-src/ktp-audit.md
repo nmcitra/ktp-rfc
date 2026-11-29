@@ -16,6 +16,14 @@ normative:
   RFC8174:
 
 informative:
+  KTP-CORE:
+    title: "Kinetic Trust Protocol - Core Specification"
+    author:
+      - name: Chris Perkins
+  KTP-ORACLE:
+    title: "Kinetic Trust Protocol - Trust Oracle Specification"
+    author:
+      - name: Chris Perkins
   KTP-REPAIR:
     title: "Kinetic Trust Protocol - Repair"
     author:

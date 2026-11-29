@@ -43,7 +43,7 @@ informative:
 
 --- abstract
 
-This document specifies Blue Zones for the Kinetic Trust Protocol (KTP). Blue Zones are network segments where KTP is enforced—safe harbors on the internet where agents operate under environment- derived constraints with cryptographic trust guarantees.
+This document specifies Blue Zones for the Kinetic Trust Protocol (KTP). Blue Zones are zones in which KTP is enforced at a declared Enforcement Class—safe harbors on the internet where agents operate under environment- derived constraints with cryptographic trust guarantees.
 
 The specification covers zone types and gradients, zone discovery mechanisms, ingress and egress protocols, and zone governance requirements.
 
@@ -67,7 +67,7 @@ This uncertainty creates several problems:
 
 1. Liability Ambiguity: Without clear governance, it's unclear who is responsible when things go wrong.
 
-Blue Zones solve these problems by creating network segments where:
+Blue Zones solve these problems by creating zones where:
 
 - KTP enforcement is guaranteed
 - Trust is portable and visible
@@ -94,7 +94,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Blue Zone: A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-ZONES sets. The Wild enforces no KTP and is not a Blue Zone.
+Blue Zone: A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-ZONES sets. The Wild enforces no KTP and is not a Blue Zone. Blue also names one of the four classes; a class is written with the word class or by its section.
 
 Class Step: A boundary across which a Ring's Enforcement Class is strictly harder than its Enclosure's.
 

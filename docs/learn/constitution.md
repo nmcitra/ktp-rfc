@@ -566,7 +566,7 @@ We do not attempt to govern the entire internet. We build islands of enforcement
 
 === "Mandate"
     !!! info "The Mandate"
-        KTP is enforced within designated **Blue Zones** — network segments where agents operate under environment-derived constraints with cryptographic trust guarantees.
+        KTP is enforced within designated **Blue Zones** — zones where agents operate under environment-derived constraints with cryptographic trust guarantees.
 
 === "Spectrum"
     | Zone | Enforcement Level |

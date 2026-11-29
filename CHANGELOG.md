@@ -748,21 +748,23 @@ directions (#182 §2); the definitions are the maintainer's.
   - KTP-CORE: Base Trust (E_base), Action Risk (A), Effective Trust Score
     (E_trust), Risk Factor (R), Trajectory, Trajectory Chain, Risk Factors,
     Soul (Sovereignty Veto), Soul Veto, Mass, Context Signals, Kinetic
-    Envelope, External Root, Person, Episode and the Zeroth Law.
+    Envelope, External Root, Person, Episode, Trust Proof and the Zeroth
+    Law.
   - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, Policy Decision
     Point (PDP), Policy Enforcement Point (PEP), and the five tiers: Admin
     Mode, Operator Mode, Analyst Mode, Observer Mode and Hibernation.
   - KTP-IDENTITY: Proof of Resilience, Lineage, Sponsorship and
     Sponsorship Bond.
   - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
-    System.
+    System. KTP-CRYPTO: Threshold Signature.
 - The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Policy
   Decision Point (PDP), Policy Enforcement Point (PEP), Proof of Resilience,
   Silent Veto, Sponsorship Bond and Trust Tier; in Enforce,
   Action Risk (A), Effective Trust Score (E_trust), Hibernation Mode and
   Soul Veto; in Attenuation, Autonomy (A), Environmental Stability (E),
   E_base, Risk Factor (R) and Zeroth Law; in Identity, Trajectory Chain; in
-  Audit, Attestation; in Zones, Cyan Zone, Deep Blue Zone and Green Zone; in
+  Audit, Attestation; in Oracle, Threshold Signature and Trust Proof; in
+  Zones, Cyan Zone, Deep Blue Zone and Green Zone; in
   Migration, Green Zone and Legacy System. "Autonomy" and "environmental
   stability" stay the law's plain glosses and head no definition.
 - The fifth tier is Hibernation, as the threshold table, the Trust Tier list
@@ -800,7 +802,9 @@ directions (#182 §2); the definitions are the maintainer's.
 - Three requirements change with the vocabulary (#182 §2.3). KTP-PRIVACY's
   PBD-001 cites the DECISIONS.md process where it named a Privacy Working
   Group, and a new purpose no longer requires Technical Committee approval.
-  Neither body was ever constituted; KTP-PROBLEMS keeps both as history.
+  Neither body was ever constituted. KTP-PROBLEMS still names both in its
+  mitigations; that text is unchanged. DECISIONS.md has no privacy-specific
+  review, and none is added here.
   "Constitutional Laws" is HISTORICAL: the Deep Blue and Blue class profiles
   require full KTP enforcement, and the parenthetical "all seven
   Constitutional Laws" is struck.
@@ -815,6 +819,33 @@ directions (#182 §2); the definitions are the maintainer's.
   their heads' full names. Sponsored, Independent and Guarantor name their
   generations, and Independent no longer says the bond has closed, which
   KTP-IDENTITY Section 8.2 contradicts.
+- Blue Zone's head also says that Blue names one of the four classes, and
+  that a class is written with the word class or by its section.
+- Base Trust (E_base) names both terms of the composition for every subject,
+  the Proof of Resilience and the External Root term (KTP-CORE Section 5.1),
+  where it named the root instrument for a person only.
+- Admin Mode's Mass Ceiling condition is a software agent's; KTP-ENFORCE
+  Section 5.1.1 already exempts a person from it. Hibernation's entry names
+  its exit, E_trust 24 or above, sustained (KTP-ENFORCE Section 8.4).
+- Proof of Resilience names the three conducts KTP-IDENTITY Section 5.1
+  attests: successful acts, graceful degradation and correct recovery.
+- Trust Proof and Threshold Signature were each defined in two documents
+  (#229). Core's Trust Proof entry takes the issuer from Oracle's and names
+  its contract, specifications/trust-proof.md; KTP-CRYPTO keeps Threshold
+  Signature; Oracle's two entries point.
+- The body follows the heads. KTP-ATTENUATION's sections and KTP-GOVERNANCE's
+  table are headed Action Risk (A), and KTP-CORE Section 4.1 labels A the
+  same way; KTP-ENFORCE's sections are headed Hibernation; KTP-ORACLE's node
+  diagram counts seven signal domains, as the catalogue has; KTP-ZONES'
+  abstract and the constitution's Article VIII call a Blue Zone a zone, not
+  a network segment; the constitution's Article III speaks of three lineage
+  stages and of a sponsor staking Base Trust (E_base); the Kinetic Envelope
+  entry places its vectors in specifications/conformance/.
+- KTP-ATTENUATION, KTP-AUDIT, KTP-MIGRATION and KTP-ORACLE declare the KTP
+  documents their entries point to.
+- `README.md` and the learn pages follow: the veto is "without override",
+  a Blue Zone is a zone, and the inputs are five weighted inputs and the
+  Soul veto, with `moment_criticality` beside them as a demand-side input.
 
 Class: Vocabulary, through the release decision (#182); this entry rides it.
 No MUST is added and nothing on the wire changes. The old-to-new mapping is

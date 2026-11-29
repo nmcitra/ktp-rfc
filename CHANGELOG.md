@@ -746,13 +746,14 @@ directions (#182 §2); the definitions are the maintainer's.
   Every other entry for it is a one-line pointer to that home and defines
   nothing.
   - KTP-CORE: Base Trust (E_base), Action Risk (A), Effective Trust Score
-    (E_trust), Trajectory, Risk Factors, Soul (Sovereignty Veto), Soul Veto,
-    Mass, Context Signals, Kinetic Envelope, External Root, Person, Episode
-    and the Zeroth Law.
+    (E_trust), Risk Factor (R), Trajectory, Trajectory Chain, Risk Factors,
+    Soul (Sovereignty Veto), Soul Veto, Mass, Context Signals, Kinetic
+    Envelope, External Root, Person, Episode and the Zeroth Law.
   - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, Policy Decision
     Point (PDP), Policy Enforcement Point (PEP), and the five tiers: Admin
     Mode, Operator Mode, Analyst Mode, Observer Mode and Hibernation.
-  - KTP-IDENTITY: Proof of Resilience, Lineage and Sponsorship.
+  - KTP-IDENTITY: Proof of Resilience, Lineage, Sponsorship and
+    Sponsorship Bond.
   - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
     System.
 - The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Policy

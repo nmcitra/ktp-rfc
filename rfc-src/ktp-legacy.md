@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Legacy Integration Specification"
 abbrev: "KTP-LEGACY"
-date: 2026-11-07
+date: 2026-11-29
 category: exp
 ipr: trust200902
 

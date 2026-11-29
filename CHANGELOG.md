@@ -727,7 +727,6 @@ or what an adjudication token binds.
 Five MUST-bearing sentences enter L11, so this requires a MAJOR release under
 `VERSIONING.md`. It remains unreleased; published tags are unchanged.
 
-
 ### Definitions: one home per term
 
 **Finding:** a term defined in more than one document was defined more than
@@ -819,6 +818,7 @@ directions (#182 §2); the definitions are the maintainer's.
 Class: Vocabulary, through the release decision (#182); this entry rides it.
 No MUST is added and nothing on the wire changes. The old-to-new mapping is
 in MIGRATION.md.
+
 ### R is defined once; Risk Domains are an informative technique
 
 **Finding:** Sensors Section 2.3 and Core Section 5.2.1 defined the Risk

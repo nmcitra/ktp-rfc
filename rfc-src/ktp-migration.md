@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Migration Guide Adoption Pathways from Legacy Systems"
 abbrev: "KTP-MIGRATION"
-date: 2026-11-08
+date: 2026-11-29
 category: exp
 ipr: trust200902
 

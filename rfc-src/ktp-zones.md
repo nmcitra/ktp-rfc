@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Blue Zone Specification"
 abbrev: "KTP-ZONES"
-date: 2026-11-08
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -43,7 +43,7 @@ informative:
 
 --- abstract
 
-This document specifies Blue Zones for the Kinetic Trust Protocol (KTP). Blue Zones are network segments where KTP is enforced—safe harbors on the internet where agents operate under environment- derived constraints with cryptographic trust guarantees.
+This document specifies Blue Zones for the Kinetic Trust Protocol (KTP). Blue Zones are zones in which KTP is enforced at a declared Enforcement Class—safe harbors on the internet where agents operate under environment- derived constraints with cryptographic trust guarantees.
 
 The specification covers zone types and gradients, zone discovery mechanisms, ingress and egress protocols, and zone governance requirements.
 
@@ -67,7 +67,7 @@ This uncertainty creates several problems:
 
 1. Liability Ambiguity: Without clear governance, it's unclear who is responsible when things go wrong.
 
-Blue Zones solve these problems by creating network segments where:
+Blue Zones solve these problems by creating zones where:
 
 - KTP enforcement is guaranteed
 - Trust is portable and visible
@@ -94,13 +94,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Blue Zone: A network segment where KTP is fully enforced, including all seven Constitutional Laws.
+Blue Zone: A zone in which KTP is enforced at a declared Enforcement Class: Green, Cyan, Blue or Deep Blue, each with the requirements its section of KTP-ZONES sets. The Wild enforces no KTP and is not a Blue Zone. Blue also names one of the four classes; a class is written with the word class or by its section.
 
 Class Step: A boundary across which a Ring's Enforcement Class is strictly harder than its Enclosure's.
 
-Cyan Zone: A network segment with partial KTP enforcement, typically excluding some advanced features.
+Cyan Zone: See "Blue Zone".
 
-Deep Blue Zone: A network segment with maximum KTP enforcement, requiring high agent mass and full trajectory verification.
+Deep Blue Zone: See "Blue Zone".
 
 Depth: A ring's depth is its number of enclosures; an outermost ring has depth 0. Deployment depth is the greatest ring depth in the deployment.
 
@@ -114,7 +114,7 @@ Exit Attestation: A signed statement from a zone's Trust Oracle attesting to an 
 
 Federation: A trust relationship between zones that allows portable trust and cross-zone attestations.
 
-Green Zone: A network segment with minimal KTP enforcement, primarily passthrough Trust Proof validation.
+Green Zone: See "Blue Zone".
 
 Ingress: The process of entering a zone, including Trust Proof validation and mass verification.
 
@@ -169,7 +169,7 @@ Deep Blue Zones provide maximum structural enforcement. They are designed for cr
 
 Requirements:
 
-1. Full KTP enforcement (all seven Constitutional Laws)
+1. Full KTP enforcement
 2. Minimum agent mass: E_base >= 70
 3. Full trajectory chain verification
 4. Guarantor lineage required (generation 7+)
@@ -197,11 +197,11 @@ Ingress requirements:
 
 ## Blue Zones
 
-Blue Zones provide full KTP enforcement suitable for enterprise and regulated industries.
+Blue class zones provide full KTP enforcement suitable for enterprise and regulated industries.
 
 Requirements:
 
-1. Full KTP enforcement (all seven Constitutional Laws)
+1. Full KTP enforcement
 2. Minimum agent mass: E_base >= 50
 3. Trajectory chain verification (sampling)
 4. Independent or Guarantor lineage (generation 3+)
@@ -660,10 +660,10 @@ If E_base_zone < zone_min_mass:
 Example:
 
 ~~~
-   Agent from Cyan zone (E_base = 45) entering Blue zone
+   Agent from Cyan zone (E_base = 45) entering Blue class zone
    Federation trust factor for Cyan: 0.8
    E_base_zone = 45 * 0.8 = 36
-   Blue zone min_mass = 50
+   Blue class zone min_mass = 50
    36 < 50: Agent needs sponsorship or quarantine
 ~~~
 

@@ -2,7 +2,7 @@
 title: "Kinetic Trust Protocol (KTP) - Vector Identity Specification"
 abbrev: "KTP-IDENTITY"
 docname: draft-perkins-ktp-identity-00
-date: 2026-11-08
+date: 2026-11-29
 category: exp
 ipr: trust200902
 
@@ -111,13 +111,15 @@ Genesis Transaction: The first transaction in an agent's Trajectory Chain, creat
 
 Laminar Flow: Smooth, consistent agent behavior with predictable velocity and trajectory. Indicates legitimate operation.
 
-Lineage: The evolutionary history and current maturation phase of an agent. Lineages progress from Sponsored through Independent to Guarantor.
+Lineage: A line of agents linked by sponsorship descent, and each agent's stage in it, which derives from its generation alone: Sponsored at generations 0-2, Independent at 3-6, and Guarantor at 7 and above (Section 8.4). A lineage is also the party a rule binds (KTP-GOVERNANCE) and the scope over which Ancestral Authority and Ancestral Liability run. A person has no lineage.
 
-Proof of Resilience: A ledger of attestations demonstrating an agent's successful transactions, weighted by the friction encountered. Forms the primary input to E_base calculation.
+Proof of Resilience: A ledger of attestations of a subject's conduct under friction (successful acts, graceful degradation and correct recovery), each weighted by the friction under which it was made; routine operation under calm conditions (R <= 0.3) earns none. It is the primary input to E_base.
+
+Sponsorship: Liability, not recommendation: a sponsor stakes part of its own standing on an agent or a person through a Sponsorship Bond and is penalized if the sponsored subject misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-FEDERATION Section 5.4 (Cross-Zone Sponsorship)).
 
 Sponsorship Bond: A cryptographic commitment in which a sponsor stakes a portion of the sponsor's own E_base on behalf of a new agent or a new person; the sponsor of a person is a person. The sponsor is penalized if the sponsored subject misbehaves.
 
-Trajectory Chain: A cryptographically linked sequence of transaction records that forms an agent's verifiable history.
+Trajectory Chain: See {{KTP-CORE}}.
 
 Turbulent Flow: Erratic, inconsistent agent behavior with unpredictable velocity and trajectory. Indicates potential compromise or malicious operation.
 
@@ -650,7 +652,7 @@ A Sponsorship Bond closes (the sponsor recovers its staked E_base above the Ance
 
 1. Duration expires without violations, OR
 
-1. The sponsored agent or person reaches intrinsic E_base 80, the Guarantor threshold at which the taper of Section 8.2 (Phase 2: Independent) has reached its floor
+1. The sponsored agent or person reaches intrinsic E_base 80, at which the taper of Section 8.2 (Phase 2: Independent) has reached its floor
 
 Upon closure:
 

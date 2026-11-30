@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Trust Oracle Specification"
 abbrev: "KTP-ORACLE"
-date: 2026-10-28
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -15,9 +15,19 @@ normative:
   RFC2119:
   RFC8174:
 
+informative:
+  KTP-CORE:
+    title: "Kinetic Trust Protocol - Core Specification"
+    author:
+      - name: Chris Perkins
+  KTP-CRYPTO:
+    title: "Kinetic Trust Protocol - Cryptographic Specification"
+    author:
+      - name: Chris Perkins
+
 --- abstract
 
-This document specifies the Trust Oracle for the Kinetic Trust Protocol (KTP).  The Trust Oracle is the authoritative source of trust state within a zone—issuing Trust Proofs, co-signing trajectory records, calculating environmental stability (E), and enforcing Digital Gravity.  The specification covers Oracle architecture, consensus mechanisms, threshold signatures, mesh topology, Oracle accountability, and Oracle-to-Oracle federation.
+This document specifies the Trust Oracle for the Kinetic Trust Protocol (KTP).  The Trust Oracle is the authoritative source of trust state within a zone—issuing Trust Proofs, co-signing trajectory records, calculating the Effective Trust Score (E_trust), and enforcing Digital Gravity.  The specification covers Oracle architecture, consensus mechanisms, threshold signatures, mesh topology, Oracle accountability, and Oracle-to-Oracle federation.
 
 --- middle
 
@@ -27,7 +37,7 @@ The Trust Oracle is the nerve center of a KTP zone.  It performs the calculation
 
 - Collects Context Signal measurements
 
-- Calculates Risk Factor (R) and Environmental Stability (E)
+- Calculates Risk Factor (R) and the Effective Trust Score (E_trust)
 
 - Issues Trust Proofs to agents
 
@@ -63,7 +73,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Attestation: A signed statement by the Oracle confirming some fact about an agent or transaction.
+Attestation: A signed statement about a subject, an act or a crossing: a fact stated by a party that witnessed it, or, at the External Root, an accountable party's statement that it stands behind the subject now ({{KTP-CORE}}). Each attestation type in this set states its own issuer and condition.
 
 Consensus: Agreement among multiple Oracle nodes on trust state.
 
@@ -75,9 +85,9 @@ Quorum: The required number of distinct, independently controlled members of the
 
 Split Brain: A failure mode where different groups accept conflicting records as the same committed position in the shared history.
 
-Threshold Signature: A cryptographic signature requiring k-of-n participants to produce.
+Threshold Signature: See {{KTP-CRYPTO}}.
 
-Trust Proof: A signed attestation of an agent's current trust state, issued by the Oracle.
+Trust Proof: See {{KTP-CORE}}.
 
 # Oracle Architecture
 
@@ -91,7 +101,7 @@ A single Oracle node contains:
 |                                                                  |
 |  +------------------------------------------------------------+  |
 |  |                    Signal Collector                        |  |
-|  |   Receives measurements from all six signal domains        |  |
+|  |   Receives measurements from all seven signal domains      |  |
 |  +------------------------------------------------------------+  |
 |                              |                                   |
 |  +------------------------------------------------------------+  |
@@ -573,7 +583,7 @@ Revocation reasons:
 
 The recursive constraint principle: Oracles are subject to KTP.
 
-Oracle actions have autonomy (A):
+Oracle actions have Action Risk (A):
 
 - Issuing Trust Proof: A = 10
 

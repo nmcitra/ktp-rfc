@@ -166,8 +166,8 @@ This law precedes all others. It defines the hard boundary between permitted act
         We call this the **Silent Veto**.
         
         - It requires no human intervention
-        - It generates no appeal
-        - It admits no exception
+        - It admits no exception: a correctly evaluated veto cannot be overridden
+        - Explanation, review and factual correction remain available
         
         The environment measures, the equation calculates, and if A > E, the action simply **does not occur**.
 
@@ -566,7 +566,7 @@ We do not attempt to govern the entire internet. We build islands of enforcement
 
 === "Mandate"
     !!! info "The Mandate"
-        KTP is enforced within designated **Blue Zones** — network segments where agents operate under environment-derived constraints with cryptographic trust guarantees.
+        KTP is enforced within designated **Blue Zones** — zones where agents operate under environment-derived constraints with cryptographic trust guarantees.
 
 === "Spectrum"
     | Zone | Enforcement Level |

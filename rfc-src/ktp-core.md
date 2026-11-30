@@ -2,7 +2,7 @@
 title: "Kinetic Trust Protocol (KTP) - Core Specification"
 abbrev: "KTP-CORE"
 docname: draft-perkins-ktp-core-00
-date: 2026-11-08
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -124,63 +124,75 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 This section defines terms used throughout this specification.
 
-Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a requested action. Higher values indicate more dangerous actions (e.g., "read public data" = 10, "delete database" = 85).
+Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a requested action, independent of who is requesting it. Higher values indicate more dangerous actions (e.g., "read public data" = 10, "delete database" = 85). Declared moment criticality raises it (L14).
 
-Adaptive Dormancy: The progressive reduction of agent capabilities as environmental conditions degrade. Agents "hibernate" rather than fail.
+Adaptive Dormancy: See {{KTP-ENFORCE}}.
 
-Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability. For a software agent it is derived from its Proof of Resilience and lineage; for a person it is composed from the acts the person signed under this protocol and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
+Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, composed from its Proof of Resilience, computed over its trajectory, from its External Root term and, where the zone declares a peer share, from Peer Signals (Section 5.1), and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
 
-Blue Zone: A network segment where KTP is enforced. Agents within Blue Zones operate under environment-derived constraints.
+Blue Zone: See {{KTP-ZONES}}.
 
 Clearance: See specifications/hand-back.md.
+
+Context Signals: The catalogue of what can be measured about an environment, organized in seven domains and kept in catalog/. No decision reads it directly; each Risk Factor is a named aggregation over a declared subset of it.
 
 Context Tensor: Retired name for what is now split into Context Signals (the measurement catalogue) and the Risk Factors (five weighted inputs plus the Soul veto). See Section 6.
 
 Data Sovereignty: The principle that data is subject to the laws, customs, and governance structures of the nation or community from which it originates or to which it pertains.
 
-Effective Trust Score (E_trust): The subject's final Trust Score after environmental deflation, calculated as E_base * (1 - R). It supplies E for a software agent's capacity check. A person's operational E is established separately under the reviewed adapter, and eligibility is a separate requirement ({{KTP-HUMAN}}).
+Effective Trust Score (E_trust): The standing of the subject-environment relationship at the moment of the act, measured by the zone the subject is in and calculated as E_base * (1 - R). It supplies E for a software agent's capacity check. A person's operational E is established separately under the reviewed adapter, and eligibility is a separate requirement ({{KTP-HUMAN}}). Trust Score is its short form.
+
+Episode: A unit of activity that one adjudication governs, named by a parent episode identifier that is fixed before execution and carried by every event in it (L1). One event may belong to several episodes; precedence between them, and how an episode terminates or merges, are not yet specified (L6).
 
 Execution Observation: A record made at the execution boundary, bound to the decision it answers, of whether a consequential action was dispatched. It attests what the decision record never does, that the action was or was not sent; a dispatch is not an effect, and an effect needs its own evidence. See Section 7.6 (Execution Observation).
 
-External Root: The person at the end of the accountability chain behind a subject, and the terminator behind that person: an employer, a licensing body, or a board. In the E_base composition, the External Root term is the share the instrument that person stands behind supplies. See Section 5.1.
+External Root: The person at the end of the accountability chain behind a subject, and the terminator behind that person: an employer, a licensing body, or a board. In the E_base composition, the External Root term is the share the instrument that person stands behind supplies. See Section 5.1.1.
 
 Hand-Back: See specifications/hand-back.md.
+
+Kinetic Envelope: The per-action decision of whether an environment can safely carry an action, right now, on its path: it applies A <= E and raises supervision as the action's demand approaches what the environment can carry. Its interface, decision contract and conformance suite are fixed by specifications/kinetic-envelope.md; the vectors are in specifications/conformance/.
 
 Kinetic Permission: Authorization that depends on real-time environmental state rather than static credentials.
 
 Lease: See specifications/hand-back.md.
 
-Lineage: The evolutionary history of an agent, from Sponsored (dependent on sponsor) through Independent (building own mass) to Guarantor (fully autonomous).
+Lineage: See {{KTP-IDENTITY}}.
+
+Mass: An agent's accumulated standing, measured as its E_base: the slow variable the Mass Ceiling bounds. The per-agent Mass Ceiling and the Mitosis Protocol bound one agent ({{KTP-ENFORCE}}); they do not bound a lineage's combined consequence.
 
 Person: A human subject of this specification, as an account in a zone. A person's trajectory is the ledger of acts they signed under the protocol; nothing else about the person enters it.
 
-Policy Decision Point (PDP): A component that evaluates Trust Proofs and makes authorization decisions based on A <= E.
+Policy Decision Point (PDP): See {{KTP-ENFORCE}}.
 
-Policy Enforcement Point (PEP): A component that enforces PDP decisions by allowing, blocking, or throttling agent actions.
+Policy Enforcement Point (PEP): See {{KTP-ENFORCE}}.
 
-Proof of Resilience: A cryptographically signed ledger of a subject's successful acts in high-friction environments. See \[KTP-IDENTITY].
+Proof of Resilience: See {{KTP-IDENTITY}}.
 
 Risk Factor (R): A normalized value (0-1) representing aggregated environmental stress. Derived from Context Signals.
 
-Silent Veto: The automatic denial of an action when A > E, without requiring human intervention.
+Risk Factors: The six named measurements a decision consumes: five weighted inputs aggregated into the Risk Factor (R), namely evidence_density, trust_trend, adversarial_pressure, update_resistance and attestation_coverage, and the Soul veto, evaluated before aggregation and never weighted. In the Trust Proof the five weighted inputs are carried under `context`; Soul is carried separately under `soul`. The criticality of the moment is not a Risk Factor; it is a demand-side input that raises A (L14).
 
-Soul (Sovereignty Veto): The sixth named measurement, representing ethical, legal, and spiritual constraints of data or location. Unlike the five weighted inputs, Soul acts as a binary veto rather than a weighted contributor to the Risk Factor.
+Silent Veto: See {{KTP-ENFORCE}}.
 
-Soul Veto: The automatic denial of an action when sovereignty constraints are violated (S = 1), regardless of Trust Score. Takes precedence over the standard Silent Veto evaluation.
+Soul (Sovereignty Veto): The named measurement of the ethical, legal and spiritual constraints of data or location, queried from the sovereignty frameworks a deployment declares. It is a binary veto evaluated before aggregation and never a weighted input to the Risk Factor.
 
-Sponsorship Bond: A cryptographic commitment in which a sponsor stakes part of the sponsor's own E_base on behalf of a new agent or a new person; the sponsor of a person is a person. See {{KTP-IDENTITY}}.
+Soul Veto: The automatic denial of an action when a declared framework finds a sovereignty constraint violated or cannot answer (S = 1), regardless of Trust Score; it takes precedence over the Silent Veto.
 
-Trajectory Chain: A cryptographically linked chain of agent transactions, where each link includes agent signature, environment attestation, and previous state hash. See {{KTP-IDENTITY}}.
+Sponsorship Bond: See {{KTP-IDENTITY}}.
+
+Trajectory: A subject's ledger of acts under this protocol: its transactions for a software agent, the acts the person signed for a person. For a software agent, the Trajectory Chain is its cryptographically linked form, and a trajectory record is one signed entry in it (specifications/trajectory-signatures.md).
+
+Trajectory Chain: A cryptographically linked chain of agent transactions, where each link includes agent signature, environment attestation, and previous state hash.
 
 Trust Leash: The metaphorical constraint on agent autonomy that tightens (shorter leash) as environmental risk increases.
 
 Trust Oracle: A distributed authority responsible for calculating Trust Scores, signing Trust Proofs, and attesting to agent transactions.
 
-Trust Proof: A signed token (extending JWT) that carries the current Trust Score, its velocity, and environmental context.
+Trust Proof: A signed token (extending JWT), issued by the Trust Oracle, that carries the current Trust Score, its velocity, and environmental context. Its contract is specifications/trust-proof.md.
 
 Trust Score: See "Effective Trust Score (E_trust)".
 
-Trust Tier: A capability level (Admin Mode, Operator Mode, Analyst Mode, Observer Mode, Hibernation) determined by E_trust thresholds.
+Trust Tier: See {{KTP-ENFORCE}}.
 
 Trust Velocity (dE/dt): The rate of change of the Trust Score over time. Rapid negative velocity indicates deteriorating conditions.
 
@@ -307,7 +319,7 @@ The Zeroth Law is the foundational constraint of KTP:
 Where:
 
 ~~~
-   A (Autonomy): The intrinsic risk score of the requested action,
+   A (Action Risk): The intrinsic risk score of the requested action,
    expressed as a value from 0 to 100. This value is determined by
    the action's potential impact and is assigned by the system
    administrator or derived from action classification rules.
@@ -1601,6 +1613,13 @@ Adjacent but distinct: J also fails to survive actor substitution unless the
 actor-binding law is stated and enforced. That failure has a named repair and is
 carried as a spec obligation, not a limit.
 
+Note (informative): W <= J is the should-gate of Tamed Autonomy, the normative
+layer that runs on top of KTP. W is the judgment an act demands and J the
+judgment its actor has earned. A <= E asks whether the environment can carry an
+act; W <= J asks whether the act should be automated at all. This specification
+defines neither term and evaluates neither; this limit names J to record that a
+measured J can be gamed.
+
 ## L5. The terminal generation ceiling never binds arithmetically
 
 The generation-7+ ceiling on E_{base} is 100, and the composition reaches 100
@@ -2063,7 +2082,7 @@ are restated against the Hibernation threshold.
 
 This specification does not yet state how infrastructure is modified in a zone
 whose Mass Ceiling is below 95: {{KTP-ENFORCE}} makes Admin Mode available
-only at a ceiling of 95 or more and recommends 92 for Blue zones and 90 for
+only at a ceiling of 95 or more and recommends 92 for Blue class zones and 90 for
 Cyan, so no software agent in such a zone can reach the Action Risk of 95 that
 Section 8.1 (Action Risk Classification) gives infrastructure modification.
 
@@ -2076,9 +2095,9 @@ administration.
 This specification does not yet state when a sponsorship stake ends: Section
 5.1 (Base Trust (E_base)) ends it at tether release, between the second and
 third generation, as the phase table of {{KTP-IDENTITY}} does, while the bond
-of {{KTP-IDENTITY}} closes only when the agent's intrinsic Base Trust reaches
-80, which the generation ceilings put out of reach before the sixth
-generation.
+of {{KTP-IDENTITY}} closes when its duration expires without violations or
+when the agent's intrinsic Base Trust reaches 80, which the generation
+ceilings put out of reach before the sixth generation.
 
 Converts to spec text when one end condition is stated and the other text
 cites it.

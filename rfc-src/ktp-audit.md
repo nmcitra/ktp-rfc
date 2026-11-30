@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Flight Recorder Specification"
 abbrev: "KTP-AUDIT"
-date: 2026-11-08
+date: 2026-11-29
 category: exp
 ipr: trust200902
 
@@ -16,6 +16,14 @@ normative:
   RFC8174:
 
 informative:
+  KTP-CORE:
+    title: "Kinetic Trust Protocol - Core Specification"
+    author:
+      - name: Chris Perkins
+  KTP-ORACLE:
+    title: "Kinetic Trust Protocol - Trust Oracle Specification"
+    author:
+      - name: Chris Perkins
   KTP-REPAIR:
     title: "Kinetic Trust Protocol - Repair"
     author:
@@ -75,7 +83,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Attestation: A cryptographically signed statement about an agent's behavior, issued by the Trust Oracle after successful transaction.
+Attestation: See {{KTP-ORACLE}}.
 
 Decision Geometry: The portable deterministic evaluation record defined by specifications/decision-geometry.md; distinct from Flight Recorder storage, a Trajectory Chain record, and execution outcome.
 

@@ -328,7 +328,7 @@ To enforce the Zeroth Law, KTP must measure both A (action risk) and E (environm
 
 </div>
 
-### The Seven Named Inputs
+### The Named Inputs
 
 <div class="dimension-table-simple ktp-animate" markdown>
 

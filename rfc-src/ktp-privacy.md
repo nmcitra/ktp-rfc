@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Privacy Specification"
 abbrev: "KTP-PRIVACY"
-date: 2026-11-08
+date: 2026-11-29
 category: exp
 ipr: trust200902
 
@@ -202,7 +202,7 @@ PURPOSE-ELIGIBILITY: Eligibility for a specified human operation - Data: Necessa
 
 Data collected for PURPOSE-TRUST: - SHALL NOT be used for employee monitoring - SHALL NOT be used for performance evaluation - SHALL NOT be used for marketing - SHALL NOT be used for law enforcement (without legal process) - SHALL NOT be shared with third parties (without consent)
 
-New purposes require: - Privacy Impact Assessment - Data subject notification - Consent (where consent is the legal basis) - Technical Committee approval (for specification changes)
+New purposes require: - Privacy Impact Assessment - Data subject notification - Consent (where consent is the legal basis)
 
 ### Implementation Requirements
 
@@ -738,7 +738,7 @@ Privacy by Design (PbD) principles (Ann Cavoukian):
 
 ### KTP Privacy by Design
 
-PBD-001: Privacy requirements in every RFC - Every specification includes privacy section - Privacy Working Group reviews all changes
+PBD-001: Privacy requirements in every RFC - Every specification includes privacy section - All changes are reviewed under the DECISIONS.md process
 
 PBD-002: Privacy-preserving defaults - Minimal data collection by default - Shortest retention by default - Most restrictive sharing by default
 

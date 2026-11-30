@@ -39,9 +39,9 @@ Trust isn't a yes/no flag. It's a field. **Context Signals** capture the real-ti
   </div>
 </div>
 
-## The Seven Named Inputs
+## The Named Inputs
 
-The Risk Factors are expressed across seven named inputs. Click any input to explore its mechanics.
+The Risk Factors are five weighted inputs and the Soul veto. This page also covers `moment_criticality`, a demand-side input that raises A and is not a Risk Factor. Click any input to explore its mechanics.
 
 <div class="dimension-cards-grid">
   <a href="#__tabbed_2_1" class="dimension-card-mini">

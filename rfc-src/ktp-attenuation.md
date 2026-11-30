@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Capability Attenuation Specification"
 abbrev: "KTP-ATTENUATION"
-date: 2026-11-14
+date: 2026-11-29
 category: exp
 ipr: trust200902
 
@@ -14,6 +14,20 @@ author:
 normative:
   RFC2119:
   RFC8174:
+
+informative:
+  KTP-CORE:
+    title: "Kinetic Trust Protocol - Core Specification"
+    author:
+      - name: Chris Perkins
+  KTP-HUMAN:
+    title: "Kinetic Trust Protocol - Human Integration"
+    author:
+      - name: Chris Perkins
+  KTP-REPAIR:
+    title: "Kinetic Trust Protocol - Repair"
+    author:
+      - name: Chris Perkins
 
 --- abstract
 
@@ -60,23 +74,23 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 # Terminology
 
-Autonomy (A):  The risk level of an agent's attempted action, measured on a scale of 0-100.  Higher values indicate greater potential impact.
+Autonomy (A):  See "Action Risk (A)" in {{KTP-CORE}}.
 
 Capability Attenuation:  The enforcement mechanism that applies physical constraints to agents based on environmental conditions and action risk.  Also known as Digital Gravity.
 
-Environmental Stability (E):  The environment's current capacity to absorb risk, derived from Context Signal measurements. E = E_base × (1 - R).
+Environmental Stability (E):  See "Effective Trust Score (E_trust)" in {{KTP-CORE}}.
 
-E_base:  Base trust level derived from agent's Proof of Resilience and trajectory history.
+E_base:  See "Base Trust (E_base)" in {{KTP-CORE}}.
 
 Gravity Well:  A region of increased constraint around high-risk actions or degraded environmental conditions.
 
 Latency Injection:  The deliberate introduction of delay into agent operations as a constraint mechanism.
 
-Risk Factor (R):  Environmental risk derived from Context Signal measurements, ranging from 0.0 (minimal risk) to 1.0 (maximum risk).
+Risk Factor (R):  See {{KTP-CORE}}.
 
 Time Dilation:  The apparent slowing of agent-experienced time relative to wall-clock time, achieved through latency injection and processing delays.
 
-Zeroth Law:  The fundamental constraint A ≤ E that governs all KTP operations.
+Zeroth Law:  See {{KTP-CORE}}.
 
 # The Zeroth Law
 
@@ -100,9 +114,9 @@ This inequality MUST be evaluated for every agent action.  If the inequality hol
 
 ## Component Calculation
 
-### Autonomy (A)
+### Action Risk (A)
 
-Autonomy is the risk level of an attempted action.  It is calculated based on:
+Action Risk is the risk level of an attempted action.  It is calculated based on:
 
 ~~~
    A = base_risk(action_type) × target_sensitivity(resource) ×
@@ -136,9 +150,9 @@ Example calculations:
       A = 90 × 2.0 × 5.0 × 2.0 = 1800 (capped at 100)
 ~~~
 
-### Environmental Stability (E)
+### Effective Trust Score (E_trust)
 
-Environmental Stability represents the system's current capacity to absorb risk:
+The Effective Trust Score supplies E, the system's current capacity to absorb risk:
 
 ~~~
    E = E_base × (1 - R)

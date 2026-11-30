@@ -61,7 +61,7 @@ E_trust = E_base × (1 - R)
 
 `E_base` is what an agent has earned along its trajectory. `R` deflates it by
 what the environment is doing. When `A > E_trust` the action is denied without
-appeal — the Silent Veto. Denial is a consequence of the arithmetic, not a
+override — the Silent Veto. Denial is a consequence of the arithmetic, not a
 judgment about the agent.
 
 ### Trust tiers

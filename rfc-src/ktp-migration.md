@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Migration Guide Adoption Pathways from Legacy Systems"
 abbrev: "KTP-MIGRATION"
-date: 2026-11-08
+date: 2026-11-29
 category: exp
 ipr: trust200902
 
@@ -23,6 +23,14 @@ informative:
     date: 2005-03
   SPIFFE:
     title: "Secure Production Identity Framework for Everyone"
+    author:
+      - name: Chris Perkins
+  KTP-LEGACY:
+    title: "Kinetic Trust Protocol - Legacy Integration Specification"
+    author:
+      - name: Chris Perkins
+  KTP-ZONES:
+    title: "Kinetic Trust Protocol - Blue Zone Specification"
     author:
       - name: Chris Perkins
 
@@ -118,9 +126,9 @@ Dual-Stack: Operating both legacy authorization and KTP simultaneously, with con
 
 Full Enforcement: Complete reliance on KTP for authorization decisions, with legacy systems retired or relegated to identity provision.
 
-Green Zone: KTP zone type with minimal enforcement, suitable as transition boundary between Wild (no KTP) and Blue (full KTP).
+Green Zone: See "Blue Zone" in {{KTP-ZONES}}.
 
-Legacy System: Existing authorization infrastructure (OAuth, SAML, API keys, etc.) operating before KTP adoption.
+Legacy System: See {{KTP-LEGACY}}.
 
 Migration Stage: A defined phase in the transition from legacy authorization to KTP enforcement, each with specific characteristics and success criteria.
 

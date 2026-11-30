@@ -727,6 +727,137 @@ or what an adjudication token binds.
 Five MUST-bearing sentences enter L11, so this requires a MAJOR release under
 `VERSIONING.md`. It remains unreleased; published tags are unchanged.
 
+### Definitions: one home per term
+
+**Finding:** a term defined in more than one document was defined more than
+once, and the copies had drifted. Attenuation derived E_base from Proof of
+Resilience and trajectory history, Core from Proof of Resilience and lineage;
+Audit's Attestation was issued by the Trust Oracle after a successful
+transaction, while Oracle's confirmed some fact about an agent or transaction.
+Attenuation headed its entries for A and E with the law's plain glosses,
+"Autonomy" and "Environmental Stability". Lineage named one agent's history
+while the governance, composition and repair texts used it for the group a
+rule binds. Trajectory, Risk Factors, Sponsorship, Mass, Context Signals, the
+Kinetic Envelope and four of the five Trust Tiers had no Terminology entry in
+any specification. The release proposal published the rules and the
+directions (#182 §2); the definitions are the maintainer's.
+
+- Each term below is defined once, in the Terminology section of its home.
+  Every other entry for it is a one-line pointer to that home and defines
+  nothing.
+  - KTP-CORE: Base Trust (E_base), Action Risk (A), Effective Trust Score
+    (E_trust), Risk Factor (R), Trajectory, Trajectory Chain, Risk Factors,
+    Soul (Sovereignty Veto), Soul Veto, Mass, Context Signals, Kinetic
+    Envelope, External Root, Person, Episode, Trust Proof and the Zeroth
+    Law.
+  - KTP-ENFORCE: Trust Tier, Silent Veto, Adaptive Dormancy, Policy Decision
+    Point (PDP), Policy Enforcement Point (PEP), and the five tiers: Admin
+    Mode, Operator Mode, Analyst Mode, Observer Mode and Hibernation.
+  - KTP-IDENTITY: Proof of Resilience, Lineage, Sponsorship and
+    Sponsorship Bond.
+  - KTP-ORACLE: Attestation. KTP-ZONES: Blue Zone. KTP-LEGACY: Legacy
+    System. KTP-CRYPTO: Threshold Signature.
+- The pointers: in Core, Adaptive Dormancy, Blue Zone, Lineage, Policy
+  Decision Point (PDP), Policy Enforcement Point (PEP), Proof of Resilience,
+  Silent Veto, Sponsorship Bond and Trust Tier; in Enforce,
+  Action Risk (A), Effective Trust Score (E_trust), Hibernation Mode and
+  Soul Veto; in Attenuation, Autonomy (A), Environmental Stability (E),
+  E_base, Risk Factor (R) and Zeroth Law; in Identity, Trajectory Chain; in
+  Audit, Attestation; in Oracle, Threshold Signature and Trust Proof; in
+  Zones, Cyan Zone, Deep Blue Zone and Green Zone; in
+  Migration, Green Zone and Legacy System. "Autonomy" and "environmental
+  stability" stay the law's plain glosses and head no definition.
+- The fifth tier is Hibernation, as the threshold table, the Trust Tier list
+  and SN-004 name it.
+- Blue Zone is one generic head: a zone in which KTP is enforced at a
+  declared Enforcement Class, Green, Cyan, Blue or Deep Blue, each with the
+  requirements of its section of KTP-ZONES. The Wild enforces no KTP and is
+  not a Blue Zone.
+- The Risk Factors are five weighted inputs and the Soul veto, the count
+  #164 set. In the Trust Proof the five travel under `context` and Soul
+  separately under `soul`. Soul is never a weighted input, and the
+  criticality of the moment is a demand-side input that raises A and never
+  enters R (L14). The count departs from #182 §2.1's "six weighted inputs"
+  and "no wire change", which predate #164. The `context` and `soul`
+  wording follows @martherus on #182.
+- The Soul Veto has one home, in Core beside Soul. Its entry names a declared
+  framework that cannot answer, which KTP-SENSORS already resolves to the
+  veto.
+- Lineage carries both senses: a line of agents linked by sponsorship
+  descent with each agent's stage in it, and the party a rule binds. The
+  stage derives from generation alone, as KTP-IDENTITY Section 8.4 already
+  requires. A person has no lineage.
+- KTP-IDENTITY Section 6.4 no longer calls intrinsic E_base 80 "the
+  Guarantor threshold", and MIGRATION.md Section 2.7 no longer sets a
+  stage-3 threshold at `intrinsic_E_base > 80`. Both read as a stage
+  boundary, which KTP-IDENTITY Section 8.4 rules out. 80 stays one of the
+  bond's closure conditions, beside duration expiry, and L21 now names
+  both; when a stake ends is L21's question. Vector FD27's reason text drops
+  the phrase too. The 2.0.0 entry below stands as released.
+- The episode, which Limits L1 and L6 use and no entry defined, gains a
+  minimal entry in Core (#182 §2.3).
+- Limits L4 gains an informative note: W <= J is the should-gate of Tamed
+  Autonomy, which this specification neither defines nor evaluates (#182
+  §2.3).
+- Three requirements change with the vocabulary (#182 §2.3). KTP-PRIVACY's
+  PBD-001 cites the DECISIONS.md process where it named a Privacy Working
+  Group, and a new purpose no longer requires Technical Committee approval.
+  Neither body was ever constituted. KTP-PROBLEMS still names both in its
+  mitigations; that text is unchanged. DECISIONS.md has no privacy-specific
+  review, and none is added here.
+  "Constitutional Laws" is HISTORICAL: the Deep Blue and Blue class profiles
+  require full KTP enforcement, and the parenthetical "all seven
+  Constitutional Laws" is struck.
+- `constitution.txt`, Article IV: Section 1 said the veto "generates no
+  appeal". It now says a correctly evaluated veto cannot be overridden while
+  explanation, review and factual correction remain available. The Article
+  table reads "Denial without override".
+  Section 2(b) drops "no explanation beyond the numbers", which Section 1
+  and KTP-HUMAN's explanation requirement contradict.
+- `glossary.md` follows the homes. Each entry with a home carries that
+  home's definition and names the home, and E_base, E_trust, R and Soul take
+  their heads' full names. Sponsored, Independent and Guarantor name their
+  generations, and Independent no longer says the bond has closed, which
+  KTP-IDENTITY Section 8.2 contradicts.
+- Blue Zone's head also says that Blue names one of the four classes, and
+  that a class is written with the word class or by its section.
+- Base Trust (E_base) names the terms of the composition for every subject:
+  the Proof of Resilience, the External Root term and, where the zone
+  declares a peer share, Peer Signals (KTP-CORE Section 5.1). It named the
+  root instrument for a person only.
+- Admin Mode's Mass Ceiling condition is a software agent's; KTP-ENFORCE
+  Section 5.1.1 already exempts a person from it.
+- Proof of Resilience names the three conducts KTP-IDENTITY Section 5.1
+  attests: successful acts, graceful degradation and correct recovery.
+- Trust Proof and Threshold Signature were each defined in two documents
+  (#229). Core's Trust Proof entry takes the issuer from Oracle's and names
+  its contract, specifications/trust-proof.md; KTP-CRYPTO keeps Threshold
+  Signature; Oracle's two entries point.
+- The body follows the heads. KTP-ATTENUATION's two sections are headed
+  Action Risk (A) and Effective Trust Score (E_trust); KTP-GOVERNANCE's
+  Section 4.3 is Governor Action Risk Calculation, its table is headed
+  Base Action Risk (A), and its governors have Action Risk and E; KTP-ORACLE
+  calculates the Effective Trust Score (E_trust) and its actions have Action
+  Risk (A); KTP-CORE Section 4.1 labels A the same way. The constitution,
+  the README and the learn pages keep "A = Autonomy": it is the law's plain
+  gloss. In KTP-ZONES and KTP-CORE L20 the Blue class is written "Blue class
+  zone". KTP-ENFORCE's sections are headed Hibernation; KTP-ORACLE's node
+  diagram counts seven signal domains, as the catalogue has; KTP-ZONES'
+  abstract and the constitution's Article VIII call a Blue Zone a zone, not
+  a network segment; the constitution's Article III speaks of three lineage
+  stages and of a sponsor staking Base Trust (E_base); the Kinetic Envelope
+  entry places its vectors in specifications/conformance/.
+- KTP-ATTENUATION, KTP-AUDIT, KTP-MIGRATION and KTP-ORACLE declare the KTP
+  documents their entries point to.
+- `README.md` and the learn pages follow: the README's veto is "without
+  override"; on the learn pages a Blue Zone is a zone, and the inputs are
+  five weighted inputs and the Soul veto, with `moment_criticality` beside
+  them as a demand-side input.
+
+Class: Vocabulary, through the release decision (#182); this entry rides it.
+No MUST is added and nothing on the wire changes. The old-to-new mapping is
+in MIGRATION.md.
+
 ### R is defined once; Risk Domains are an informative technique
 
 **Finding:** Sensors Section 2.3 and Core Section 5.2.1 defined the Risk

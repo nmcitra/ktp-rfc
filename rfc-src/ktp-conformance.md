@@ -2,7 +2,7 @@
 title: "Kinetic Trust Protocol (KTP) - Conformance Requirements: Levels, Testing, and Claims"
 abbrev: "KTP-CONFORMANCE"
 docname: draft-perkins-ktp-conformance-00
-date: 2026-11-08
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -1046,6 +1046,24 @@ Standard/Full:
 - CHAOS-002: Random sensor failure (proposed)
 - CHAOS-003: Network latency injection (proposed)
 - CHAOS-004: Clock skew injection (proposed)
+
+## The Principles the Suite Is Organized By
+
+This section is informative. Version 3.0.0 organizes its conformance suite by nine principles. Eight are Elinor Ostrom's design principles for enduring commons (Governing the Commons, 1990). The ninth, repair as infrastructure, is this specification's own. For each principle the table names where the set states the requirement and which vector suites in specifications/conformance/ are published for it. The table adds no requirement. A suite listed here is published; the listing does not say that any implementation has run it.
+
+| Principle | Where the requirement is stated | Vector suites |
+|-----------|---------------------------------|---------------|
+| 1. Clear boundaries | \[KTP-ZONES] Section 4.2 (Zone Boundary) | zone-boundary-v1.json |
+| 2. Rules fit local conditions | Section 9.2 (Claim Format); specifications/software-substrate-execution-profile.md | claims-substrate-v1.json, software-substrate-execution-v1.json |
+| 3. Collective choice by the governed | \[KTP-GOVERNANCE] Section 11.4 (Who May Open an Amendment); \[KTP-GOVERNANCE] Section 11.5 (How an Amendment Binds, and What It Cannot Reach) | charter-amendment-v1.json |
+| 4. Monitoring by participants | \[KTP-CORE] Section 7.6 (Execution Observation); \[KTP-AUDIT] Section 3.4 (Decision Outcome); specifications/consequential-action-execution-and-evidence.md | execution-observation-v1.json, consequential-action-execution-v1.json |
+| 5. Graduated sanctions | \[KTP-REPAIR] Section 4.4 (The Cost) | breach-reconciliation-v1.json |
+| 6. Conflict resolution | \[KTP-REPAIR] Section 4.5 (Required, Not Invoked); specifications/hand-back.md | breach-reconciliation-v1.json, hand-back-v1.json |
+| 7. Minimal recognition of the right to organize | \[KTP-FEDERATION] Section 10.2 (Policy Coordination); \[KTP-GOVERNANCE] Section 11.3 (Amendment Constraints) | recognition-v1.json |
+| 8. Nested enterprises | \[KTP-ZONES] Section 3.7 (Nested Zones); \[KTP-FEDERATION] Section 1.4 (The Rule); \[KTP-FEDERATION] Section 7.4 (What Crosses) | nested-zones-v1.json, federation-v1.json |
+| 9. Repair as infrastructure | \[KTP-REPAIR] Section 4.1 (Standing) | breach-reconciliation-v1.json |
+
+Principles 5, 6 and 9 share one suite because KTP-REPAIR states all three.
 
 # Claim Status
 

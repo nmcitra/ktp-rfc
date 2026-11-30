@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Blue Zone Specification"
 abbrev: "KTP-ZONES"
-date: 2026-11-29
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -197,7 +197,7 @@ Ingress requirements:
 
 ## Blue Zones
 
-Blue Zones provide full KTP enforcement suitable for enterprise and regulated industries.
+Blue class zones provide full KTP enforcement suitable for enterprise and regulated industries.
 
 Requirements:
 
@@ -660,10 +660,10 @@ If E_base_zone < zone_min_mass:
 Example:
 
 ~~~
-   Agent from Cyan zone (E_base = 45) entering Blue zone
+   Agent from Cyan zone (E_base = 45) entering Blue class zone
    Federation trust factor for Cyan: 0.8
    E_base_zone = 45 * 0.8 = 36
-   Blue zone min_mass = 50
+   Blue class zone min_mass = 50
    36 < 50: Agent needs sponsorship or quarantine
 ~~~
 

@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Governance Specification"
 abbrev: "KTP-GOVERNANCE"
-date: 2026-11-29
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -131,9 +131,9 @@ With recursive constraint:
 
 - Trust in governance is itself earned
 
-## Governor Autonomy Calculation
+## Governor Action Risk Calculation
 
-Governance actions have autonomy costs:
+Governance actions have Action Risk (A):
 
 ~~~
    +-----------------------------+----------------------+
@@ -760,7 +760,7 @@ An amendment MUST cite the records it answers. An amendment that changes a decla
 
 An amendment binds forward. It applies at the first evaluation after its ratification period closes and at every evaluation after. It applies to no act whose evaluation began under the rule it replaces, re-evaluates nothing, and creates no breach for an act evaluated under the rule it replaces. Deliberation runs at the length of the steps in Section 11.2 (Amendment Process); binding happens at the evaluation. There is no clock between them: the next act is evaluated under the new rule, or the new rule is not yet in force.
 
-Making an amendment is a consequential act of the governing authority, and Section 4 (The Recursive Constraint) applies to it. The act carries the autonomy Section 4.3 (Governor Autonomy Calculation) assigns to the change it makes, and an amendment the governor's E does not support at ratification is not made, whatever vote is recorded. The Flight Recorder entry for the amendment carries that evaluation with the vote.
+Making an amendment is a consequential act of the governing authority, and Section 4 (The Recursive Constraint) applies to it. The act carries the Action Risk that Section 4.3 (Governor Action Risk Calculation) assigns to the change it makes, and an amendment the governor's E does not support at ratification is not made, whatever vote is recorded. The Flight Recorder entry for the amendment carries that evaluation with the vote.
 
 No amendment reaches the following: the elements of Section 6.3 (Charter Immutability); the existence and publication of the route by which a bound lineage opens this process; the declared recurrence, its count and its window; that no amendment delegates, waives, or overrides a veto; and what no repair tier may change, as {{KTP-REPAIR}} states. An amendment that touches any of these is void and the charter otherwise stands. Section 11.3 (Amendment Constraints) lists what the process may touch under conditions. This section lists what it may not touch at all.
 

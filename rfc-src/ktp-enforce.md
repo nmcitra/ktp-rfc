@@ -2,7 +2,7 @@
 title: "Kinetic Trust Protocol (KTP) - Enforcement Layer Specification"
 abbrev: "KTP-ENFORCE"
 docname: draft-perkins-ktp-enforce-00
-date: 2026-11-29
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -106,7 +106,7 @@ Capability Matrix: A mapping of Trust Tiers to permitted action classes, definin
 
 Effective Trust Score (E_trust): See {{KTP-CORE}}.
 
-Hibernation: The lowest Trust Tier, below E_trust 22: the subject awaits recovery and may emit a heartbeat only when that action is independently authorized. Leaving it requires E_trust 24 or above, sustained (Section 8.4 (Hibernation)).
+Hibernation: The lowest Trust Tier, below E_trust 22: the subject awaits recovery and may emit a heartbeat only when that action is independently authorized.
 
 Hibernation Mode: See "Hibernation".
 

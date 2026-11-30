@@ -821,21 +821,27 @@ directions (#182 §2); the definitions are the maintainer's.
   KTP-IDENTITY Section 8.2 contradicts.
 - Blue Zone's head also says that Blue names one of the four classes, and
   that a class is written with the word class or by its section.
-- Base Trust (E_base) names both terms of the composition for every subject,
-  the Proof of Resilience and the External Root term (KTP-CORE Section 5.1),
-  where it named the root instrument for a person only.
+- Base Trust (E_base) names the terms of the composition for every subject:
+  the Proof of Resilience, the External Root term and, where the zone
+  declares a peer share, Peer Signals (KTP-CORE Section 5.1). It named the
+  root instrument for a person only.
 - Admin Mode's Mass Ceiling condition is a software agent's; KTP-ENFORCE
-  Section 5.1.1 already exempts a person from it. Hibernation's entry names
-  its exit, E_trust 24 or above, sustained (KTP-ENFORCE Section 8.4).
+  Section 5.1.1 already exempts a person from it.
 - Proof of Resilience names the three conducts KTP-IDENTITY Section 5.1
   attests: successful acts, graceful degradation and correct recovery.
 - Trust Proof and Threshold Signature were each defined in two documents
   (#229). Core's Trust Proof entry takes the issuer from Oracle's and names
   its contract, specifications/trust-proof.md; KTP-CRYPTO keeps Threshold
   Signature; Oracle's two entries point.
-- The body follows the heads. KTP-ATTENUATION's sections and KTP-GOVERNANCE's
-  table are headed Action Risk (A), and KTP-CORE Section 4.1 labels A the
-  same way; KTP-ENFORCE's sections are headed Hibernation; KTP-ORACLE's node
+- The body follows the heads. KTP-ATTENUATION's two sections are headed
+  Action Risk (A) and Effective Trust Score (E_trust); KTP-GOVERNANCE's
+  Section 4.3 is Governor Action Risk Calculation, its table is headed
+  Base Action Risk (A), and its governors have Action Risk and E; KTP-ORACLE
+  calculates the Effective Trust Score (E_trust) and its actions have Action
+  Risk (A); KTP-CORE Section 4.1 labels A the same way. The constitution,
+  the README and the learn pages keep "A = Autonomy": it is the law's plain
+  gloss. In KTP-ZONES and KTP-CORE L20 the Blue class is written "Blue class
+  zone". KTP-ENFORCE's sections are headed Hibernation; KTP-ORACLE's node
   diagram counts seven signal domains, as the catalogue has; KTP-ZONES'
   abstract and the constitution's Article VIII call a Blue Zone a zone, not
   a network segment; the constitution's Article III speaks of three lineage
@@ -843,9 +849,10 @@ directions (#182 §2); the definitions are the maintainer's.
   entry places its vectors in specifications/conformance/.
 - KTP-ATTENUATION, KTP-AUDIT, KTP-MIGRATION and KTP-ORACLE declare the KTP
   documents their entries point to.
-- `README.md` and the learn pages follow: the veto is "without override",
-  a Blue Zone is a zone, and the inputs are five weighted inputs and the
-  Soul veto, with `moment_criticality` beside them as a demand-side input.
+- `README.md` and the learn pages follow: the README's veto is "without
+  override"; on the learn pages a Blue Zone is a zone, and the inputs are
+  five weighted inputs and the Soul veto, with `moment_criticality` beside
+  them as a demand-side input.
 
 Class: Vocabulary, through the release decision (#182); this entry rides it.
 No MUST is added and nothing on the wire changes. The old-to-new mapping is

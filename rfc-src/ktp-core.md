@@ -2,7 +2,7 @@
 title: "Kinetic Trust Protocol (KTP) - Core Specification"
 abbrev: "KTP-CORE"
 docname: draft-perkins-ktp-core-00
-date: 2026-11-29
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -128,7 +128,7 @@ Action Risk (A): A numeric value (0-100) representing the intrinsic risk of a re
 
 Adaptive Dormancy: See {{KTP-ENFORCE}}.
 
-Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, composed from its Proof of Resilience, computed over its trajectory, and from its External Root term (Section 5.1), and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
+Base Trust (E_base): A numeric value (0-100) representing a subject's intrinsic capability in one zone, composed from its Proof of Resilience, computed over its trajectory, from its External Root term and, where the zone declares a peer share, from Peer Signals (Section 5.1), and bounded by its lineage where it has one. A person has no lineage; a person's trajectory is the ledger of acts the person signed under this protocol, and a person's E_base is composed from those acts and from the person's root instrument (Section 5.1.1 (The External Root)). It is one zone's measure of its subject, never a general score for a person.
 
 Blue Zone: See {{KTP-ZONES}}.
 
@@ -2082,7 +2082,7 @@ are restated against the Hibernation threshold.
 
 This specification does not yet state how infrastructure is modified in a zone
 whose Mass Ceiling is below 95: {{KTP-ENFORCE}} makes Admin Mode available
-only at a ceiling of 95 or more and recommends 92 for Blue zones and 90 for
+only at a ceiling of 95 or more and recommends 92 for Blue class zones and 90 for
 Cyan, so no software agent in such a zone can reach the Action Risk of 95 that
 Section 8.1 (Action Risk Classification) gives infrastructure modification.
 

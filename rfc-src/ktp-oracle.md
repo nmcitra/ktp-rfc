@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Trust Oracle Specification"
 abbrev: "KTP-ORACLE"
-date: 2026-11-29
+date: 2026-11-30
 category: exp
 ipr: trust200902
 
@@ -27,7 +27,7 @@ informative:
 
 --- abstract
 
-This document specifies the Trust Oracle for the Kinetic Trust Protocol (KTP).  The Trust Oracle is the authoritative source of trust state within a zone—issuing Trust Proofs, co-signing trajectory records, calculating environmental stability (E), and enforcing Digital Gravity.  The specification covers Oracle architecture, consensus mechanisms, threshold signatures, mesh topology, Oracle accountability, and Oracle-to-Oracle federation.
+This document specifies the Trust Oracle for the Kinetic Trust Protocol (KTP).  The Trust Oracle is the authoritative source of trust state within a zone—issuing Trust Proofs, co-signing trajectory records, calculating the Effective Trust Score (E_trust), and enforcing Digital Gravity.  The specification covers Oracle architecture, consensus mechanisms, threshold signatures, mesh topology, Oracle accountability, and Oracle-to-Oracle federation.
 
 --- middle
 
@@ -583,7 +583,7 @@ Revocation reasons:
 
 The recursive constraint principle: Oracles are subject to KTP.
 
-Oracle actions have autonomy (A):
+Oracle actions have Action Risk (A):
 
 - Issuing Trust Proof: A = 10
 

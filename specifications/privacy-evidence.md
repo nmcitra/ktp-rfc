@@ -1,6 +1,6 @@
 # Purpose-limited evidence, correction, and erasure
 
-Status: normative, unreleased privacy-evidence contract, 2026-09-07. Applies to personal data
+**Status: normative companion, released in v3.0.0.** Applies to personal data
 in human and software-agent records, including copied and derived evidence.
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT,

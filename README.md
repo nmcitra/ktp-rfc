@@ -211,8 +211,8 @@ the release narrative.
 
 ## Schemas
 
-Seventeen JSON Schemas in [`schemas/`](schemas/). Each file's `$id` identifies its
-versioned canonical namespace. The unreleased transaction-record and deployment
+Thirty-four JSON Schemas in [`schemas/`](schemas/), five of them the published v2 files kept unchanged. Each file's `$id` identifies its
+versioned canonical namespace. The v3 transaction-record and deployment
 formats use `/specs/schemas/v3/`; readiness objects use `/specs/schemas/readiness-v1/`.
 Human eligibility and erasure accounting use `/specs/schemas/human-eligibility-v1/`;
 encrypted evidence storage uses `/specs/schemas/privacy-v1/`.

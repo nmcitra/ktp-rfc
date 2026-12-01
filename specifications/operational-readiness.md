@@ -1,6 +1,6 @@
 # Historical Resilience and Current Operational Readiness
 
-**Status: unreleased normative companion.** This contract preserves verified historical achievements and separately requires current, independently assessed readiness for each governed operation. Readiness is a scoped prerequisite for authority. It does not issue a permission, create standing, or establish capacity by itself.
+**Status: normative companion, released in v3.0.0.** This contract preserves verified historical achievements and separately requires current, independently assessed readiness for each governed operation. Readiness is a scoped prerequisite for authority. It does not issue a permission, create standing, or establish capacity by itself.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
 

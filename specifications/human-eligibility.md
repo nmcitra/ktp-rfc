@@ -1,6 +1,6 @@
 # Operation-specific human eligibility
 
-Status: normative, unreleased human-eligibility contract, 2026-09-07. Eligibility
+**Status: normative companion, released in v3.0.0.** Eligibility
 is a separate, operation-specific requirement beside a person's standing under
 KTP-Core; it replaces the v2.1.0 person-tier and human-to-agent score-transfer
 rules, and it does not establish, substitute for, or convert into standing or

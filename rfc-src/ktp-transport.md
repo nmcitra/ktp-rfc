@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Transport Specification"
 abbrev: "KTP-TRANSPORT"
-date: 2026-11-08
+date: 2026-12-01
 category: exp
 ipr: trust200902
 
@@ -154,7 +154,7 @@ to implement a protobuf service. A port number does not negotiate an encoding.
 
 # Message Serialization
 
-Native v3 MUST support the proposed, unreleased `ktp-json-jws-v1` base profile in
+Native v3 MUST support the `ktp-json-jws-v1` base profile in
 [Native JSON/JWS Transport](../specifications/native-transport.md). Its `v1`
 versions this transport profile, not KTP semantics or an HTTP API. The installed
 immutable KTP release identifies the owning artifact contracts. All base

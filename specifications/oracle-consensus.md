@@ -1,6 +1,6 @@
 # Oracle Consensus Integration Contract
 
-**Status: unreleased normative companion.** This document defines the requirements for claiming Byzantine agreement over KTP Oracle shared state. It replaces the earlier simplified consensus sketch. It is an integration contract for a reviewed protocol, not a new consensus algorithm or an implemented consensus engine.
+**Status: normative companion, released in v3.0.0.** This document defines the requirements for claiming Byzantine agreement over KTP Oracle shared state. It replaces the earlier simplified consensus sketch. It is an integration contract for a reviewed protocol, not a new consensus algorithm or an implemented consensus engine.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
 

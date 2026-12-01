@@ -1,6 +1,6 @@
 # Complete Trajectory Record Signatures
 
-**Status: unreleased normative companion.** This document defines the `ktp-trajectory-v3` record format and its explicit transition from archived legacy records. It is a breaking wire-format change. The record-format identifier and schema namespace do not themselves announce a protocol release or authorize deployment.
+**Status: normative companion, released in v3.0.0.** This document defines the `ktp-trajectory-v3` record format and its explicit transition from archived legacy records. It is a breaking wire-format change. The record-format identifier and schema namespace do not themselves announce a protocol release or authorize deployment.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
 

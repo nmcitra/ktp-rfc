@@ -4,8 +4,8 @@
 
 Network Working Group                                         C. Perkins
 Internet-Draft                                                   NMCITRA
-Intended status: Experimental                            27 October 2026
-Expires: 30 April 2027
+Intended status: Experimental                           20 November 2026
+Expires: 24 May 2027
 
 
  Kinetic Trust Protocol (KTP) - Open Problems and Anticipated Critiques
@@ -42,7 +42,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 April 2027.
+   This Internet-Draft will expire on 24 May 2027.
 
 Copyright Notice
 
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Perkins                   Expires 30 April 2027                 [Page 1]
+Perkins                    Expires 24 May 2027                  [Page 1]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -69,39 +69,39 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 Table of Contents
 
-   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   4
      1.1.  Requirements Language . . . . . . . . . . . . . . . . . .   4
-   2.  Problem Classification  . . . . . . . . . . . . . . . . . . .   4
+   2.  Problem Classification  . . . . . . . . . . . . . . . . . . .   5
    3.  The Heisenberg Penalty (Observer Effect)  . . . . . . . . . .   5
      3.1.  The Critique  . . . . . . . . . . . . . . . . . . . . . .   5
-     3.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .   5
+     3.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .   6
      3.3.  Current Response  . . . . . . . . . . . . . . . . . . . .   6
      3.4.  Open Questions  . . . . . . . . . . . . . . . . . . . . .   8
      3.5.  Expertise Needed  . . . . . . . . . . . . . . . . . . . .   8
-     3.6.  Verdict . . . . . . . . . . . . . . . . . . . . . . . . .   8
+     3.6.  Verdict . . . . . . . . . . . . . . . . . . . . . . . . .   9
      3.7.  Distinct Open Question: State Perturbation  . . . . . . .   9
    4.  The Hypervisor Opaque Wall  . . . . . . . . . . . . . . . . .   9
-     4.1.  The Critique  . . . . . . . . . . . . . . . . . . . . . .   9
-     4.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .   9
+     4.1.  The Critique  . . . . . . . . . . . . . . . . . . . . . .  10
+     4.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .  10
      4.3.  Current Response  . . . . . . . . . . . . . . . . . . . .  10
      4.4.  Mathematical Bounds . . . . . . . . . . . . . . . . . . .  12
-     4.5.  Open Questions  . . . . . . . . . . . . . . . . . . . . .  12
+     4.5.  Open Questions  . . . . . . . . . . . . . . . . . . . . .  13
      4.6.  Expertise Needed  . . . . . . . . . . . . . . . . . . . .  13
      4.7.  Verdict . . . . . . . . . . . . . . . . . . . . . . . . .  13
    5.  The False Positive Fatality (Hospital Problem)  . . . . . . .  13
-     5.1.  The Critique  . . . . . . . . . . . . . . . . . . . . . .  13
-     5.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .  13
+     5.1.  The Critique  . . . . . . . . . . . . . . . . . . . . . .  14
+     5.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .  14
      5.3.  Current Response  . . . . . . . . . . . . . . . . . . . .  14
-     5.4.  Mathematical Framework for Tradeoff . . . . . . . . . . .  16
+     5.4.  Mathematical Framework for Tradeoff . . . . . . . . . . .  17
      5.5.  Open Questions  . . . . . . . . . . . . . . . . . . . . .  17
-     5.6.  Expertise Needed  . . . . . . . . . . . . . . . . . . . .  17
+     5.6.  Expertise Needed  . . . . . . . . . . . . . . . . . . . .  18
      5.7.  Verdict . . . . . . . . . . . . . . . . . . . . . . . . .  18
    6.  Baseline Poisoning (Boiling Frog) . . . . . . . . . . . . . .  18
      6.1.  The Critique  . . . . . . . . . . . . . . . . . . . . . .  18
      6.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .  18
-     6.3.  Current Response  . . . . . . . . . . . . . . . . . . . .  18
+     6.3.  Current Response  . . . . . . . . . . . . . . . . . . . .  19
      6.4.  Mathematical Analysis . . . . . . . . . . . . . . . . . .  21
-     6.5.  Open Questions  . . . . . . . . . . . . . . . . . . . . .  21
+     6.5.  Open Questions  . . . . . . . . . . . . . . . . . . . . .  22
      6.6.  Expertise Needed  . . . . . . . . . . . . . . . . . . . .  22
      6.7.  Verdict . . . . . . . . . . . . . . . . . . . . . . . . .  22
    7.  The Oracle Risk (New Single Point of Failure) . . . . . . . .  23
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Perkins                   Expires 30 April 2027                 [Page 2]
+Perkins                    Expires 24 May 2027                  [Page 2]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
      7.2.  The Challenge . . . . . . . . . . . . . . . . . . . . . .  23
@@ -151,24 +151,29 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
      10.14. The Goodhart Abyss . . . . . . . . . . . . . . . . . . .  50
      10.15. The Cultural Bedrock . . . . . . . . . . . . . . . . . .  53
    11. Summary of Solution States  . . . . . . . . . . . . . . . . .  56
-   12. Call for Collaboration  . . . . . . . . . . . . . . . . . . .  56
-     12.1.  What We Need . . . . . . . . . . . . . . . . . . . . . .  56
+   12. Call for Collaboration  . . . . . . . . . . . . . . . . . . .  57
+     12.1.  What We Need . . . . . . . . . . . . . . . . . . . . . .  57
      12.2.  How to Contribute  . . . . . . . . . . . . . . . . . . .  58
      12.3.  What We Commit To  . . . . . . . . . . . . . . . . . . .  58
-   13. Normative References  . . . . . . . . . . . . . . . . . . . .  58
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  58
+   13. References  . . . . . . . . . . . . . . . . . . . . . . . . .  58
+     13.1.  Normative References . . . . . . . . . . . . . . . . . .  58
+     13.2.  Informative References . . . . . . . . . . . . . . . . .  59
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  59
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                  [Page 3]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
 
 1.  Introduction
 
    "The first principle is that you must not fool yourself—and you are
    the easiest person to fool." - Richard Feynman
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 3]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Every framework has failure modes.  The question is whether those
    failure modes are acknowledged, understood, and bounded—or hidden and
@@ -213,18 +218,17 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
+
+
+
+Perkins                    Expires 24 May 2027                  [Page 4]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 2.  Problem Classification
 
    The seven original problems plus additional identified issues:
-
-
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 4]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    +----+------------------------------+----------------+------------+
    | #  | Problem                      | Primary Domain | State      |
@@ -237,7 +241,7 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    | 6  | Standard Oil Monopoly        | Governance     | EXTERNAL   |
    | 7  | Legal Black Box              | Law            | EXTERNAL   |
    | 8  | Quantum Cliff                | Cryptography   | BOUNDED    |
-   | 9  | Agent Collusion              | Game Theory    | MITIGATED  |
+   | 9  | Agent Collusion              | Game Theory    | MITIGATED* |
    | 10 | Jurisdictional Fragmentation | Law/Policy     | EXTERNAL   |
    | 11 | Time Oracle Attack           | Security       | MITIGATED  |
    | 12 | Cultural Trust Relativism    | Sociology      | OPEN       |
@@ -247,6 +251,13 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    *  Problem 3 marked with asterisk: The technical mitigation exists,
       but the ethical question of acceptable tradeoffs remains EXTERNAL.
+
+   *  Problem 9 marked with asterisk: Oracle co-signature
+      ([KTP-IDENTITY], Co-Signature Requirements) and the declared peer
+      share ([KTP-CORE], Peer Signals) are specified; the velocity and
+      graph analysis in its response are described here and not required
+      by any document in the set.  [KTP-CORE] GOODHART-006 recommends
+      that federated zones share behavioral statistics to detect gaming.
 
    =====================================================================
    === PROBLEM 1: THE HEISENBERG PENALTY (OBSERVER EFFECT) =============
@@ -259,6 +270,17 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    "By measuring every packet and process to calculate Trust, you are
    introducing massive latency.  You are creating the very friction you
    claim to solve.  Your cure is worse than the disease."
+
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                  [Page 5]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
 
 3.2.  The Challenge
 
@@ -273,14 +295,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    *  Risk Factor calculation requires sensor aggregation
 
    *  Trust Score requires cryptographic verification
-
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 5]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    *  Flight Recorder requires logging every decision
 
@@ -316,6 +330,14 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    happens in the background at 1-5 second intervals, not on the
    critical path.
 
+
+
+
+Perkins                    Expires 24 May 2027                  [Page 6]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    B.  MATHEMATICAL PROOF OF EFFICIENCY
 
    Let: T_trad = Traditional authorization latency per request T_ktp =
@@ -330,13 +352,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Solving for N (breakeven point):
 
       N > T_calc / (T_trad - T_ktp)
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 6]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    With typical values: T_trad = 10ms T_ktp = 0.5ms T_calc = 50ms (full
    Risk Factor recalculation) W = 5 seconds
@@ -372,6 +387,13 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    Trust Proofs are cached at multiple levels:
 
+
+
+Perkins                    Expires 24 May 2027                  [Page 7]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    *  Agent-local: Agent caches its own Trust Proof
 
    *  PEP-local: PEPs cache recent Trust Proofs
@@ -384,15 +406,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    E.  COMPARISON TO REPLACED SYSTEMS
 
    KTP replaces, not supplements, existing security overhead:
-
-
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 7]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
  +------------------------+------------------+-------------------------+
  | Replaced System        | Typical Overhead | KTP Equivalent          |
@@ -426,6 +439,17 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    *  Network engineers for comparison with existing infrastructure
 
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                  [Page 8]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 3.6.  Verdict
 
    SOLVED, for the latency half of the critique.  The architectural
@@ -436,19 +460,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    The observer-effect umbrella contains a second, distinct question
    that this verdict does not cover.  See Section 3.7.
-
-
-
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 8]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
 3.7.  Distinct Open Question: State Perturbation
 
@@ -482,6 +493,19 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 4.  The Hypervisor Opaque Wall
 
+
+
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                  [Page 9]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 4.1.  The Critique
 
    "This works great on-premise.  But AWS, Azure, and Google will never
@@ -497,14 +521,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    Context Signals assume measurable physical reality.  Clouds provide
    virtualized approximations of reality.
-
-
-
-
-Perkins                   Expires 30 April 2027                 [Page 9]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
 4.3.  Current Response
 
@@ -539,6 +555,13 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    KTP calculates RELATIVE risk, not absolute hardware state:
 
+
+
+Perkins                    Expires 24 May 2027                 [Page 10]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
       R = Σ(w_i × D_i)
 
    Each dimension D_i is normalized to [0, 1] based on OBSERVED ranges,
@@ -552,15 +575,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    comparison is not required for Zeroth Law enforcement.
 
    C.  BEHAVIORAL SIGNALS OVER HARDWARE SIGNALS
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 10]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    When hardware signals are unavailable, behavioral signals can
    substitute:
@@ -597,26 +611,19 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Higher Opacity increases Risk Factor, which reduces E_trust.  This is
    correct behavior: we SHOULD trust less when we can see less.
 
+
+
+Perkins                    Expires 24 May 2027                 [Page 11]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    E.  CLOUD PROVIDER ATTESTATION (FUTURE)
 
    Cloud providers could provide signed attestations of resource state.
    This would reduce Opacity without exposing raw hardware.
 
    Example attestation:
-
-
-
-
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 11]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
       {
         "provider": "aws",
@@ -656,6 +663,17 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    The system remains conservative when blind.
 
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 12]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 4.5.  Open Questions
 
    [OPEN - REQUIRES INDUSTRY COLLABORATION]
@@ -666,13 +684,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    2.  Can Confidential Computing (AMD SEV, Intel SGX) provide
        attestation of resource state from within the enclave?
        (Technical research question)
-
-
-
-Perkins                   Expires 30 April 2027                [Page 12]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    3.  What is the acceptable visibility threshold below which KTP
        should refuse to operate?  (Policy question)
@@ -706,6 +717,19 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 5.  The False Positive Fatality (Hospital Problem)
 
+
+
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 13]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 5.1.  The Critique
 
    "If a hospital network experiences high entropy (a mass casualty
@@ -719,16 +743,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Distinguishing "Good Stress" (Emergency Response, legitimate high-
    activity events) from "Bad Stress" (DDoS, attack, system failure)
    without human intervention.
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 13]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Both produce identical sensor signatures: - High CPU utilization -
    Network traffic spikes - Unusual access patterns - New processes/
@@ -758,6 +772,20 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Custodian approvals -> verify the exact policy digest and bounded scope
    Each action -> independently verify evidence and all authorization checks
 
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 14]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    For separately authorized emergency capability, specifications/
    emergency-capability.md supplies the protected amendment and
    activation process.  Incident-system signals can request activation
@@ -770,21 +798,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    The Context Signals catalogue can incorporate external signals that
    indicate legitimate stress:
-
-
-
-
-
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 14]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    +------------------+---------------------------------------------+
    | Signal Source    | Integration                                 |
@@ -822,6 +835,13 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Emergencies deviate from OPERATIONAL patterns but match EMERGENCY
    patterns if pre-declared.
 
+
+
+Perkins                    Expires 24 May 2027                 [Page 15]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    D.  GRADUATED RESPONSE, NOT BINARY CUTOFF
 
    KTP does not "throttle the network" as a binary action.  It reduces
@@ -829,18 +849,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Tiers.
 
    During a mass casualty event:
-
-
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 15]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
       1. Risk Factor increases (legitimate - there IS more risk)
       2. E_trust decreases for all agents
@@ -880,6 +888,16 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    This is not a bug in KTP.  This is a fundamental tradeoff that exists
    in ALL security systems.  KTP makes the tradeoff explicit.
 
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 16]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 5.4.  Mathematical Framework for Tradeoff
 
    Let: P(A) = Probability event is Attack P(E) = Probability event is
@@ -888,15 +906,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    Expected cost of PERMISSIVE policy (allow when uncertain):
    E[C_permissive] = P(A) × C_FN
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 16]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Expected cost of RESTRICTIVE policy (block when uncertain):
    E[C_restrictive] = P(E) × C_FP
@@ -935,6 +944,16 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    [OPEN - REQUIRES DOMAIN EXPERTISE]
 
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 17]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    1.  What are the behavioral signatures that distinguish emergency
        response from attack in specific domains?  (Healthcare, finance,
        critical infrastructure each different)
@@ -945,14 +964,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 5.6.  Expertise Needed
 
    *  Medical informaticists and hospital IT security
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 17]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    *  Emergency management professionals
 
@@ -992,6 +1003,13 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Protecting the Calibration Phase from adversarial manipulation over
    long time horizons.
 
+
+
+Perkins                    Expires 24 May 2027                 [Page 18]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    Any adaptive system that learns "normal" is vulnerable to an
    adversary who can control what "normal" looks like during the
    learning period.
@@ -1001,14 +1019,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    SOLUTION STATE: MITIGATED
 
    A.  BASELINE DRIFT RATE LIMITING
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 18]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Baselines can only change at bounded rates:
 
@@ -1048,23 +1058,20 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
       If drift_score > threshold AND local trending higher:
          Alert: "Baseline drifting from anchors"
 
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 19]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    An attacker would need to simultaneously poison ALL anchors,
    including historical snapshots they cannot modify.
 
    C.  MULTI-ZONE CORRELATION
 
    In federated deployments, baseline drift is correlated across zones:
-
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 19]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
       Zone A baseline drifts +20% over 3 months
       Zone B baseline stable
@@ -1108,19 +1115,18 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    This prevents complete drift—baselines are pulled back toward
    validated states periodically.
 
+
+
+Perkins                    Expires 24 May 2027                 [Page 20]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    F.  ANOMALY IN THE ANOMALY DETECTION
 
    Monitor the baseline calculation itself for anomalies:
 
    *  Sudden smoothing of variance (attacker removing noise)
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 20]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    *  Gradual mean shift in one direction (attacker biasing)
 
@@ -1161,22 +1167,23 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    Attacker must evade ALL detection mechanisms to succeed.
 
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 21]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 6.5.  Open Questions
 
    [OPEN - REQUIRES RESEARCH]
 
    1.  What is the optimal anchor weight distribution?  (Too much
        historical = slow adaptation, too little = poisonable)
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 21]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    2.  Can machine learning detect "adversarial drift" vs "organic
        drift" in baseline evolution?  (Research question for adversarial
@@ -1219,20 +1226,17 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    No adaptive system can be perfectly immune to adversarial training
    data.  KTP makes the attack expensive and detectable.
 
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 22]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    =====================================================================
    === PROBLEM 5: THE ORACLE RISK (NEW SINGLE POINT OF FAILURE) ========
    ================================================================
-
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 22]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
 7.  The Oracle Risk (New Single Point of Failure)
 
@@ -1276,19 +1280,21 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    Security guarantee: Attacker must compromise majority of Oracles.
    With 5 Oracles at independent 1% compromise probability:
 
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 23]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    P(compromise 3+) = C(5,3)×0.01³×0.99² + C(5,4)×0.01⁴×0.99 + C(5,5)×0.01⁵
                     = 0.00000970 + 0.0000000495 + 0.0000000001
                     ≈ 0.001% (1 in 100,000)
 
    B.  GEOGRAPHIC AND ADMINISTRATIVE DISTRIBUTION
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 23]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Oracles are distributed across:
 
@@ -1333,18 +1339,18 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    *  Override Soul constraints (Soul is immutable)
 
+
+
+Perkins                    Expires 24 May 2027                 [Page 24]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    *  Grant trust beyond E_base limits (structural constraints)
 
    *  Modify Flight Recorder history (append-only)
 
    *  Exempt agents from Zeroth Law (no override mechanism)
-
-
-
-Perkins                   Expires 30 April 2027                [Page 24]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Even a compromised Oracle can only:
 
@@ -1391,15 +1397,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 25]
+Perkins                    Expires 24 May 2027                 [Page 25]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    +--------------------------+------------------+---------------------+
@@ -1453,9 +1453,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 26]
+Perkins                    Expires 24 May 2027                 [Page 26]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    *  Formal verification practitioners
@@ -1509,9 +1509,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 27]
+Perkins                    Expires 24 May 2027                 [Page 27]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    B.  REFERENCE IMPLEMENTATION
@@ -1565,9 +1565,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 28]
+Perkins                    Expires 24 May 2027                 [Page 28]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    *  OASIS (if positioned as enterprise specification)
@@ -1621,9 +1621,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 29]
+Perkins                    Expires 24 May 2027                 [Page 29]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    2.  How do we fund ongoing specification maintenance without vendor
@@ -1677,9 +1677,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 30]
+Perkins                    Expires 24 May 2027                 [Page 30]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
 9.1.  The Critique
@@ -1733,9 +1733,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 31]
+Perkins                    Expires 24 May 2027                 [Page 31]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    *  Attribution of responsibility along causal chain
@@ -1789,9 +1789,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 32]
+Perkins                    Expires 24 May 2027                 [Page 32]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    For organizations deploying KTP:
@@ -1845,9 +1845,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 33]
+Perkins                    Expires 24 May 2027                 [Page 33]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    5.  What regulatory frameworks (HIPAA, SOX, GDPR, etc.) need updated
@@ -1901,9 +1901,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 34]
+Perkins                    Expires 24 May 2027                 [Page 34]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
 10.  Additional Open Problems
@@ -1957,9 +1957,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 35]
+Perkins                    Expires 24 May 2027                 [Page 35]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    1.  Attestations require Oracle co-signature—agents cannot directly
@@ -1968,9 +1968,11 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    2.  Attestation value depends on attester's E_base—low-trust agents
        cannot boost each other significantly
 
-   3.  Velocity analysis detects unusual attestation patterns
+   3.  Velocity analysis detects unusual attestation patterns (described
+       here; no document in the set requires it)
 
-   4.  Graph analysis identifies attestation cliques
+   4.  Graph analysis identifies attestation cliques (described here; no
+       document in the set requires it)
 
    Mathematical constraint:
 
@@ -2009,14 +2011,14 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    3.  Data minimization in Trust Proofs reduces regulatory exposure
 
-   4.  The Soul domain can encode jurisdictional constraints
 
 
-
-Perkins                   Expires 30 April 2027                [Page 36]
+Perkins                    Expires 24 May 2027                 [Page 36]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
+
+   4.  The Soul domain can encode jurisdictional constraints
 
    OPEN QUESTIONS:
 
@@ -2064,15 +2066,15 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    *  What tolerance is acceptable for time disagreement?
 
-   *  How do we handle legitimate clock drift vs. attack?
 
 
 
-
-Perkins                   Expires 30 April 2027                [Page 37]
+Perkins                    Expires 24 May 2027                 [Page 37]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
+
+   *  How do we handle legitimate clock drift vs. attack?
 
    *  Should Trust Proofs include time uncertainty?
 
@@ -2123,11 +2125,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-
-
-Perkins                   Expires 30 April 2027                [Page 38]
+Perkins                    Expires 24 May 2027                 [Page 38]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
 10.6.  The Bootstrap Paradox
@@ -2181,9 +2181,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 39]
+Perkins                    Expires 24 May 2027                 [Page 39]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    REFERENCE: KTP-ZONES §9.3 (Zone Genesis: The Bootstrap Protocol)
@@ -2237,9 +2237,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 40]
+Perkins                    Expires 24 May 2027                 [Page 40]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
       Attacker must compromise majority of authenticated sensors
@@ -2293,9 +2293,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 41]
+Perkins                    Expires 24 May 2027                 [Page 41]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    5.  Prohibited Uses (Specification-Level) - Social credit scoring:
@@ -2349,9 +2349,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 42]
+Perkins                    Expires 24 May 2027                 [Page 42]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    THE CHALLENGE:
@@ -2405,9 +2405,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 43]
+Perkins                    Expires 24 May 2027                 [Page 43]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    *  Is zero-knowledge Trust Score verification practical?
@@ -2461,9 +2461,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 44]
+Perkins                    Expires 24 May 2027                 [Page 44]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    4.  Change Control - New purposes require Privacy Impact Assessment -
@@ -2517,9 +2517,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 45]
+Perkins                    Expires 24 May 2027                 [Page 45]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    *  GDPR Article 17: Right to erasure - Audit requirements: Immutable
@@ -2573,9 +2573,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 46]
+Perkins                    Expires 24 May 2027                 [Page 46]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    HONEST ASSESSMENT: The repository defines formats, semantic checks
@@ -2629,9 +2629,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 47]
+Perkins                    Expires 24 May 2027                 [Page 47]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    4.  Privacy as Soul Constraint - Soul constraints can encode legal
@@ -2685,9 +2685,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 48]
+Perkins                    Expires 24 May 2027                 [Page 48]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    Research shows: - 4 location points identify 95% of individuals -
@@ -2741,9 +2741,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 49]
+Perkins                    Expires 24 May 2027                 [Page 49]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    3.  Differential Privacy for Statistics - Noise added to aggregate
@@ -2797,9 +2797,9 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
 
 
-Perkins                   Expires 30 April 2027                [Page 50]
+Perkins                    Expires 24 May 2027                 [Page 50]
 
-Internet-Draft                KTP-PROBLEMS                  October 2026
+Internet-Draft                KTP-PROBLEMS                 November 2026
 
 
    *  AI can maintain false personas longer and more consistently
@@ -2829,9 +2829,10 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
        verifiable after the fact
 
    3.  Adversity Requirements (GOODHART-003) - E_base > 60 requires
-       crisis-time attestations (R > 0.5) - E_base > 80 requires R > 0.7
-       attestations - Cannot manufacture crises without harming self -
-       Zone-wide crisis verification required
+       crisis-time attestations (R at or above 0.5) - E_base > 80
+       requires attestations at R at or above 0.7 - Cannot manufacture
+       crises without harming self - Zone-wide crisis verification
+       required
 
    4.  Peer Validation (GOODHART-004) - Co-transaction success rate
        (externally observed) - Sponsor reputation (cannot force good
@@ -2847,16 +2848,19 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
        statistics shared between zones - Behavioral divergence between
        zones triggers investigation - Cannot game all zones consistently
 
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 51]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    7.  Human-in-the-Loop Sampling (GOODHART-007) - Random human review
        of high-trust agents - 1% of Operators, 10% of Admin Mode -
        Cannot predict which actions will be reviewed
-
-
-
-Perkins                   Expires 30 April 2027                [Page 51]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    8.  Gradient Isolation (GOODHART-008) - If ML used, model isolated
        from agent influence - Training data not agent-controllable -
@@ -2901,18 +2905,20 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    EXPERTISE NEEDED: Game theorists, adversarial ML researchers,
    mechanism design specialists, behavioral economists
 
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 52]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    HONEST ASSESSMENT: Goodhart's Law may be unsolvable in the general
    case.  KTP's approach is economic: make gaming more expensive than
    genuine trustworthiness.  This works against most adversaries.  It
    may not work against adversaries with unlimited resources and
    patience.  We are building a lock, not an unbreakable vault.
-
-
-
-Perkins                   Expires 30 April 2027                [Page 52]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    Reference: KTP-CORE §5.5 (Trust Score Integrity)
 
@@ -2955,20 +2961,20 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    KTP acknowledges this critique and takes several mitigating steps,
    but cannot claim full cultural neutrality.
 
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 53]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    1.  Indigenous Data Sovereignty Recognition - KTP-PRIVACY §10.6
        explicitly recognizes collective rights - CARE Principles, OCAP®,
        Te Mana Raraunga frameworks included - Traditional knowledge
        protected as a special category - Community consent mechanisms
        supported - Free, Prior and Informed Consent (FPIC) required
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 53]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    2.  Privacy Hierarchy as Value Statement - The hierarchy (Individual
        > Community > Enterprise > Government > Public Interest) is
@@ -3012,19 +3018,18 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
       specification, published algorithms, audit trails).  Some cultures
       value opacity, mystery, or sacred knowledge.
 
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 54]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    WHAT WE COMMIT TO:
 
    1.  Explicit Acknowledgment - The specification acknowledges its
        cultural foundations - We do not claim false universality
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 54]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    2.  Ongoing Consultation - Indigenous representatives on governance
        bodies - Cultural impact assessment for major changes - Active
@@ -3069,18 +3074,19 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    The goal is not to pretend neutrality but to be honest about
    partiality while creating maximum space for adaptation.
 
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 55]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    Reference: KTP-PRIVACY §10.6, §11.5; KTP-GOVERNANCE §3.1.5
 
    =====================================================================
    === SUMMARY AND CALL FOR COLLABORATION ==============================
    ==========================================
-
-
-
-Perkins                   Expires 30 April 2027                [Page 55]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
 11.  Summary of Solution States
 
@@ -3095,7 +3101,7 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
   | 6  | Standard Oil Monopoly     | EXTERNAL   | Governance/community |
   | 7  | Legal Black Box           | EXTERNAL   | Legal precedent      |
   | 8  | Quantum Cliff             | BOUNDED    | PQC standardization  |
-  | 9  | Agent Collusion           | MITIGATED  | Graph analysis       |
+  | 9  | Agent Collusion           | MITIGATED* | Graph analysis       |
   | 10 | Jurisdictional Fragment.  | EXTERNAL   | International law    |
   | 11 | Time Oracle Attack        | MITIGATED  | Time source security |
   | 12 | Cultural Trust Relativism | OPEN       | Anthropology/ethics  |
@@ -3121,6 +3127,17 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    *  Problem 3 is technically MITIGATED but ethically EXTERNAL +
       Problems 15, 17, 21 require ongoing vigilance, not one-time fix
 
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 56]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
 12.  Call for Collaboration
 
    This document is an invitation, not a conclusion.
@@ -3130,13 +3147,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    COMPUTER SCIENCE:
 
    *  Performance engineers for production benchmarking
-
-
-
-Perkins                   Expires 30 April 2027                [Page 56]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
    *  Formal verification researchers for Oracle correctness
 
@@ -3176,6 +3186,14 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
 
    DOMAIN EXPERTISE:
 
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 57]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    *  Healthcare IT security (Hospital Problem)
 
    *  Critical infrastructure protection
@@ -3183,16 +3201,6 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    *  Financial services security
 
    *  Government/defense security
-
-
-
-
-
-
-Perkins                   Expires 30 April 2027                [Page 57]
-
-Internet-Draft                KTP-PROBLEMS                  October 2026
-
 
 12.2.  How to Contribute
 
@@ -3223,16 +3231,37 @@ Internet-Draft                KTP-PROBLEMS                  October 2026
    "The best protocol is one that acknowledges what it cannot do as
    clearly as what it can."
 
-13.  Normative References
+13.  References
+
+13.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/info/rfc2119>.
 
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 58]
+
+Internet-Draft                KTP-PROBLEMS                 November 2026
+
+
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/info/rfc8174>.
+
+13.2.  Informative References
+
+   [KTP-CORE] Perkins, C., "Kinetic Trust Protocol - Core
+              Specification", November 2025.
+
+   [KTP-IDENTITY]
+              Perkins, C., "Kinetic Trust Protocol - Vector Identity
+              Specification", November 2025.
 
 Author's Address
 
@@ -3245,4 +3274,31 @@ Author's Address
 
 
 
-Perkins                   Expires 30 April 2027                [Page 58]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 24 May 2027                 [Page 59]

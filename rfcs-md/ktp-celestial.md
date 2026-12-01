@@ -353,7 +353,7 @@ Extended Trust Proofs are bound to expected trajectory:
 ~~~
    {
      "proof_type": "extended",
-     "agent_id": "agent:7gen:voyager:mars-survey-7",
+     "agent_id": "agent:guarantor:7gen:voyager:mars-survey-7",
      "departure": {
        "oracle": "earth-primary",
        "timestamp": "2025-11-25T14:00:00Z",
@@ -394,7 +394,7 @@ Extended Trust Proofs degrade over time, reflecting increasing uncertainty:
 
 Linear Degradation: e_trust(t) = e_trust(0) * (1 - t/validity)
 
-Exponential Degradation (more conservative): e_trust(t) = e_trust(0) * e^(-k*t) where k = ln(0.5) / half_life
+Exponential Degradation: e_trust(t) = e_trust(0) * e^(-k*t) where k = ln(2) / half_life
 
 Step Degradation (tier-based): e_trust drops one tier at each threshold Operator -> Analyst at 50% validity Analyst -> Observer at 75% validity Observer -> Hibernation at 90% validity
 
@@ -427,7 +427,7 @@ Output:
 ~~~
    {
      "prediction_type": "trajectory_projection",
-     "agent_id": "agent:7gen:voyager:mars-survey-7",
+     "agent_id": "agent:guarantor:7gen:voyager:mars-survey-7",
      "projection_start": "2025-11-25T14:00:00Z",
      "projections": [
        {
@@ -466,11 +466,11 @@ In Celestial Trust, the Whakapapa Chain is the trajectory record that proves con
 ~~~
    {
      "whakapapa": {
-       "agent_id": "agent:7gen:voyager:mars-survey-7",
+       "agent_id": "agent:guarantor:7gen:voyager:mars-survey-7",
        "creation": {
          "timestamp": "2024-01-15T00:00:00Z",
          "oracle": "earth-jpl",
-         "sponsor": "agent:guarantor:jpl-mission-control",
+         "sponsor": "agent:guarantor:7gen:jpl:mission-control",
          "purpose": "Mars geological survey"
        },
        "lineage": [
@@ -478,7 +478,7 @@ In Celestial Trust, the Whakapapa Chain is the trajectory record that proves con
            "generation": 1,
            "period": "2024-01-15 to 2024-06-01",
            "domain": "earth-jpl-lab",
-           "sponsor": "jpl-mission-control",
+           "sponsor": "agent:guarantor:7gen:jpl:mission-control",
            "attestations": 1247,
            "resilience_events": 3
          },
@@ -554,7 +554,7 @@ Departure Attestation contents:
 ~~~
    {
      "attestation_type": "departure",
-     "agent_id": "agent:7gen:voyager:mars-survey-7",
+     "agent_id": "agent:guarantor:7gen:voyager:mars-survey-7",
      "departure_oracle": "earth-primary",
      "departure_time": "2025-11-25T14:00:00Z",
 ~~~

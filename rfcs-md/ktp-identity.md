@@ -3,7 +3,7 @@
 
 This document specifies the Vector Identity system for the Kinetic Trust Protocol (KTP). Vector Identity replaces static credentials with trajectory-based authentication, where identity is proven through continuous movement rather than possession of secrets.
 
-The specification covers Trajectory Chains (cryptographically linked transaction histories), Proof of Resilience (attestations of survival under stress), Sponsorship Bonds (trust staking for new agents), and Lineage Evolution (the maturation path from dependent to autonomous).
+The specification covers Trajectory Chains (cryptographically linked transaction histories), Proof of Resilience (attestations of survival under stress), Sponsorship Bonds (trust staking for new agents and new persons), and Lineage Evolution (the maturation path from dependent to autonomous).
 
 # Introduction
 
@@ -11,7 +11,7 @@ Traditional identity systems treat identity as a static property - an entity eit
 
 Vector Identity addresses this by treating identity as a trajectory rather than a position - a continuous line of movement through state space rather than a single point of authentication.
 
-Trajectory-based standing, Proof of Resilience, sponsorship accounting, and lineage in this document apply to software agents. They MUST NOT become human behavioral dossiers, personal scores, or prerequisites for a person's access to explanation, correction, or review. Human identity assurance and operation-specific eligibility follow [KTP-HUMAN] and specifications/human-eligibility.md; an actual software executor retains its own identity, capacity, and readiness requirements.
+Trajectory-based standing and Proof of Resilience in this document apply to software agents, and to a person only as [KTP-CORE] specifies: a person's trajectory under this protocol is the ledger of acts the person signed, and only acts the person signed under stress earn Proof of Resilience. Lineage applies to software agents. Sponsorship accounting applies to every sponsor and every sponsored subject: a person's bond stakes the person's own standing, and a person may be sponsored by a person (Section 6 (Sponsorship Bonds)). Trajectory-based standing, Proof of Resilience, sponsorship accounting, and lineage MUST NOT become human behavioral dossiers, and standing MUST NOT be a prerequisite for a person's access to explanation, correction, or review. Human identity assurance and operation-specific eligibility follow [KTP-HUMAN] and specifications/human-eligibility.md; an actual software executor retains its own identity, capacity, and readiness requirements.
 
 ## The Passport Fallacy
 
@@ -69,13 +69,15 @@ Genesis Transaction: The first transaction in an agent's Trajectory Chain, creat
 
 Laminar Flow: Smooth, consistent agent behavior with predictable velocity and trajectory. Indicates legitimate operation.
 
-Lineage: The evolutionary history and current maturation phase of an agent. Lineages progress from Sponsored through Independent to Guarantor.
+Lineage: A line of agents linked by sponsorship descent, and each agent's stage in it, which derives from its generation alone: Sponsored at generations 0-2, Independent at 3-6, and Guarantor at 7 and above (Section 8.4). A lineage is also the party a rule binds (KTP-GOVERNANCE) and the scope over which Ancestral Authority and Ancestral Liability run. A person has no lineage.
 
-Proof of Resilience: A ledger of attestations demonstrating an agent's successful transactions, weighted by the friction encountered. Forms the primary input to E_base calculation.
+Proof of Resilience: A ledger of attestations of a subject's conduct under friction (successful acts, graceful degradation and correct recovery), each weighted by the friction under which it was made; routine operation under calm conditions (R <= 0.3) earns none. It is the primary input to E_base.
 
-Sponsorship Bond: A cryptographic commitment where a high-mass entity stakes a portion of its trust on behalf of a new agent. The sponsor is penalized if the sponsored agent misbehaves.
+Sponsorship: Liability, not recommendation: a sponsor stakes part of its own standing on an agent or a person through a Sponsorship Bond and is penalized if the sponsored subject misbehaves. Where a Federation Agreement provides for it, a sponsor can vouch for a subject entering another zone (KTP-FEDERATION Section 5.4 (Cross-Zone Sponsorship)).
 
-Trajectory Chain: A cryptographically linked sequence of transaction records that forms an agent's verifiable history.
+Sponsorship Bond: A cryptographic commitment in which a sponsor stakes a portion of the sponsor's own E_base on behalf of a new agent or a new person; the sponsor of a person is a person. The sponsor is penalized if the sponsored subject misbehaves.
+
+Trajectory Chain: See [KTP-CORE].
 
 Turbulent Flow: Erratic, inconsistent agent behavior with unpredictable velocity and trajectory. Indicates potential compromise or malicious operation.
 
@@ -399,30 +401,39 @@ Attestations are NOT issued for routine operations under normal conditions. This
 
 Friction is categorized to enable meaningful comparison across different types of environmental stress:
 
-~~~
-+----------+-----------+-----------------------------------+
-| Category | R Range   | Description                       |
-+----------+-----------+-----------------------------------+
-| CALM     | 0.0 - 0.3 | Normal operations, no attestation |
-| ELEVATED | 0.3 - 0.5 | Moderate stress                   |
-| HIGH     | 0.5 - 0.7 | Significant stress                |
-| SEVERE   | 0.7 - 0.9 | Near-crisis conditions            |
-| CRISIS   | 0.9 - 1.0 | Critical conditions               |
-+----------+-----------+-----------------------------------+
-~~~
+| Category | Exact R interval | Description |
+|----------|------------------|-------------|
+| CALM | `0 <= R <= 0.3` | Normal operations, no ordinary-success attestation |
+| ELEVATED | `0.3 < R < 0.5` | Moderate stress |
+| HIGH | `0.5 <= R < 0.7` | Significant stress |
+| SEVERE | `0.7 <= R < 0.9` | Near-crisis conditions |
+| CRISIS | `0.9 <= R <= 1.0` | Critical conditions |
+
+The intervals are exhaustive and disjoint for finite R in [0, 1]. An
+out-of-range or non-finite R MUST be rejected. A declared friction_category
+MUST match the interval containing R; a mismatch MUST be rejected rather than
+silently relabeled. Ordinary successful actions are eligible for an attestation
+only when R > 0.3. CALM ordinary successes earn zero Resilience Score credit;
+this rule does not replace the separate graceful-degradation and recovery
+issuance conditions in Section 5.1 (Attestation Structure).
+
+The deterministic boundary cases in
+[PoR friction boundaries](../specifications/conformance/por-friction-boundaries-v3.json)
+fix category, ordinary-success eligibility, applicable multiplier, and
+Resilience Score contribution for action_risk = 0.4. Decimal values are exact;
+"below" and "above" use a declared test step of 0.000001, not a claim about
+machine floating-point adjacency. Every valid case also specifies a conflicting
+declared category that MUST be rejected. These are modeled decision vectors,
+not validation of friction measurement or a runtime conformance claim.
 
 Weight multipliers for Resilience Score:
 
-~~~
-+----------+--------+-----------------------------------+
-| Category | Weight | Rationale                         |
-+----------+--------+-----------------------------------+
-| ELEVATED | 1.0x   | Baseline for counted attestations |
-| HIGH     | 2.0x   | Notable achievement               |
-| SEVERE   | 5.0x   | Significant achievement           |
-| CRISIS   | 10.0x  | Exceptional achievement           |
-+----------+--------+-----------------------------------+
-~~~
+| Category | Weight | Rationale |
+|----------|--------|-----------|
+| ELEVATED | 1.0x | Baseline for counted attestations |
+| HIGH | 2.0x | Notable achievement |
+| SEVERE | 5.0x | Significant achievement |
+| CRISIS | 10.0x | Exceptional achievement |
 
 An agent that successfully completes one action during CRISIS conditions earns the same Resilience Score as an agent that completes ten actions during ELEVATED conditions.
 
@@ -466,7 +477,7 @@ Proof of Resilience explicitly values quality over quantity:
 Agent A:
 
 - 100,000 transactions
-- All under CALM conditions (R < 0.3)
+- All under CALM conditions (0 <= R <= 0.3)
 - 0 attestations
 - Resilience Score: 0
 - PoR contribution: 0
@@ -503,6 +514,8 @@ Sponsorship Bonds break this cycle by allowing established agents to "lend" a po
 
 A bond does not close a breach. A breach attaches to the sponsored agent's trajectory and is carried by agents spawned from it after the breach; a root whose lineages carry unreconciled breaches above its declared count MUST NOT open a bond, as [KTP-REPAIR] specifies.
 
+The same bond lets an established person stand behind a new agent or a new person ([KTP-CORE] Section 5.1.1 (The External Root)). The sponsor of an agent may be an agent or a person; the sponsor of a person is a person. A sponsored person has no generation or lineage stage, so the bond on a person ends at its closure (Section 6.4 (Penalty and Release)), never at a generation step.
+
 ## Bond Structure
 
 A Sponsorship Bond contains:
@@ -512,8 +525,8 @@ A Sponsorship Bond contains:
 | Field             | Type     | Description                       |
 +-------------------+----------+-----------------------------------+
 | bond_id           | string   | Unique identifier                 |
-| sponsor_id        | string   | Sponsoring agent identifier       |
-| sponsored_id      | string   | New agent identifier              |
+| sponsor_id        | URI      | Sponsor identifier (agent/person) |
+| sponsored_id      | URI      | New agent or person identifier    |
 | stake_percentage  | number   | Percentage of sponsor's E_base    |
 | stake_amount      | number   | Absolute E_base staked            |
 | residual_amount   | number   | Ancestral Liability, Section 6.4  |
@@ -533,11 +546,19 @@ stake_amount = sponsor_E_base * (stake_percentage / 100)
 
 ## Stake Mechanics
 
+Native proof projection of a live bond follows
+specifications/external-root.md and schemas/root-instrument.json. Its exact
+complete signed bond, sponsor and subject, authenticated input snapshot,
+current lifecycle, original expiry and outside accountability chain MUST be
+bound to the proof; a completed tether or residual liability alone is not a
+live root instrument. For-cause claims/findings remain in the authoritative
+lifecycle record; the smaller proof status does not infer an adjudication.
+
 When a Sponsorship Bond is created:
 
 1. Sponsor's effective stake is reduced: sponsor_available_E_base = sponsor_E_base - sum(effective_stake_contribution) over every bond and residual the sponsor holds
 
-1. The bond's collateral half is fixed: collateral = stake_amount * 0.5.  This is bond accounting, and it is what penalties under Section 6.4 are assessed against.  It is not the sponsored agent's E_base: that is composed as specified in [KTP-CORE] Section 5.1 from the External Root term this bond supplies, and bounded by the minimum of every applicable ceiling
+1. The bond's collateral half is fixed: collateral = stake_amount * 0.5.  This is bond accounting, and it is what penalties under Section 6.4 are assessed against.  It is not the sponsored subject's E_base: that is composed as specified in [KTP-CORE] Section 5.1 from the External Root term this bond supplies, and bounded by the minimum of every applicable ceiling
 
 ~~~
    (The sponsored agent receives only half the staked amount;
@@ -552,9 +573,9 @@ When a Sponsorship Bond is created:
    Section 5.1 and does not apply this halving.
 ~~~
 
-1. Bond is registered with Trust Oracle: Oracle records bond, monitors both agents, tracks violations
+1. Bond is registered with Trust Oracle: Oracle records bond, monitors both parties, tracks violations
 
-The sponsored agent can now begin operating with non-zero E_trust, but is limited by the stake amount and the "Sponsored" lineage restrictions (see Section 8.1).
+The sponsored agent can now begin operating with non-zero E_trust, but is limited by the stake amount and the "Sponsored" lineage restrictions (see Section 8.1 (Phase 1: Sponsored)). A sponsored person has no lineage restrictions: the bond fills the person's root instrument, and the person's tier and capacity check apply as [KTP-CORE] Section 5.1.1 (The External Root) states.
 
 As the sponsored agent accumulates its own Proof of Resilience, its intrinsic E_base grows. The stake contribution tapers with it, on the schedule specified in Section 8.2, and the sponsor's reserve is released as the taper falls. The taper does not reach zero: it holds at the Ancestral Liability floor and the reserve behind that floor is never released (Section 6.4).
 
@@ -564,7 +585,7 @@ Sponsoring is never free. A sponsor's available E_base is reduced for as long as
 
 Penalty conditions:
 
-If the sponsored agent commits a violation (action that damages the system or violates policy), the sponsor is penalized:
+If the sponsored agent or person commits a violation (action that damages the system or violates policy), the sponsor is penalized:
 
 penalty = violation_severity * stake_amount * penalty_rate
 
@@ -589,17 +610,17 @@ A Sponsorship Bond closes (the sponsor recovers its staked E_base above the Ance
 
 1. Duration expires without violations, OR
 
-1. Sponsored agent reaches intrinsic E_base 80, the Guarantor threshold at which the taper of Section 8.2 has reached its floor
+1. The sponsored agent or person reaches intrinsic E_base 80, at which the taper of Section 8.2 (Phase 2: Independent) has reached its floor
 
 Upon closure:
 
 - Sponsor's E_base is restored above the floor; the reserve behind the Ancestral Liability is retained
-- Sponsored agent retains accumulated intrinsic E_base
+- Sponsored agent or person retains accumulated intrinsic E_base
 - Bond is marked "residual" in Oracle records
 
 Ancestral Liability:
 
-Closure ends the active bond.  It does not end the sponsor's tie to what it vouched for.  The sponsor retains a permanent, depth-decaying share of responsibility for the agent it sponsored:
+Closure ends the active bond.  It does not end the sponsor's tie to what it vouched for.  The sponsor retains a permanent, depth-decaying share of responsibility for the subject it sponsored:
 
 ancestral_liability = 0.1^depth * stake_amount
 
@@ -611,11 +632,11 @@ Sponsor-initiated termination:
 
 A sponsor terminating a bond before closure MUST state whether the termination is for cause.
 
-Termination without cause renders the bond irrevocably non-renewable; the bond and its staked capital run to the earlier of the declared duration's expiry or the sponsored agent reaching intrinsic E_base 80, and closure then proceeds as above.  The Ancestral Liability survives the termination.  The declared duration is the bond's notice period; no separate notice parameter exists.
+Termination without cause renders the bond irrevocably non-renewable; the bond and its staked capital run to the earlier of the declared duration's expiry or the sponsored agent or person reaching intrinsic E_base 80, and closure then proceeds as above.  The Ancestral Liability survives the termination.  The declared duration is the bond's notice period; no separate notice parameter exists.
 
 Termination for cause zeroes the External Root term derived from the bond immediately.  The claim is subject to the misattestation adjudication specified in [KTP-CORE] Section 5.1; a claim that does not survive scrutiny is priced as a penalty from the collateral held under Section 6.3.  A claim with no finding at the bond's declared expiry lapses unresolved and MUST be recorded as unresolved; no penalty is assessed and closure proceeds as above.
 
-A for-cause claim that survives adjudication is the one condition that discharges the Ancestral Liability.  The bond is marked "released", the reserve behind the residual returns to the sponsor's available E_base, and no further liability attaches.  A sponsor that identifies and evidences its own sponsored agent's violation is released from it; a sponsor that does not, is not.
+A for-cause claim that survives adjudication is the one condition that discharges the Ancestral Liability.  The bond is marked "released", the reserve behind the residual returns to the sponsor's available E_base, and no further liability attaches.  A sponsor that identifies and evidences its own sponsored subject's violation is released from it; a sponsor that does not, is not.
 
 Succession:
 
@@ -659,7 +680,7 @@ An attacker cannot spawn its way out by waiting. Sponsoring capacity is bounded 
 
 Before an entity can perform an operation requiring identity assurance, its identity must be verified at the level required by the installed operation policy. Identity proofing establishes an identity assertion, not a person's trustworthiness, operational capacity, permission, or software-agent readiness. This section references NIST Special Publication 800-63 Digital Identity Guidelines; a deployment MUST declare the applicable reviewed version and its proofing requirements.
 
-Humans use the operation-specific eligibility contract in [KTP-HUMAN] and specifications/human-eligibility.md. Accepting a human principal or a human delegation requires the installed human_policy binding and reviewed authorization adapter described in [KTP-CORE]. Principal type, identity, authentication/session context, and the actual executor MUST be established independently of candidate assertions. Humans MUST NOT be assigned software E_base, Trust Tier, generation, lineage maturity, model, or v3 software-trajectory state to make existing agent schemas accept them.
+Humans use the operation-specific eligibility contract in [KTP-HUMAN] and specifications/human-eligibility.md. Accepting a human principal or a human delegation requires the installed human_policy binding and reviewed authorization adapter described in [KTP-CORE]. Principal type, identity, authentication/session context, and the actual executor MUST be established independently of candidate assertions. Humans MUST NOT be assigned invented E_base or Trust Tier values, or a generation, lineage maturity, model, or v3 software-trajectory state, to make existing agent schemas accept them; a person's E_base and Trust Tier come only from [KTP-CORE] Section 5.1.1 (The External Root).
 
 ## Identity Assurance Levels
 
@@ -670,7 +691,7 @@ IAL1 - Self-Asserted:
 - No identity proofing required
 - Email or username self-registration
 - Suitable for: Low-risk automated agents
-- Identity assurance alone confers no operation grant. Where this level is used for software-agent standing, the existing no-sponsorship restriction and E_base ceiling of 40 remain applicable; they are not human scores.
+- Identity assurance alone confers no operation grant. Where this level is used for standing, the E_base ceiling of 40 applies to a software agent and to a person alike, and the no-sponsorship restriction remains applicable; neither is a general score of a person.
 
 IAL2 - Remote or In-Person Proofing:
 
@@ -678,7 +699,7 @@ IAL2 - Remote or In-Person Proofing:
 - Remote: Government ID + biometric verification
 - In-person: Physical document inspection
 - Suitable for: Standard human users, service owners
-- Identity assurance alone confers no operation grant. For software-agent standing, the existing E_base ceiling of 80 remains; any sponsorship permission is restricted to Sponsored agents and requires separate current authorization. Human sponsorship eligibility follows the installed operation policy without a personal E_base.
+- Identity assurance alone confers no operation grant. For standing, the existing E_base ceiling of 80 applies to a software agent and to a person alike; any sponsorship permission is restricted to Sponsored agents and to persons, and requires separate current authorization. Human sponsorship eligibility follows the installed operation policy and is not derived from the person's E_base.
 
 IAL3 - In-Person Proofing with Biometric:
 
@@ -686,13 +707,13 @@ IAL3 - In-Person Proofing with Biometric:
 - Trained operator verifies identity
 - Biometric captured and verified against document
 - Suitable for: High-trust roles, infrastructure sponsors
-- Identity assurance alone confers no operation grant. For software-agent standing, the existing E_base ceiling of 95 remains; eligibility to sponsor a lineage still requires a separate current grant. Human eligibility is operation-specific and has no personal E_base ceiling.
+- Identity assurance alone confers no operation grant. For standing, the existing E_base ceiling of 95 applies to a software agent and to a person alike; eligibility to sponsor a lineage or a person still requires a separate current grant. Human eligibility is operation-specific and carries no E_base ceiling of its own.
 
 ## Sponsor Identity Requirements
 
-Sponsors MUST be identity-proofed to at least IAL2 before being permitted to sponsor other agents. This requirement ensures accountability for the agents they introduce to the system.
+Sponsors MUST be identity-proofed to at least IAL2 before being permitted to sponsor an agent or a person. This requirement ensures accountability for the agents and persons they introduce to the system.
 
-The table below constrains software-agent sponsorship bonds denominated in E_base; it does not create a human score or personal staking balance. A human's proofing assertion may establish identity for an accountable party under the External Root rules, but it MUST NOT create collateral, an operational grant, or standing by itself. Any human sponsorship action requires current operation eligibility, separate capacity and grant checks, and the applicable existing sponsorship/accountability requirements. No human credential may be converted into an invented E_base balance to fund a bond.
+The table below constrains sponsorship bonds denominated in E_base, whoever posts them. A person's bond stakes the person's own standing under [KTP-CORE] Section 5.1.1 (The External Root), on the same stake mechanics as any sponsor's: the stake reduces the person's available E_base, a penalty debits it, and release returns it above the Ancestral Liability floor. A human's proofing assertion may establish identity for an accountable party under the External Root rules, but it MUST NOT create collateral, an operational grant, or standing by itself. Any human sponsorship action requires current operation eligibility, separate capacity and grant checks, and the applicable existing sponsorship/accountability requirements. No human credential may be converted into an invented E_base balance to fund a bond.
 
 ~~~
 +-------------+-----------------------+-------------------+
@@ -703,6 +724,8 @@ The table below constrains software-agent sponsorship bonds denominated in E_bas
 | IAL3        | All lineages          | 50                |
 +-------------+-----------------------+-------------------+
 ~~~
+
+A bond on a person is limited as a bond on a Sponsored agent is: an IAL2 sponsor may stake at most 20 E_base on a person, and an IAL3 sponsor at most 50.
 
 The rationale: If a sponsor creates malicious agents, there must be a verified identity to hold accountable. Anonymous sponsors could create agent swarms without consequence.
 
@@ -773,7 +796,7 @@ Federated Agents (varies):
 
 Certain actions require real-time identity re-verification:
 
-The following assurance prerequisites do not themselves authorize an action. References to tier promotion concern software agents only; a human authorizing such a change needs a grant and current eligibility for that exact administrative operation, not a personal tier. The installed human operation policy determines which independently verified qualifications and session checks are relevant, subject to purpose and minimization requirements.
+The following assurance prerequisites do not themselves authorize an action. References to tier promotion in the table below concern a software agent's promotion; a person's Trust Tier follows the person's E_trust ([KTP-CORE] Section 5.1.1 (The External Root)). A human authorizing a software agent's tier promotion needs a grant and current eligibility for that exact administrative operation; the authorization is an approval the person signs, which the person's own Trust Tier does not restrict. The installed human operation policy determines which independently verified qualifications and session checks are relevant, subject to purpose and minimization requirements.
 
 ~~~
 +----------------------------+-------------------+------------------+
@@ -810,7 +833,7 @@ Where a reviewed proof format carries identity assurance, it MUST bind only the 
 
 # Lineage Evolution
 
-Lineage tracks the maturation of a software agent from dependent newcomer to autonomous veteran. It consists of three phases. These phases, generation counters, and standing calculations MUST NOT be applied to human principals; neither tenure nor seniority is a replacement generation counter.
+Lineage tracks the maturation of a software agent from dependent newcomer to autonomous veteran. It consists of three phases. These phases and generation counters MUST NOT be applied to person subjects; neither tenure nor seniority is a replacement generation counter. Person standing follows Core's signed-act contract, separately from eligibility and capacity.
 
 ## Phase 1: Sponsored
 
@@ -826,7 +849,7 @@ Characteristics:
 
 Purpose: The Sponsored phase protects the system from unproven agents while allowing them to build history. Sponsors provide economic accountability; if they spawn bad agents, they suffer real consequences.
 
-Identifier format: agent:sponsored:\<sponsor_id>:\<agent_name>:\<unique_id>
+Identifier format: agent:sponsored:\<sponsor_ref>:\<agent_name>:\<unique_id>
 
 Example: agent:sponsored:acme-deploy:aria:7f8a9b2c
 
@@ -870,7 +893,7 @@ Characteristics:
 - Can sponsor Sponsored agents.  This is the phase's defining capability and it is a liability rather than a benefit: sponsoring reduces the sponsor's available E_base for as long as the bond and its residual last, and exposes the sponsor to penalty for the sponsored agent's conduct (Section 6.3, Section 6.4)
 - Contributes to Ancestral Authority of descendants, and carries the matching Ancestral Liability for exactly as long (Section 8.5)
 - May receive preferential routing during network stress
-- Attestations carry higher weight in cross-zone federation
+- Attestations about it carry no weight of their own in another zone; a federated zone admits them under its own declared policy and at its own factor ([KTP-FEDERATION])
 
 Identifier format: agent:guarantor:\<generation>gen:\<name>:\<unique_id>
 
@@ -970,21 +993,103 @@ Components:
 
 ## Lineage Encoding
 
-Sponsored agents: agent:sponsored:\<sponsor_id>:\<agent_name>:\<unique_id>
+Sponsored agents: agent:sponsored:\<sponsor_ref>:\<agent_name>:\<unique_id>
 
 Independent agents: agent:independent:\<N>gen:\<lineage_name>:\<unique_id>
 
 Guarantor agents: agent:guarantor:\<N>gen:\<name>:\<unique_id>
 
+### Canonical grammar and equality
+
+The v3 identifier grammar is ABNF (RFC 5234). Literal scheme, lineage,
+and generation suffix bytes are case-sensitive; the %s notation below
+fixes that spelling. ALPHA and DIGIT are the RFC 5234 core rules.
+
+~~~
+agent-id    = sponsored / independent / guarantor
+sponsored   = %s"agent:sponsored:" segment ":" segment ":" segment
+independent = %s"agent:independent:" generation ":" segment ":" segment
+guarantor   = %s"agent:guarantor:" generation ":" segment ":" segment
+generation  = ("0" / (%x31-39 *DIGIT)) %s"gen"
+segment     = 1*segment-char ; 1..255 ASCII wire octets; see length constraint below
+segment-char = unreserved / pct-encoded
+unreserved  = ALPHA / DIGIT / "-" / "." / "_" / "~"
+pct-encoded = "%" upper-hex upper-hex
+upper-hex   = DIGIT / %x41-46
+~~~
+
+The %s literal notation is defined by RFC 7405. In addition to the ABNF,
+each segment, including generation, MUST contain at most 255 ASCII wire
+octets; percent triplets count as three octets, not one segment-char.
+A parser MUST reject a segment exceeding this encoded length limit. Empty segments, extra delimiters, and query or fragment
+suffixes MUST be rejected. The grammar fixes identifier syntax, not eligibility
+for a phase; the generation and Lineage Evolution requirements still apply.
+
+Percent encoding represents only printable ASCII octets (0x20 through 0x7E).
+Unreserved octets MUST appear literally, never percent-encoded. Every other
+allowed octet MUST be encoded with uppercase hexadecimal digits. A parser MUST
+reject noncanonical spellings, malformed escapes, raw reserved characters,
+control octets and non-ASCII octets. Split the wire identifier on literal colons
+before interpreting segment escapes; an encoded colon is segment data, never a
+separator. Do not recursively decode an escaped percent sign.
+
+The first sponsored segment is sponsor_ref, an opaque reference. It is not a
+complete sponsor URI (agent or person) and MUST NOT establish sponsorship. A component MUST NOT
+infer or look up authority by treating sponsor_ref as the sponsor identity.
+The second segment is agent_name; the last is unique_id. The corresponding
+segments in independent and guarantor forms are lineage_name/name and unique_id.
+Names and opaque references are case-sensitive. Two valid canonical Agent URIs
+are equal only when all their ASCII wire bytes are equal. Verifiers MUST NOT
+case-fold, decode and re-encode, normalize, trim, or repair signed identifiers
+before equality checks.
+
+### Sponsorship binding
+
+For a sponsored subject, validate the Sponsorship Bond under Section 6
+(Sponsorship Bonds), including its signatures and applicable status. Its
+sponsor_id is the authoritative complete sponsor URI (agent or person). Its sponsored_id
+MUST equal the evaluated subject's canonical URI. For a software subject,
+the Trust Proof's sponsor claim MUST equal that validated bond's sponsor_id.
+For a person subject, the proof's authenticated bond projection MUST bind
+the same sponsor and complete signed bond; do not add an agent-only sponsor
+claim, lineage or generation to represent it. The proof's sub MUST equal the
+same evaluated subject. All these identifiers MUST
+be valid canonical URIs for the actual independently authenticated subjects
+before byte equality is checked: an agent uses the Agent URI grammar above;
+a person uses a person: URI under the applicable identity contract. The subject's
+kind MUST be established independently, not inferred from absent agent claims;
+a person MUST NOT be assigned an agent lineage or generation to pass validation.
+This binding rule does not expand sponsorship eligibility. Missing claims,
+invalid identifiers or any mismatch MUST fail sponsorship validation; do not
+repair the binding using sponsor_ref. Matching strings alone do not validate a
+bond, a proof signature, current authority, or phase eligibility.
+
+Deterministic parse and binding decisions are published in
+[sponsored identifier vectors](../specifications/conformance/agent-identifiers-v3.json).
+The binding vectors assume otherwise authenticated, applicable bonds and proofs;
+they do not replace cryptographic verification. No registry, lookup service or
+storage implementation is standardized.
+
+### Old-to-new vocabulary mapping
+
+| Old term | v3 term | Migration |
+|----------|----------------|-----------|
+| sponsor_id (identifier segment) | sponsor_ref | Opaque reference only; existing canonical example bytes remain valid. |
+| sponsor_id (Sponsorship Bond field) | sponsor_id | Unchanged field name; a complete sponsor URI (agent or person), authoritative only in a validated bond. |
+
+This mapping changes the segment's name, not the signed bytes of existing
+canonical identifiers. See MIGRATION.md for noncanonical legacy identifiers
+and bindings; old signed records MUST NOT be rewritten.
+
 ## Examples
 
-Newly spawned agent sponsored by "acme-deploy": agent:sponsored:acme-deploy:aria:7f8a9b2c-1234-5678-9abc-def012345678
+Newly spawned agent with sponsor_ref "acme-deploy": agent:sponsored:acme-deploy:aria:7f8a9b2c-1234-5678-9abc-def012345678
 
 Third-generation agent in the Acme lineage: agent:independent:3gen:acme-line:8e9f0a1b-2345-6789-abcd-ef0123456789
 
 Seventh-generation autonomous agent: agent:guarantor:7gen:optimized:9f0a1b2c-3456-789a-bcde-f01234567890
 
-Full Trust Proof "sub" claim: "sub": "agent:guarantor:7gen:optimized:9f0a1b2c-3456-789a-bcde- f01234567890"
+Full Trust Proof "sub" claim: "sub": "agent:guarantor:7gen:optimized:9f0a1b2c-3456-789a-bcde-f01234567890"
 
 # Security Considerations
 

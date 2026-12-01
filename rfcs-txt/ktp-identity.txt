@@ -4,8 +4,8 @@
 
 Network Working Group                                         C. Perkins
 Internet-Draft                                                   NMCITRA
-Intended status: Experimental                           7 September 2026
-Expires: 11 March 2027
+Intended status: Experimental                           29 November 2026
+Expires: 2 June 2027
 
 
       Kinetic Trust Protocol (KTP) - Vector Identity Specification
@@ -20,8 +20,9 @@ Abstract
 
    The specification covers Trajectory Chains (cryptographically linked
    transaction histories), Proof of Resilience (attestations of survival
-   under stress), Sponsorship Bonds (trust staking for new agents), and
-   Lineage Evolution (the maturation path from dependent to autonomous).
+   under stress), Sponsorship Bonds (trust staking for new agents and
+   new persons), and Lineage Evolution (the maturation path from
+   dependent to autonomous).
 
 Status of This Memo
 
@@ -38,7 +39,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 March 2027.
+   This Internet-Draft will expire on 2 June 2027.
 
 Copyright Notice
 
@@ -49,15 +50,15 @@ Copyright Notice
    Provisions Relating to IETF Documents (https://trustee.ietf.org/
    license-info) in effect on the date of publication of this document.
    Please review these documents carefully, as they describe your rights
-   and restrictions with respect to this document.  Code Components
 
 
 
-Perkins                   Expires 11 March 2027                 [Page 1]
+Perkins                    Expires 2 June 2027                  [Page 1]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
+   and restrictions with respect to this document.  Code Components
    extracted from this document must include Revised BSD License text as
    described in Section 4.e of the Trust Legal Provisions and are
    provided without warranty as described in the Revised BSD License.
@@ -65,76 +66,79 @@ Internet-Draft                KTP-IDENTITY                September 2026
 Table of Contents
 
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
-     1.1.  The Passport Fallacy  . . . . . . . . . . . . . . . . . .   3
+     1.1.  The Passport Fallacy  . . . . . . . . . . . . . . . . . .   4
      1.2.  Identity as Trajectory  . . . . . . . . . . . . . . . . .   4
      1.3.  Requirements Language . . . . . . . . . . . . . . . . . .   5
    2.  Terminology . . . . . . . . . . . . . . . . . . . . . . . . .   5
-   3.  Vector Identity Model . . . . . . . . . . . . . . . . . . . .   6
-     3.1.  Identity as Verb  . . . . . . . . . . . . . . . . . . . .   6
+   3.  Vector Identity Model . . . . . . . . . . . . . . . . . . . .   7
+     3.1.  Identity as Verb  . . . . . . . . . . . . . . . . . . . .   7
      3.2.  Position and Momentum . . . . . . . . . . . . . . . . . .   7
-     3.3.  Laminar vs. Turbulent Flow  . . . . . . . . . . . . . . .   7
+     3.3.  Laminar vs. Turbulent Flow  . . . . . . . . . . . . . . .   8
    4.  Trajectory Chains . . . . . . . . . . . . . . . . . . . . . .   8
-     4.1.  Chain Structure . . . . . . . . . . . . . . . . . . . . .   8
-     4.2.  Transaction Records . . . . . . . . . . . . . . . . . . .   9
+     4.1.  Chain Structure . . . . . . . . . . . . . . . . . . . . .   9
+     4.2.  Transaction Records . . . . . . . . . . . . . . . . . . .  10
      4.3.  Co-Signature Requirements . . . . . . . . . . . . . . . .  11
        4.3.1.  Legacy History and Version Cutover  . . . . . . . . .  13
-     4.4.  Continuity Enforcement  . . . . . . . . . . . . . . . . .  13
+     4.4.  Continuity Enforcement  . . . . . . . . . . . . . . . . .  14
      4.5.  Chain Verification  . . . . . . . . . . . . . . . . . . .  15
    5.  Proof of Resilience . . . . . . . . . . . . . . . . . . . . .  16
      5.1.  Attestation Structure . . . . . . . . . . . . . . . . . .  16
      5.2.  Friction Categories . . . . . . . . . . . . . . . . . . .  17
-     5.3.  Resilience Score Calculation  . . . . . . . . . . . . . .  17
-     5.4.  Historical Evidence and Current Readiness . . . . . . . .  18
-     5.5.  Quality vs. Quantity  . . . . . . . . . . . . . . . . . .  19
-   6.  Sponsorship Bonds . . . . . . . . . . . . . . . . . . . . . .  19
-     6.1.  The Genesis Problem . . . . . . . . . . . . . . . . . . .  19
-     6.2.  Bond Structure  . . . . . . . . . . . . . . . . . . . . .  20
-     6.3.  Stake Mechanics . . . . . . . . . . . . . . . . . . . . .  20
-     6.4.  Penalty and Release . . . . . . . . . . . . . . . . . . .  21
-     6.5.  Anti-Botnet Properties  . . . . . . . . . . . . . . . . .  24
-   7.  Identity Proofing Requirements  . . . . . . . . . . . . . . .  25
-     7.1.  Identity Assurance Levels . . . . . . . . . . . . . . . .  25
-     7.2.  Sponsor Identity Requirements . . . . . . . . . . . . . .  26
-     7.3.  Identity Proofing Process . . . . . . . . . . . . . . . .  27
-     7.4.  Identity Binding  . . . . . . . . . . . . . . . . . . . .  27
-     7.5.  Automated Agent Identity  . . . . . . . . . . . . . . . .  28
-     7.6.  Proofing for High-Trust Actions . . . . . . . . . . . . .  29
-     7.7.  Privacy Considerations  . . . . . . . . . . . . . . . . .  30
-   8.  Lineage Evolution . . . . . . . . . . . . . . . . . . . . . .  30
-     8.1.  Phase 1: Sponsored  . . . . . . . . . . . . . . . . . . .  30
-     8.2.  Phase 2: Independent  . . . . . . . . . . . . . . . . . .  31
-     8.3.  Phase 3: Guarantor  . . . . . . . . . . . . . . . . . . .  32
-     8.4.  Generation Numbering  . . . . . . . . . . . . . . . . . .  33
-     8.5.  Lineage Inheritance . . . . . . . . . . . . . . . . . . .  35
+     5.3.  Resilience Score Calculation  . . . . . . . . . . . . . .  18
+     5.4.  Historical Evidence and Current Readiness . . . . . . . .  19
+     5.5.  Quality vs. Quantity  . . . . . . . . . . . . . . . . . .  20
+   6.  Sponsorship Bonds . . . . . . . . . . . . . . . . . . . . . .  20
+     6.1.  The Genesis Problem . . . . . . . . . . . . . . . . . . .  20
+     6.2.  Bond Structure  . . . . . . . . . . . . . . . . . . . . .  21
+     6.3.  Stake Mechanics . . . . . . . . . . . . . . . . . . . . .  22
+     6.4.  Penalty and Release . . . . . . . . . . . . . . . . . . .  23
+     6.5.  Anti-Botnet Properties  . . . . . . . . . . . . . . . . .  25
+   7.  Identity Proofing Requirements  . . . . . . . . . . . . . . .  26
+     7.1.  Identity Assurance Levels . . . . . . . . . . . . . . . .  27
+     7.2.  Sponsor Identity Requirements . . . . . . . . . . . . . .  28
+     7.3.  Identity Proofing Process . . . . . . . . . . . . . . . .  28
+     7.4.  Identity Binding  . . . . . . . . . . . . . . . . . . . .  29
+     7.5.  Automated Agent Identity  . . . . . . . . . . . . . . . .  30
+     7.6.  Proofing for High-Trust Actions . . . . . . . . . . . . .  31
+     7.7.  Privacy Considerations  . . . . . . . . . . . . . . . . .  32
+   8.  Lineage Evolution . . . . . . . . . . . . . . . . . . . . . .  32
+     8.1.  Phase 1: Sponsored  . . . . . . . . . . . . . . . . . . .  32
+     8.2.  Phase 2: Independent  . . . . . . . . . . . . . . . . . .  33
+     8.3.  Phase 3: Guarantor  . . . . . . . . . . . . . . . . . . .  34
+     8.4.  Generation Numbering  . . . . . . . . . . . . . . . . . .  35
 
 
 
-Perkins                   Expires 11 March 2027                 [Page 2]
+Perkins                    Expires 2 June 2027                  [Page 2]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
-   9.  Agent Identifier Format . . . . . . . . . . . . . . . . . . .  35
-     9.1.  URI Structure . . . . . . . . . . . . . . . . . . . . . .  35
-     9.2.  Lineage Encoding  . . . . . . . . . . . . . . . . . . . .  36
-     9.3.  Examples  . . . . . . . . . . . . . . . . . . . . . . . .  36
-   10. Security Considerations . . . . . . . . . . . . . . . . . . .  36
-     10.1.  Trajectory Chain Attacks . . . . . . . . . . . . . . . .  36
-     10.2.  Sponsorship Attacks  . . . . . . . . . . . . . . . . . .  37
-     10.3.  Lineage Gaming . . . . . . . . . . . . . . . . . . . . .  37
-     10.4.  Privacy Considerations . . . . . . . . . . . . . . . . .  37
-   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  37
-     11.1.  URI Scheme Registration  . . . . . . . . . . . . . . . .  38
-   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  38
-     12.1.  Normative References . . . . . . . . . . . . . . . . . .  38
-     12.2.  Informative References . . . . . . . . . . . . . . . . .  38
-   Appendix A.  Changes from v1  . . . . . . . . . . . . . . . . . .  38
-     A.1.  The lineage stage names . . . . . . . . . . . . . . . . .  38
-     A.2.  Lineage phase derives from generation . . . . . . . . . .  39
-     A.3.  A key the letter scheme never defined . . . . . . . . . .  40
-   Appendix B.  Trajectory Chain Examples  . . . . . . . . . . . . .  40
-   Appendix C.  JSON Schemas . . . . . . . . . . . . . . . . . . . .  40
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  41
+     8.5.  Lineage Inheritance . . . . . . . . . . . . . . . . . . .  37
+   9.  Agent Identifier Format . . . . . . . . . . . . . . . . . . .  37
+     9.1.  URI Structure . . . . . . . . . . . . . . . . . . . . . .  37
+     9.2.  Lineage Encoding  . . . . . . . . . . . . . . . . . . . .  38
+       9.2.1.  Canonical grammar and equality  . . . . . . . . . . .  38
+       9.2.2.  Sponsorship binding . . . . . . . . . . . . . . . . .  39
+       9.2.3.  Old-to-new vocabulary mapping . . . . . . . . . . . .  40
+     9.3.  Examples  . . . . . . . . . . . . . . . . . . . . . . . .  40
+   10. Security Considerations . . . . . . . . . . . . . . . . . . .  40
+     10.1.  Trajectory Chain Attacks . . . . . . . . . . . . . . . .  40
+     10.2.  Sponsorship Attacks  . . . . . . . . . . . . . . . . . .  41
+     10.3.  Lineage Gaming . . . . . . . . . . . . . . . . . . . . .  41
+     10.4.  Privacy Considerations . . . . . . . . . . . . . . . . .  41
+   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  42
+     11.1.  URI Scheme Registration  . . . . . . . . . . . . . . . .  42
+   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  42
+     12.1.  Normative References . . . . . . . . . . . . . . . . . .  42
+     12.2.  Informative References . . . . . . . . . . . . . . . . .  42
+   Appendix A.  Changes from v1  . . . . . . . . . . . . . . . . . .  42
+     A.1.  The lineage stage names . . . . . . . . . . . . . . . . .  43
+     A.2.  Lineage phase derives from generation . . . . . . . . . .  43
+     A.3.  A key the letter scheme never defined . . . . . . . . . .  44
+   Appendix B.  Trajectory Chain Examples  . . . . . . . . . . . . .  44
+   Appendix C.  JSON Schemas . . . . . . . . . . . . . . . . . . . .  44
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  45
 
 1.  Introduction
 
@@ -148,27 +152,35 @@ Internet-Draft                KTP-IDENTITY                September 2026
    rather than a position - a continuous line of movement through state
    space rather than a single point of authentication.
 
+   Trajectory-based standing and Proof of Resilience in this document
+   apply to software agents, and to a person only as [KTP-CORE]
+   specifies: a person's trajectory under this protocol is the ledger of
+   acts the person signed, and only acts the person signed under stress
+   earn Proof of Resilience.  Lineage applies to software agents.
+   Sponsorship accounting applies to every sponsor and every sponsored
+   subject: a person's bond stakes the person's own standing, and a
+   person may be sponsored by a person (Section 6 (Sponsorship Bonds)).
    Trajectory-based standing, Proof of Resilience, sponsorship
-   accounting, and lineage in this document apply to software agents.
-   They MUST NOT become human behavioral dossiers, personal scores, or
-   prerequisites for a person's access to explanation, correction, or
-   review.  Human identity assurance and operation-specific eligibility
-   follow [KTP-HUMAN] and specifications/human-eligibility.md; an actual
-   software executor retains its own identity, capacity, and readiness
-   requirements.
+   accounting, and lineage MUST NOT become human behavioral dossiers,
+
+
+
+Perkins                    Expires 2 June 2027                  [Page 3]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
+   and standing MUST NOT be a prerequisite for a person's access to
+   explanation, correction, or review.  Human identity assurance and
+   operation-specific eligibility follow [KTP-HUMAN] and specifications/
+   human-eligibility.md; an actual software executor retains its own
+   identity, capacity, and readiness requirements.
 
 1.1.  The Passport Fallacy
 
    Current systems commit the "Passport Fallacy": they assume that
    possession of a credential (passport, API key, certificate) proves
    identity.  This assumption is false because:
-
-
-
-Perkins                   Expires 11 March 2027                 [Page 3]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    1.  Credentials can be stolen: An attacker who obtains an API key can
        present it just as effectively as the legitimate holder.
@@ -207,6 +219,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
    trajectory (a line) because the line includes historical
    relationships that the attacker cannot retroactively forge.
 
+
+
+Perkins                    Expires 2 June 2027                  [Page 4]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    For software operations, the comparison is between:
 
    *  A credential presented without evidence of the expected executing
@@ -215,16 +234,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  An authenticated software identity bound to the expected artifact,
       verified committed history, and current operation-specific
       readiness
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                 [Page 4]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    These are distinct verification requirements.  Historical records
    alone do not authenticate the current executor or prove its
@@ -266,6 +275,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
    agent appearing in two locations simultaneously or moving faster than
    physically possible.  Indicates forgery or compromise.
 
+
+
+Perkins                    Expires 2 June 2027                  [Page 5]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    Friction: Environmental resistance encountered during a transaction,
    derived from the Risk Factor (R).  High friction indicates stressful
    conditions; success under high friction is worth more for Proof of
@@ -275,30 +291,35 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Chain, created when the agent is spawned.  Requires a Sponsorship
    Bond.
 
-
-
-Perkins                   Expires 11 March 2027                 [Page 5]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    Laminar Flow: Smooth, consistent agent behavior with predictable
    velocity and trajectory.  Indicates legitimate operation.
 
-   Lineage: The evolutionary history and current maturation phase of an
-   agent.  Lineages progress from Sponsored through Independent to
-   Guarantor.
+   Lineage: A line of agents linked by sponsorship descent, and each
+   agent's stage in it, which derives from its generation alone:
+   Sponsored at generations 0-2, Independent at 3-6, and Guarantor at 7
+   and above (Section 8.4).  A lineage is also the party a rule binds
+   (KTP-GOVERNANCE) and the scope over which Ancestral Authority and
+   Ancestral Liability run.  A person has no lineage.
 
-   Proof of Resilience: A ledger of attestations demonstrating an
-   agent's successful transactions, weighted by the friction
-   encountered.  Forms the primary input to E_base calculation.
+   Proof of Resilience: A ledger of attestations of a subject's conduct
+   under friction (successful acts, graceful degradation and correct
+   recovery), each weighted by the friction under which it was made;
+   routine operation under calm conditions (R <= 0.3) earns none.  It is
+   the primary input to E_base.
 
-   Sponsorship Bond: A cryptographic commitment where a high-mass entity
-   stakes a portion of its trust on behalf of a new agent.  The sponsor
-   is penalized if the sponsored agent misbehaves.
+   Sponsorship: Liability, not recommendation: a sponsor stakes part of
+   its own standing on an agent or a person through a Sponsorship Bond
+   and is penalized if the sponsored subject misbehaves.  Where a
+   Federation Agreement provides for it, a sponsor can vouch for a
+   subject entering another zone (KTP-FEDERATION Section 5.4 (Cross-Zone
+   Sponsorship)).
 
-   Trajectory Chain: A cryptographically linked sequence of transaction
-   records that forms an agent's verifiable history.
+   Sponsorship Bond: A cryptographic commitment in which a sponsor
+   stakes a portion of the sponsor's own E_base on behalf of a new agent
+   or a new person; the sponsor of a person is a person.  The sponsor is
+   penalized if the sponsored subject misbehaves.
+
+   Trajectory Chain: See [KTP-CORE].
 
    Turbulent Flow: Erratic, inconsistent agent behavior with
    unpredictable velocity and trajectory.  Indicates potential
@@ -307,6 +328,15 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Velocity: The rate at which an agent moves through state space,
    measured in transactions per unit time.  Sudden velocity changes may
    indicate anomalous behavior.
+
+
+
+
+
+Perkins                    Expires 2 June 2027                  [Page 6]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
 3.  Vector Identity Model
 
@@ -328,15 +358,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    | Who you are      | What you've been doing |
    | Noun             | Verb                   |
    +------------------+------------------------+
-
-
-
-
-
-Perkins                   Expires 11 March 2027                 [Page 6]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    In the Vector Model, an entity's identity IS its trajectory.  An
    agent that has been operating legitimately for 10,000 transactions
@@ -365,6 +386,14 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  More resistance to false accusations
 
+
+
+
+Perkins                    Expires 2 June 2027                  [Page 7]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    *  Greater ability to sponsor new agents
 
    *  Preferential treatment during network stress
@@ -386,13 +415,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Turbulent Flow (suspicious):
 
    *  Erratic velocity (sudden bursts or stops)
-
-
-
-Perkins                   Expires 11 March 2027                 [Page 7]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    *  Chaotic trajectory (unrelated actions, no logical sequence)
 
@@ -416,39 +438,23 @@ Internet-Draft                KTP-IDENTITY                September 2026
    normative v3 signing, hashing, anchoring, and migration contract is
    specifications/trajectory-signatures.md.
 
+
+
+
+
+
+
+
+Perkins                    Expires 2 June 2027                  [Page 8]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
 4.1.  Chain Structure
 
    A Trajectory Chain consists of a Genesis Transaction followed by zero
    or more Transaction Records, each linked to its predecessor by
    cryptographic hash.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                 [Page 8]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    +-------------------+
    | Genesis           |
@@ -489,22 +495,22 @@ Internet-Draft                KTP-IDENTITY                September 2026
    The chain is append-only.  Records MUST NOT be modified or deleted
    once added.
 
+
+
+
+
+
+
+Perkins                    Expires 2 June 2027                  [Page 9]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
 4.2.  Transaction Records
 
    Each active Transaction Record MUST satisfy the v3 schema at schemas/
    transaction-record.json and declare record_version = "ktp-trajectory-
    v3".  Its fields include:
-
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                 [Page 9]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    +--------------------+----------+-----------------------------------+
    | Field              | Type     | Description                       |
@@ -539,6 +545,23 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    The previous_state and current_state objects contain:
 
+
+
+
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 10]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    +------------+---------+----------------------------------+
    | Field      | Type    | Description                      |
    +------------+---------+----------------------------------+
@@ -551,16 +574,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    +------------+---------+----------------------------------+
 
    The action object contains:
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 10]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    +-------------+--------+--------------------------+
    | Field       | Type   | Description              |
@@ -597,6 +610,14 @@ Internet-Draft                KTP-IDENTITY                September 2026
    agent_signature, oracle_attestation, and record_hash.  B therefore
    includes both complete states, the entire action including details,
    identity and zone, chain and sequence, timestamp and predecessor,
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 11]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    friction and velocity, record version, conformance level, evaluation
    profile digest, and migration checkpoint.  Define O as the complete
    oracle_attestation object excluding only oracle_signature; it
@@ -610,13 +631,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
      "agent_signature": exact_agent_compact_JWS,
      "attestation": O
    })
-
-
-
-Perkins                   Expires 11 March 2027                [Page 11]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    JCS means RFC 8785 canonical JSON encoded as UTF-8.  The agent
    compact JWS MUST embed exactly agent_payload and protect exactly alg,
@@ -653,6 +667,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
        3, as selected by trusted configuration, and encode the lowercase
        hexadecimal digest with its sha256: or sha384: prefix.
 
+
+
+Perkins                    Expires 2 June 2027                 [Page 12]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    5.  Establish the independently authenticated final-head anchor
        required by the companion.  In a mesh, reviewed agreement under
        specifications/oracle-consensus.md MUST bind record_version, the
@@ -666,14 +687,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    final envelope: independently valid ECDSA signatures can produce
    different envelope hashes for one intent.  Only the uniquely anchored
    final hash may become the authoritative successor.  Neither a
-
-
-
-Perkins                   Expires 11 March 2027                [Page 12]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    recomputed unanchored hash nor a valid pair of signatures selects the
    head.  Single-Oracle deployments still require the companion's
    independently trusted durable head selection and MUST NOT claim
@@ -709,6 +722,14 @@ Internet-Draft                KTP-IDENTITY                September 2026
    The authorized new genesis body carries the checkpoint digest.  Its
    final signed-envelope hash is anchored afterward; the checkpoint MUST
    NOT depend on that final hash.  Cutover MUST durably enforce the v3
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 13]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    format floor and single-use lineage succession, including after
    restart, restore, or failover.  A legacy archive verifier or a
    candidate-supplied version MUST NOT reopen legacy authority or create
@@ -721,14 +742,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Trajectory Chains enforce physical continuity.  An agent cannot
    "teleport" - appear at one location at time T and a distant location
    at time T+1 without traversing the intervening space.
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 13]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    Continuity rules:
 
@@ -766,6 +779,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    1.  Reject the transaction
 
+
+
+Perkins                    Expires 2 June 2027                 [Page 14]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    2.  Flag the agent for investigation
 
    3.  Log the violation to the Flight Recorder
@@ -775,16 +795,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Continuity violations strongly indicate either agent compromise
    (attacker does not have previous records) or Oracle compromise
    (attacker attempting to forge records).
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 14]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
 4.5.  Chain Verification
 
@@ -823,6 +833,15 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  Sampled: Check random subset of records (faster but probabilistic)
 
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 15]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    *  Windowed: Check only recent N records (fastest but only validates
       recent history)
 
@@ -834,13 +853,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    authenticated head, or migration/format floor.  A window MUST start
    from an independently trusted checkpoint with verified continuity;
    sampling alone does not establish authority for an unanchored tail.
-
-
-
-Perkins                   Expires 11 March 2027                [Page 15]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
 5.  Proof of Resilience
 
@@ -879,6 +891,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
    1.  An agent successfully completes an action under elevated friction
        (R > 0.3)
 
+
+
+Perkins                    Expires 2 June 2027                 [Page 16]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    2.  An agent gracefully degrades under high friction (enters Adaptive
        Dormancy appropriately)
 
@@ -888,41 +907,78 @@ Internet-Draft                KTP-IDENTITY                September 2026
    conditions.  This ensures that Proof of Resilience reflects actual
    stress-tested behavior, not mere volume.
 
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 16]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
 5.2.  Friction Categories
 
    Friction is categorized to enable meaningful comparison across
    different types of environmental stress:
 
-   +----------+-----------+-----------------------------------+
-   | Category | R Range   | Description                       |
-   +----------+-----------+-----------------------------------+
-   | CALM     | 0.0 - 0.3 | Normal operations, no attestation |
-   | ELEVATED | 0.3 - 0.5 | Moderate stress                   |
-   | HIGH     | 0.5 - 0.7 | Significant stress                |
-   | SEVERE   | 0.7 - 0.9 | Near-crisis conditions            |
-   | CRISIS   | 0.9 - 1.0 | Critical conditions               |
-   +----------+-----------+-----------------------------------+
+      +==========+==================+==============================+
+      | Category | Exact R interval | Description                  |
+      +==========+==================+==============================+
+      | CALM     | 0 <= R <= 0.3    | Normal operations, no        |
+      |          |                  | ordinary-success attestation |
+      +----------+------------------+------------------------------+
+      | ELEVATED | 0.3 < R < 0.5    | Moderate stress              |
+      +----------+------------------+------------------------------+
+      | HIGH     | 0.5 <= R < 0.7   | Significant stress           |
+      +----------+------------------+------------------------------+
+      | SEVERE   | 0.7 <= R < 0.9   | Near-crisis conditions       |
+      +----------+------------------+------------------------------+
+      | CRISIS   | 0.9 <= R <= 1.0  | Critical conditions          |
+      +----------+------------------+------------------------------+
+
+                                 Table 1
+
+   The intervals are exhaustive and disjoint for finite R in [0, 1].  An
+   out-of-range or non-finite R MUST be rejected.  A declared
+   friction_category MUST match the interval containing R; a mismatch
+   MUST be rejected rather than silently relabeled.  Ordinary successful
+   actions are eligible for an attestation only when R > 0.3.  CALM
+   ordinary successes earn zero Resilience Score credit; this rule does
+   not replace the separate graceful-degradation and recovery issuance
+   conditions in Section 5.1 (Attestation Structure).
+
+
+
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 17]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
+   The deterministic boundary cases in PoR friction boundaries
+   (../specifications/conformance/por-friction-boundaries-v3.json) fix
+   category, ordinary-success eligibility, applicable multiplier, and
+   Resilience Score contribution for action_risk = 0.4.  Decimal values
+   are exact; "below" and "above" use a declared test step of 0.000001,
+   not a claim about machine floating-point adjacency.  Every valid case
+   also specifies a conflicting declared category that MUST be rejected.
+   These are modeled decision vectors, not validation of friction
+   measurement or a runtime conformance claim.
 
    Weight multipliers for Resilience Score:
 
-   +----------+--------+-----------------------------------+
-   | Category | Weight | Rationale                         |
-   +----------+--------+-----------------------------------+
-   | ELEVATED | 1.0x   | Baseline for counted attestations |
-   | HIGH     | 2.0x   | Notable achievement               |
-   | SEVERE   | 5.0x   | Significant achievement           |
-   | CRISIS   | 10.0x  | Exceptional achievement           |
-   +----------+--------+-----------------------------------+
+         +==========+========+===================================+
+         | Category | Weight | Rationale                         |
+         +==========+========+===================================+
+         | ELEVATED | 1.0x   | Baseline for counted attestations |
+         +----------+--------+-----------------------------------+
+         | HIGH     | 2.0x   | Notable achievement               |
+         +----------+--------+-----------------------------------+
+         | SEVERE   | 5.0x   | Significant achievement           |
+         +----------+--------+-----------------------------------+
+         | CRISIS   | 10.0x  | Exceptional achievement           |
+         +----------+--------+-----------------------------------+
+
+                                  Table 2
 
    An agent that successfully completes one action during CRISIS
    conditions earns the same Resilience Score as an agent that completes
@@ -949,9 +1005,9 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
 
 
-Perkins                   Expires 11 March 2027                [Page 17]
+Perkins                    Expires 2 June 2027                 [Page 18]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
    Resilience_Score sums the applicable valid historical attestations;
@@ -1005,9 +1061,9 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
 
 
-Perkins                   Expires 11 March 2027                [Page 18]
+Perkins                    Expires 2 June 2027                 [Page 19]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
 5.5.  Quality vs. Quantity
@@ -1018,7 +1074,7 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  100,000 transactions
 
-   *  All under CALM conditions (R < 0.3)
+   *  All under CALM conditions (0 <= R <= 0.3)
 
    *  0 attestations
 
@@ -1061,9 +1117,9 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
 
 
-Perkins                   Expires 11 March 2027                [Page 19]
+Perkins                    Expires 2 June 2027                 [Page 20]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
    *  To complete transactions, an agent needs E_trust > A
@@ -1084,6 +1140,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
    breach; a root whose lineages carry unreconciled breaches above its
    declared count MUST NOT open a bond, as [KTP-REPAIR] specifies.
 
+   The same bond lets an established person stand behind a new agent or
+   a new person ([KTP-CORE] Section 5.1.1 (The External Root)).  The
+   sponsor of an agent may be an agent or a person; the sponsor of a
+   person is a person.  A sponsored person has no generation or lineage
+   stage, so the bond on a person ends at its closure (Section 6.4
+   (Penalty and Release)), never at a generation step.
+
 6.2.  Bond Structure
 
    A Sponsorship Bond contains:
@@ -1092,8 +1155,8 @@ Internet-Draft                KTP-IDENTITY                September 2026
    | Field             | Type     | Description                       |
    +-------------------+----------+-----------------------------------+
    | bond_id           | string   | Unique identifier                 |
-   | sponsor_id        | string   | Sponsoring agent identifier       |
-   | sponsored_id      | string   | New agent identifier              |
+   | sponsor_id        | URI      | Sponsor identifier (agent/person) |
+   | sponsored_id      | URI      | New agent or person identifier    |
    | stake_percentage  | number   | Percentage of sponsor's E_base    |
    | stake_amount      | number   | Absolute E_base staked            |
    | residual_amount   | number   | Ancestral Liability, Section 6.4  |
@@ -1108,19 +1171,27 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    The stake_amount is calculated from the sponsor's current E_base:
 
+
+
+Perkins                    Expires 2 June 2027                 [Page 21]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    stake_amount = sponsor_E_base * (stake_percentage / 100)
 
 6.3.  Stake Mechanics
 
+   Native proof projection of a live bond follows specifications/
+   external-root.md and schemas/root-instrument.json.  Its exact
+   complete signed bond, sponsor and subject, authenticated input
+   snapshot, current lifecycle, original expiry and outside
+   accountability chain MUST be bound to the proof; a completed tether
+   or residual liability alone is not a live root instrument.  For-cause
+   claims/findings remain in the authoritative lifecycle record; the
+   smaller proof status does not infer an adjudication.
+
    When a Sponsorship Bond is created:
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 20]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    1.  Sponsor's effective stake is reduced: sponsor_available_E_base =
        sponsor_E_base - sum(effective_stake_contribution) over every
@@ -1129,7 +1200,7 @@ Internet-Draft                KTP-IDENTITY                September 2026
    2.  The bond's collateral half is fixed: collateral = stake_amount *
        0.5.  This is bond accounting, and it is what penalties under
        Section 6.4 are assessed against.  It is not the sponsored
-       agent's E_base: that is composed as specified in [KTP-CORE]
+       subject's E_base: that is composed as specified in [KTP-CORE]
        Section 5.1 from the External Root term this bond supplies, and
        bounded by the minimum of every applicable ceiling
 
@@ -1143,15 +1214,26 @@ Internet-Draft                KTP-IDENTITY                September 2026
       Section 5.1 and does not apply this halving.
 
    1.  Bond is registered with Trust Oracle: Oracle records bond,
-       monitors both agents, tracks violations
+       monitors both parties, tracks violations
 
    The sponsored agent can now begin operating with non-zero E_trust,
    but is limited by the stake amount and the "Sponsored" lineage
-   restrictions (see Section 8.1).
+   restrictions (see Section 8.1 (Phase 1: Sponsored)).  A sponsored
+   person has no lineage restrictions: the bond fills the person's root
+   instrument, and the person's tier and capacity check apply as
+   [KTP-CORE] Section 5.1.1 (The External Root) states.
 
    As the sponsored agent accumulates its own Proof of Resilience, its
    intrinsic E_base grows.  The stake contribution tapers with it, on
    the schedule specified in Section 8.2, and the sponsor's reserve is
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 22]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    released as the taper falls.  The taper does not reach zero: it holds
    at the Ancestral Liability floor and the reserve behind that floor is
    never released (Section 6.4).
@@ -1168,15 +1250,8 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    Penalty conditions:
 
-   If the sponsored agent commits a violation (action that damages the
-   system or violates policy), the sponsor is penalized:
-
-
-
-Perkins                   Expires 11 March 2027                [Page 21]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
+   If the sponsored agent or person commits a violation (action that
+   damages the system or violates policy), the sponsor is penalized:
 
    penalty = violation_severity * stake_amount * penalty_rate
 
@@ -1201,15 +1276,24 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    1.  Duration expires without violations, OR
 
-   2.  Sponsored agent reaches intrinsic E_base 80, the Guarantor
-       threshold at which the taper of Section 8.2 has reached its floor
+   2.  The sponsored agent or person reaches intrinsic E_base 80, at
+       which the taper of Section 8.2 (Phase 2: Independent) has reached
+       its floor
 
    Upon closure:
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 23]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
    *  Sponsor's E_base is restored above the floor; the reserve behind
       the Ancestral Liability is retained
 
-   *  Sponsored agent retains accumulated intrinsic E_base
+   *  Sponsored agent or person retains accumulated intrinsic E_base
 
    *  Bond is marked "residual" in Oracle records
 
@@ -1217,22 +1301,9 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    Closure ends the active bond.  It does not end the sponsor's tie to
    what it vouched for.  The sponsor retains a permanent, depth-decaying
-   share of responsibility for the agent it sponsored:
+   share of responsibility for the subject it sponsored:
 
    ancestral_liability = 0.1^depth * stake_amount
-
-
-
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 22]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    where depth is lineage distance and a direct sponsor is at depth 1.
    This is the floor the Section 8.2 taper holds at, and it is the dual
@@ -1253,10 +1324,10 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    Termination without cause renders the bond irrevocably non-renewable;
    the bond and its staked capital run to the earlier of the declared
-   duration's expiry or the sponsored agent reaching intrinsic E_base
-   80, and closure then proceeds as above.  The Ancestral Liability
-   survives the termination.  The declared duration is the bond's notice
-   period; no separate notice parameter exists.
+   duration's expiry or the sponsored agent or person reaching intrinsic
+   E_base 80, and closure then proceeds as above.  The Ancestral
+   Liability survives the termination.  The declared duration is the
+   bond's notice period; no separate notice parameter exists.
 
    Termination for cause zeroes the External Root term derived from the
    bond immediately.  The claim is subject to the misattestation
@@ -1266,11 +1337,20 @@ Internet-Draft                KTP-IDENTITY                September 2026
    expiry lapses unresolved and MUST be recorded as unresolved; no
    penalty is assessed and closure proceeds as above.
 
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 24]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    A for-cause claim that survives adjudication is the one condition
    that discharges the Ancestral Liability.  The bond is marked
    "released", the reserve behind the residual returns to the sponsor's
    available E_base, and no further liability attaches.  A sponsor that
-   identifies and evidences its own sponsored agent's violation is
+   identifies and evidences its own sponsored subject's violation is
    released from it; a sponsor that does not, is not.
 
    Succession:
@@ -1282,13 +1362,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    recomputed at the receiving ancestor's depth; decommissioning is not
    an exit.  Where no ancestor survives, the residual attaches to the
    lineage's External Root and MUST be recorded as so attached.
-
-
-
-Perkins                   Expires 11 March 2027                [Page 23]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
 6.5.  Anti-Botnet Properties
 
@@ -1321,6 +1394,14 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  Swarm is negligible
 
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 25]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    The economics of trust prevent mass agent creation.  High-trust
    entities can sponsor more agents, but they are accountable for those
    agents' behavior.  Low-trust entities cannot sponsor meaningful
@@ -1336,15 +1417,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  Attacker with E_base = 87 stakes 10% per agent = 8.7
 
    *  Concurrent bound is unchanged: at most 10 live bonds
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 24]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    *  Each matured descendant retains a residual of 0.1 * 8.7 = 0.87
       against the sponsor's available E_base
@@ -1373,9 +1445,18 @@ Internet-Draft                KTP-IDENTITY                September 2026
    reviewed authorization adapter described in [KTP-CORE].  Principal
    type, identity, authentication/session context, and the actual
    executor MUST be established independently of candidate assertions.
-   Humans MUST NOT be assigned software E_base, Trust Tier, generation,
-   lineage maturity, model, or v3 software-trajectory state to make
-   existing agent schemas accept them.
+   Humans MUST NOT be assigned invented E_base or Trust Tier values, or
+   a generation, lineage maturity, model, or v3 software-trajectory
+   state, to make existing agent schemas accept them; a person's E_base
+   and Trust Tier come only from [KTP-CORE] Section 5.1.1 (The External
+   Root).
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 26]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
 7.1.  Identity Assurance Levels
 
@@ -1391,16 +1472,10 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  Suitable for: Low-risk automated agents
 
    *  Identity assurance alone confers no operation grant.  Where this
-      level is used for software-agent standing, the existing no-
-      sponsorship restriction and E_base ceiling of 40 remain
-      applicable; they are not human scores.
-
-
-
-Perkins                   Expires 11 March 2027                [Page 25]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
+      level is used for standing, the E_base ceiling of 40 applies to a
+      software agent and to a person alike, and the no-sponsorship
+      restriction remains applicable; neither is a general score of a
+      person.
 
    IAL2 - Remote or In-Person Proofing:
 
@@ -1413,11 +1488,12 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  Suitable for: Standard human users, service owners
 
    *  Identity assurance alone confers no operation grant.  For
-      software-agent standing, the existing E_base ceiling of 80
-      remains; any sponsorship permission is restricted to Sponsored
-      agents and requires separate current authorization.  Human
-      sponsorship eligibility follows the installed operation policy
-      without a personal E_base.
+      standing, the existing E_base ceiling of 80 applies to a software
+      agent and to a person alike; any sponsorship permission is
+      restricted to Sponsored agents and to persons, and requires
+      separate current authorization.  Human sponsorship eligibility
+      follows the installed operation policy and is not derived from the
+      person's E_base.
 
    IAL3 - In-Person Proofing with Biometric:
 
@@ -1429,34 +1505,41 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  Suitable for: High-trust roles, infrastructure sponsors
 
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 27]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    *  Identity assurance alone confers no operation grant.  For
-      software-agent standing, the existing E_base ceiling of 95
-      remains; eligibility to sponsor a lineage still requires a
-      separate current grant.  Human eligibility is operation-specific
-      and has no personal E_base ceiling.
+      standing, the existing E_base ceiling of 95 applies to a software
+      agent and to a person alike; eligibility to sponsor a lineage or a
+      person still requires a separate current grant.  Human eligibility
+      is operation-specific and carries no E_base ceiling of its own.
 
 7.2.  Sponsor Identity Requirements
 
    Sponsors MUST be identity-proofed to at least IAL2 before being
-   permitted to sponsor other agents.  This requirement ensures
-   accountability for the agents they introduce to the system.
+   permitted to sponsor an agent or a person.  This requirement ensures
+   accountability for the agents and persons they introduce to the
+   system.
 
-   The table below constrains software-agent sponsorship bonds
-   denominated in E_base; it does not create a human score or personal
-   staking balance.  A human's proofing assertion may establish identity
-   for an accountable party under the External Root rules, but it MUST
-   NOT create collateral, an operational grant, or standing by itself.
-   Any human sponsorship action requires current operation eligibility,
-   separate capacity and grant checks, and the applicable existing
-   sponsorship/accountability requirements.  No human credential may be
-   converted into an invented E_base balance to fund a bond.
-
-
-
-Perkins                   Expires 11 March 2027                [Page 26]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
+   The table below constrains sponsorship bonds denominated in E_base,
+   whoever posts them.  A person's bond stakes the person's own standing
+   under [KTP-CORE] Section 5.1.1 (The External Root), on the same stake
+   mechanics as any sponsor's: the stake reduces the person's available
+   E_base, a penalty debits it, and release returns it above the
+   Ancestral Liability floor.  A human's proofing assertion may
+   establish identity for an accountable party under the External Root
+   rules, but it MUST NOT create collateral, an operational grant, or
+   standing by itself.  Any human sponsorship action requires current
+   operation eligibility, separate capacity and grant checks, and the
+   applicable existing sponsorship/accountability requirements.  No
+   human credential may be converted into an invented E_base balance to
+   fund a bond.
 
    +-------------+-----------------------+-------------------+
    | Sponsor IAL | Can Sponsor           | Max Staked E_base |
@@ -1466,6 +1549,10 @@ Internet-Draft                KTP-IDENTITY                September 2026
    | IAL3        | All lineages          | 50                |
    +-------------+-----------------------+-------------------+
 
+   A bond on a person is limited as a bond on a Sponsored agent is: an
+   IAL2 sponsor may stake at most 20 E_base on a person, and an IAL3
+   sponsor at most 50.
+
    The rationale: If a sponsor creates malicious agents, there must be a
    verified identity to hold accountable.  Anonymous sponsors could
    create agent swarms without consequence.
@@ -1473,6 +1560,15 @@ Internet-Draft                KTP-IDENTITY                September 2026
 7.3.  Identity Proofing Process
 
    KTP-compliant identity proofing follows NIST 800-63A:
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 28]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
    Step 1: Resolution Collect identity evidence (government ID,
    biometric, address)
@@ -1502,18 +1598,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    illustrative identity evidence, not a Trust Proof, human eligibility
    decision, sponsorship grant, or v3 trajectory record:
 
-
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 27]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
       {
         "principal_id": "human:org:subject-7f3a",
         "principal_type": "human",
@@ -1525,6 +1609,22 @@ Internet-Draft                KTP-IDENTITY                September 2026
           "expiration": "2028-11-25T10:00:00Z"
         }
       }
+
+
+
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 29]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
    An assertion MUST be authenticated against its independently trusted
    issuer, subject binding, validity, and current correction/revocation
@@ -1562,14 +1662,6 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Every executing software agent requires its own authenticated
    artifact/configuration binding, applicable grants and ceilings,
    current operational capacity, and readiness under specifications/
-
-
-
-Perkins                   Expires 11 March 2027                [Page 28]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    operational-readiness.md.  A human request, supervisor signature, or
    sponsor assertion MUST NOT select a human-only evaluation path for
    that executor.  Delegation is bounded by the restrictive intersection
@@ -1581,6 +1673,14 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  Bound to organizational identity (DNS, certificates)
 
    *  Organization must be identity-proofed
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 30]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
    *  Requires attestation from organization's IAL3 administrator
 
@@ -1597,12 +1697,16 @@ Internet-Draft                KTP-IDENTITY                September 2026
    Certain actions require real-time identity re-verification:
 
    The following assurance prerequisites do not themselves authorize an
-   action.  References to tier promotion concern software agents only; a
-   human authorizing such a change needs a grant and current eligibility
-   for that exact administrative operation, not a personal tier.  The
-   installed human operation policy determines which independently
-   verified qualifications and session checks are relevant, subject to
-   purpose and minimization requirements.
+   action.  References to tier promotion in the table below concern a
+   software agent's promotion; a person's Trust Tier follows the
+   person's E_trust ([KTP-CORE] Section 5.1.1 (The External Root)).  A
+   human authorizing a software agent's tier promotion needs a grant and
+   current eligibility for that exact administrative operation; the
+   authorization is an approval the person signs, which the person's own
+   Trust Tier does not restrict.  The installed human operation policy
+   determines which independently verified qualifications and session
+   checks are relevant, subject to purpose and minimization
+   requirements.
 
    +----------------------------+-------------------+------------------+
    | Action                     | Minimum IAL       | Re-verification  |
@@ -1619,18 +1723,20 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  None: Initial proofing sufficient
 
-
-
-Perkins                   Expires 11 March 2027                [Page 29]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    *  30-day validity: Proofing must be within last 30 days
 
    *  Session: Biometric or MFA required for this session
 
    *  Transaction: Biometric or MFA required for this specific action
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 31]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
 7.7.  Privacy Considerations
 
@@ -1660,9 +1766,10 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    Lineage tracks the maturation of a software agent from dependent
    newcomer to autonomous veteran.  It consists of three phases.  These
-   phases, generation counters, and standing calculations MUST NOT be
-   applied to human principals; neither tenure nor seniority is a
-   replacement generation counter.
+   phases and generation counters MUST NOT be applied to person
+   subjects; neither tenure nor seniority is a replacement generation
+   counter.  Person standing follows Core's signed-act contract,
+   separately from eligibility and capacity.
 
 8.1.  Phase 1: Sponsored
 
@@ -1673,20 +1780,19 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
    *  Identity: Appears as "Agent/Sponsor" (e.g., "Aria/Acme-Deploy")
 
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 30]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    *  Generation: 0 through 2.  Phase derives from generation
       (Section 8.4); it is not a separate gate
 
    *  E_base: Derived primarily from sponsor stake, and bounded by the
       generation ceiling - 25, 35, 45 (Section 8.4)
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 32]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
    *  Trust Tier: whatever E_trust delivers at evaluation time.  The
       phase imposes no tier cap of its own; the generation ceiling
@@ -1700,7 +1806,7 @@ Internet-Draft                KTP-IDENTITY                September 2026
    consequences.
 
    Identifier format:
-   agent:sponsored:<sponsor_id>:<agent_name>:<unique_id>
+   agent:sponsored:<sponsor_ref>:<agent_name>:<unique_id>
 
    Example: agent:sponsored:acme-deploy:aria:7f8a9b2c
 
@@ -1731,15 +1837,18 @@ Internet-Draft                KTP-IDENTITY                September 2026
    contribution decreases proportionally, down to a floor it does not
    fall below:
 
-
-
-Perkins                   Expires 11 March 2027                [Page 31]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    effective_stake_contribution = max(0.1^depth * stake_amount,
    stake_amount * (1 - (intrinsic_E_base / 80)))
+
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 33]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
 
    At intrinsic_E_base = 60, sponsor contributes only 25% of original
    stake to agent's E_base.  At intrinsic_E_base = 72 the taper reaches
@@ -1783,29 +1892,28 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  Sponsor: Bond closed, staked capital recovered above the Ancestral
       Liability floor; the residual persists (Section 6.4)
 
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 32]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
-
    *  Can sponsor Sponsored agents.  This is the phase's defining
       capability and it is a liability rather than a benefit: sponsoring
       reduces the sponsor's available E_base for as long as the bond and
       its residual last, and exposes the sponsor to penalty for the
       sponsored agent's conduct (Section 6.3, Section 6.4)
 
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 34]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    *  Contributes to Ancestral Authority of descendants, and carries the
       matching Ancestral Liability for exactly as long (Section 8.5)
 
    *  May receive preferential routing during network stress
 
-   *  Attestations carry higher weight in cross-zone federation
+   *  Attestations about it carry no weight of their own in another
+      zone; a federated zone admits them under its own declared policy
+      and at its own factor ([KTP-FEDERATION])
 
    Identifier format: agent:guarantor:<generation>gen:<name>:<unique_id>
 
@@ -1845,9 +1953,13 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
 
 
-Perkins                   Expires 11 March 2027                [Page 33]
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 35]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
    +--------------------+-----------------+--------------------------+
@@ -1901,9 +2013,9 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
 
 
-Perkins                   Expires 11 March 2027                [Page 34]
+Perkins                    Expires 2 June 2027                 [Page 36]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
 8.5.  Lineage Inheritance
@@ -1957,9 +2069,9 @@ Internet-Draft                KTP-IDENTITY                September 2026
 
 
 
-Perkins                   Expires 11 March 2027                [Page 35]
+Perkins                    Expires 2 June 2027                 [Page 37]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
    *  Lineage: One of "sponsored", "independent", "guarantor"
@@ -1971,17 +2083,135 @@ Internet-Draft                KTP-IDENTITY                September 2026
 9.2.  Lineage Encoding
 
    Sponsored agents:
-   agent:sponsored:<sponsor_id>:<agent_name>:<unique_id>
+   agent:sponsored:<sponsor_ref>:<agent_name>:<unique_id>
 
    Independent agents:
    agent:independent:<N>gen:<lineage_name>:<unique_id>
 
    Guarantor agents: agent:guarantor:<N>gen:<name>:<unique_id>
 
+9.2.1.  Canonical grammar and equality
+
+   The v3 identifier grammar is ABNF (RFC 5234).  Literal scheme,
+   lineage, and generation suffix bytes are case-sensitive; the %s
+   notation below fixes that spelling.  ALPHA and DIGIT are the RFC 5234
+   core rules.
+
+agent-id    = sponsored / independent / guarantor
+sponsored   = %s"agent:sponsored:" segment ":" segment ":" segment
+independent = %s"agent:independent:" generation ":" segment ":" segment
+guarantor   = %s"agent:guarantor:" generation ":" segment ":" segment
+generation  = ("0" / (%x31-39 *DIGIT)) %s"gen"
+segment     = 1*segment-char ; 1..255 ASCII wire octets; see length constraint below
+segment-char = unreserved / pct-encoded
+unreserved  = ALPHA / DIGIT / "-" / "." / "_" / "~"
+pct-encoded = "%" upper-hex upper-hex
+upper-hex   = DIGIT / %x41-46
+
+   The %s literal notation is defined by RFC 7405.  In addition to the
+   ABNF, each segment, including generation, MUST contain at most 255
+   ASCII wire octets; percent triplets count as three octets, not one
+   segment-char.  A parser MUST reject a segment exceeding this encoded
+   length limit.  Empty segments, extra delimiters, and query or
+   fragment suffixes MUST be rejected.  The grammar fixes identifier
+   syntax, not eligibility for a phase; the generation and Lineage
+   Evolution requirements still apply.
+
+   Percent encoding represents only printable ASCII octets (0x20 through
+   0x7E).  Unreserved octets MUST appear literally, never percent-
+   encoded.  Every other allowed octet MUST be encoded with uppercase
+   hexadecimal digits.  A parser MUST reject noncanonical spellings,
+   malformed escapes, raw reserved characters, control octets and non-
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 38]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
+   ASCII octets.  Split the wire identifier on literal colons before
+   interpreting segment escapes; an encoded colon is segment data, never
+   a separator.  Do not recursively decode an escaped percent sign.
+
+   The first sponsored segment is sponsor_ref, an opaque reference.  It
+   is not a complete sponsor URI (agent or person) and MUST NOT
+   establish sponsorship.  A component MUST NOT infer or look up
+   authority by treating sponsor_ref as the sponsor identity.  The
+   second segment is agent_name; the last is unique_id.  The
+   corresponding segments in independent and guarantor forms are
+   lineage_name/name and unique_id.  Names and opaque references are
+   case-sensitive.  Two valid canonical Agent URIs are equal only when
+   all their ASCII wire bytes are equal.  Verifiers MUST NOT case-fold,
+   decode and re-encode, normalize, trim, or repair signed identifiers
+   before equality checks.
+
+9.2.2.  Sponsorship binding
+
+   For a sponsored subject, validate the Sponsorship Bond under
+   Section 6 (Sponsorship Bonds), including its signatures and
+   applicable status.  Its sponsor_id is the authoritative complete
+   sponsor URI (agent or person).  Its sponsored_id MUST equal the
+   evaluated subject's canonical URI.  For a software subject, the Trust
+   Proof's sponsor claim MUST equal that validated bond's sponsor_id.
+   For a person subject, the proof's authenticated bond projection MUST
+   bind the same sponsor and complete signed bond; do not add an agent-
+   only sponsor claim, lineage or generation to represent it.  The
+   proof's sub MUST equal the same evaluated subject.  All these
+   identifiers MUST be valid canonical URIs for the actual independently
+   authenticated subjects before byte equality is checked: an agent uses
+   the Agent URI grammar above; a person uses a person: URI under the
+   applicable identity contract.  The subject's kind MUST be established
+   independently, not inferred from absent agent claims; a person MUST
+   NOT be assigned an agent lineage or generation to pass validation.
+   This binding rule does not expand sponsorship eligibility.  Missing
+   claims, invalid identifiers or any mismatch MUST fail sponsorship
+   validation; do not repair the binding using sponsor_ref.  Matching
+   strings alone do not validate a bond, a proof signature, current
+   authority, or phase eligibility.
+
+   Deterministic parse and binding decisions are published in sponsored
+   identifier vectors (../specifications/conformance/agent-identifiers-
+   v3.json).  The binding vectors assume otherwise authenticated,
+   applicable bonds and proofs; they do not replace cryptographic
+   verification.  No registry, lookup service or storage implementation
+   is standardized.
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 39]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
+9.2.3.  Old-to-new vocabulary mapping
+
+       +==============+=============+=============================+
+       | Old term     | v3 term     | Migration                   |
+       +==============+=============+=============================+
+       | sponsor_id   | sponsor_ref | Opaque reference only;      |
+       | (identifier  |             | existing canonical example  |
+       | segment)     |             | bytes remain valid.         |
+       +--------------+-------------+-----------------------------+
+       | sponsor_id   | sponsor_id  | Unchanged field name; a     |
+       | (Sponsorship |             | complete sponsor URI (agent |
+       | Bond field)  |             | or person), authoritative   |
+       |              |             | only in a validated bond.   |
+       +--------------+-------------+-----------------------------+
+
+                                 Table 3
+
+   This mapping changes the segment's name, not the signed bytes of
+   existing canonical identifiers.  See MIGRATION.md for noncanonical
+   legacy identifiers and bindings; old signed records MUST NOT be
+   rewritten.
+
 9.3.  Examples
 
-   Newly spawned agent sponsored by "acme-deploy": agent:sponsored:acme-
-   deploy:aria:7f8a9b2c-1234-5678-9abc-def012345678
+   Newly spawned agent with sponsor_ref "acme-deploy":
+   agent:sponsored:acme-deploy:aria:7f8a9b2c-1234-5678-9abc-def012345678
 
    Third-generation agent in the Acme lineage:
    agent:independent:3gen:acme-line:8e9f0a1b-2345-6789-abcd-ef0123456789
@@ -1990,8 +2220,7 @@ Internet-Draft                KTP-IDENTITY                September 2026
    agent:guarantor:7gen:optimized:9f0a1b2c-3456-789a-bcde-f01234567890
 
    Full Trust Proof "sub" claim: "sub":
-   "agent:guarantor:7gen:optimized:9f0a1b2c-3456-789a-bcde-
-   f01234567890"
+   "agent:guarantor:7gen:optimized:9f0a1b2c-3456-789a-bcde-f01234567890"
 
 10.  Security Considerations
 
@@ -2004,19 +2233,18 @@ Internet-Draft                KTP-IDENTITY                September 2026
    signature or recomputed unanchored hash alone does not authenticate
    the history.
 
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 40]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
    Attack: Stealing trajectory chain Mitigation: Chain includes agent
    signature; attacker cannot sign new transactions without agent's
    private key
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 36]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
    Attack: Replaying old transactions Mitigation: Each transaction
    includes previous hash; replayed transaction would have wrong
@@ -2061,18 +2289,16 @@ Internet-Draft                KTP-IDENTITY                September 2026
    *  Zero-knowledge proofs for "has trajectory" without revealing
       trajectory details
 
-11.  IANA Considerations
 
 
 
 
-
-
-
-Perkins                   Expires 11 March 2027                [Page 37]
+Perkins                    Expires 2 June 2027                 [Page 41]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
+
+11.  IANA Considerations
 
 11.1.  URI Scheme Registration
 
@@ -2108,27 +2334,30 @@ Internet-Draft                KTP-IDENTITY                September 2026
    [KTP-REPAIR]
               Perkins, C., "Kinetic Trust Protocol - Repair", n.d..
 
+   [KTP-FEDERATION]
+              Perkins, C., "Kinetic Trust Protocol (KTP) - Federation
+              Specification", n.d..
+
 Appendix A.  Changes from v1
 
    This appendix records what a v1 implementation must change to conform
    to v2.0.0.  The break is deliberate and there is no dual-accept
    period: an implementation reads v1 or it reads v2.
 
+
+
+
+
+
+Perkins                    Expires 2 June 2027                 [Page 42]
+
+Internet-Draft                KTP-IDENTITY                 November 2026
+
+
 A.1.  The lineage stage names
 
    The three lineage stages are renamed on the wire and in prose.
    Numeric protobuf values are unchanged, so only the symbol names move.
-
-
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 38]
-
-Internet-Draft                KTP-IDENTITY                September 2026
-
 
                        +============+=============+
                        | v1         | v2.0.0      |
@@ -2140,7 +2369,7 @@ Internet-Draft                KTP-IDENTITY                September 2026
                        | persistent | guarantor   |
                        +------------+-------------+
 
-                                 Table 1
+                                 Table 4
 
    This affects agent identifier strings (agent:<stage>:...), the
    lineage enum, and the protobuf LineageType member names.  The v1
@@ -2176,14 +2405,9 @@ A.2.  Lineage phase derives from generation
 
 
 
-
-
-
-
-
-Perkins                   Expires 11 March 2027                [Page 39]
+Perkins                    Expires 2 June 2027                 [Page 43]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
 A.3.  A key the letter scheme never defined
@@ -2237,9 +2461,9 @@ Appendix C.  JSON Schemas
 
 
 
-Perkins                   Expires 11 March 2027                [Page 40]
+Perkins                    Expires 2 June 2027                 [Page 44]
 
-Internet-Draft                KTP-IDENTITY                September 2026
+Internet-Draft                KTP-IDENTITY                 November 2026
 
 
    SHA-256 of schemas/transaction-record.json at the time this document
@@ -2293,4 +2517,4 @@ Author's Address
 
 
 
-Perkins                   Expires 11 March 2027                [Page 41]
+Perkins                    Expires 2 June 2027                 [Page 45]

@@ -204,10 +204,11 @@ never moved — but v2 text uses these names only.
 | God Mode *(retired)* | **Admin Mode** | `TRUST_TIER_ADMIN`, OpenAPI `admin` |
 | Single-letter input symbols | The JSON key **is** the name | `risk_factors`, five named keys, `soul` as veto, `moment_criticality` a demand input |
 
-[`MIGRATION.md`](MIGRATION.md) sorts every change into wire-format breaks,
-behavior breaks, and prose changes. [`CHANGELOG.md`](CHANGELOG.md) records what
-forced each one, and [`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md) is
-the release narrative.
+[`MIGRATION.md`](MIGRATION.md) has one guide per major release: v2.1.0 to
+v3.0.0 first, then v1.0.1 to v2.0.0. [`CHANGELOG.md`](CHANGELOG.md) records what
+forced each change. [`RELEASE-NOTES-v3.0.0.md`](RELEASE-NOTES-v3.0.0.md) is
+the v3.0.0 release narrative, and
+[`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md) is v2.0.0's.
 
 ## Schemas
 

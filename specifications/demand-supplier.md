@@ -1,6 +1,6 @@
 # Per-operation Demand Supplier Contract
 
-**Unreleased demand supplier contract.**
+**Status: normative companion, released in v3.0.0.**
 
 `moment_criticality` is a declared demand-side input, never a weighted Risk
 Factor. The Risk Factor aggregates five weighted inputs; this contract adds

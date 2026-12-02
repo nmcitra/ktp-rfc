@@ -89,9 +89,9 @@ Dual-Stack: Operating both legacy authorization and KTP simultaneously, with con
 
 Full Enforcement: Complete reliance on KTP for authorization decisions, with legacy systems retired or relegated to identity provision.
 
-Green Zone: KTP zone type with minimal enforcement, suitable as transition boundary between Wild (no KTP) and Blue (full KTP).
+Green Zone: See "Blue Zone" in [KTP-ZONES].
 
-Legacy System: Existing authorization infrastructure (OAuth, SAML, API keys, etc.) operating before KTP adoption.
+Legacy System: See [KTP-LEGACY].
 
 Migration Stage: A defined phase in the transition from legacy authorization to KTP enforcement, each with specific characteristics and success criteria.
 
@@ -274,14 +274,14 @@ Each API key maps to a KTP agent identity:
 ~~~
    {
      "api_key_hash": "sha256:xyz...",
-     "agent_id": "agent:service:payment-processor",
+     "agent_id": "agent:sponsored:payments:payment-processor:service01",
      "created": "2024-01-15T00:00:00Z",
      "owner": "team:payments",
      "ktp_binding": {
        "oracle": "https://oracle.example.com",
        "e_base": 65,
        "lineage": "sponsored",
-       "sponsor": "agent:guarantor:payments-team-lead"
+       "sponsor": "agent:guarantor:7gen:payments:team-lead"
      }
    }
 ~~~
@@ -351,7 +351,7 @@ X.509 certificates map to KTP agent identities:
    {
      "certificate_fingerprint": "sha256:abc...",
      "subject_dn": "CN=payment-service,O=Example,C=US",
-     "agent_id": "agent:service:payment-processor",
+     "agent_id": "agent:sponsored:payments:payment-processor:service01",
      "ktp_binding": {
        "oracle": "https://oracle.example.com",
        "e_base": 85,

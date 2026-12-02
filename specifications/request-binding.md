@@ -1,6 +1,6 @@
 # Ordinary Request and Trust Proof Association
 
-**Status: unreleased normative companion.**
+**Status: normative companion, released in v3.0.0.**
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and
 "MAY" are interpreted as described in BCP 14 (RFC 2119 and RFC 8174).

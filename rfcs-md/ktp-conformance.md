@@ -61,9 +61,31 @@ Independent Party:  A party of which none of the relationships listed in Section
 
 Interoperability:  The ability of different KTP implementations to work together correctly.
 
+Substrate Profile:  A specification in this set that fixes, for one execution substrate, the binding of destination and action class, the demand and capacity conditions the substrate declares, and the evidence it produces. The software-substrate execution profile is the first. A substrate profile carries a versioned identifier, and a conformance claim names the substrate profile it is made under by that identifier (Section "Claim Format").
+
 # Conformance Levels
 
-KTP defines three conformance levels, each building on the previous.
+KTP defines three conformance levels, each adding deployment assurance to the same Core.
+All native-v3 levels MUST implement the same Core semantic contract defined in
+[One Core, Three Conformance Levels](../specifications/core-conformance.md).
+The five weighted Risk Factors, independent Soul gate, input validity and
+undefined-input handling, standing semantics, Trust Proof contract, and result
+of supervision plus tightenedConstraints MUST NOT vary with the level label.
+For identical complete Core inputs, installed semantic profile and prior
+constraints, every level MUST produce the same Core result. Operational
+availability or a stricter installed policy can restrict execution further;
+neither changes the recorded Core result or reverses a veto.
+
+Levels MAY tighten deployment assurance and require shorter proof lifetimes or
+stronger named cryptographic profiles. They MUST NOT extend Core's maximum
+proof lifetime, omit required claims, change their meaning or substitute a
+binary decision for the normative result. A level label alone neither selects
+semantic thresholds nor establishes production suitability.
+
+The migration mapping and common boundary vectors are in
+specifications/core-conformance.md and
+specifications/conformance/core-levels-v1.json. Historical reduced Basic is
+legacy-v2.1-basic, not native-v3 Basic.
 
 ## Level 1: Basic
 
@@ -81,36 +103,37 @@ Trust Oracle:
 - Single Oracle (no mesh required)
 - Trust Score calculation (E_trust = E_base × (1 - R))
 - Trust Proof generation and signing
-- Minimum 3 Risk Factor inputs
+- All five weighted Risk Factor inputs and independent Soul gate
+- Query every declared `soul_veto` framework for every action before aggregation; carry its authority's decision, with any veto or unanswered query reading S = 1. Data Provenance / Lineage Sovereignty in [KTP-SENSORS](ktp-sensors.md#the-soul-veto) is the minimum where no community or treaty constraint is in scope.
 
 Risk Factors:
 
-- Minimum 3 weighted inputs (adversarial_pressure, trust_trend, one other)
-- Basic normalization (min/max scaling)
+- All five weighted inputs (evidence_density, trust_trend, adversarial_pressure, update_resistance, attestation_coverage)
+- Core normalization, weight validation and undefined-input handling
 
 Policy Enforcement Point:
 
-- Zeroth Law enforcement (A <= E_trust)
+- Zeroth Law enforcement (A <= E)
 - Trust Proof validation
-- Binary allow/deny decisions
+- Core supervision and tightenedConstraints; a derived action verb cannot add permission
 - Basic logging
 
 Flight Recorder:
 
-- Decision logging (allow/deny with context)
+- Core result logging with context; retain canonical Decision Geometry when recording that artifact
 - Declared purpose-specific retention and erasure policy
 - No immutability requirement
 
 Agents:
 
 - Unique identifier
-- Trust Score tracking
+- Core standing, lineage and Proof of Resilience semantics, including applicable sponsored-agent constraints
 - Basic trajectory (action log)
 
 Protocol:
 
 - Trust Proof JWT format
-- ES256 or Ed25519 signatures
+- Canonical Trust Proof signature profile (ES256 base capability; named profiles for additional algorithms)
 - 10-second maximum proof lifetime; expired at current_time = exp
 
 ### Basic Limitations
@@ -118,17 +141,14 @@ Protocol:
 Basic conformance does NOT require:
 
 - Oracle mesh or threshold signatures
-- Soul veto or sovereignty constraints
-- Trust tiers (just binary allow/deny)
 - Federation capabilities
 - Cryptographic chaining in Flight Recorder
-- Proof of Resilience calculation
 
 Basic single-Oracle operation provides no Byzantine consensus guarantee. Any implementation that claims Oracle mesh agreement, regardless of conformance level, MUST satisfy specifications/oracle-consensus.md and the runtime evidence requirements below. A threshold signature alone does not support that claim.
 
 ## Level 2: Standard
 
-Standard conformance provides production-ready KTP functionality suitable for:
+Standard conformance adds deployment assurances for uses such as:
 
 - Production deployments
 - Multi-zone environments
@@ -137,25 +157,28 @@ Standard conformance provides production-ready KTP functionality suitable for:
 
 ### Standard Requirements Summary
 
+Items marked “Inherited Core” apply at every level; the remaining items add
+Standard deployment assurance.
+
 Trust Oracle:
 
 - Oracle consensus mesh (minimum 4 members for one-Byzantine tolerance; default 5 members, decision quorum 4)
 - Threshold signatures (2-of-3 minimum)
-- Full Trust Score calculation
+- Inherited Core: Full Trust Score calculation
 - Trust velocity tracking (dE/dt)
-- All 6 weighted Risk Factor inputs
+- Inherited Core: All 5 weighted Risk Factor inputs
 
 Risk Factors:
 
-- All 6 weighted inputs (evidence_density, trust_trend, adversarial_pressure, moment_criticality, update_resistance, attestation_coverage)
-- Soul veto support
+- Inherited Core: All 5 weighted inputs (evidence_density, trust_trend, adversarial_pressure, update_resistance, attestation_coverage)
+- Inherited Core: Soul veto support
 - Feed aggregation with configurable weights
 
 Policy Enforcement Point:
 
-- Zeroth Law enforcement
-- Trust tier enforcement (all 5 tiers)
-- Soul veto checking
+- Inherited Core: Zeroth Law enforcement
+- Inherited Core: Trust tier enforcement (all 5 tiers)
+- Inherited Core: Soul veto checking
 - Graceful degradation on Oracle failure
 - Detailed decision logging
 
@@ -170,15 +193,14 @@ Flight Recorder:
 Agents:
 
 - Full trajectory chain
-- Lineage tracking (Sponsored, Independent, Guarantor)
-- Proof of Resilience calculation
-- Sponsorship support
+- Inherited Core: Lineage tracking (Sponsored, Independent, Guarantor)
+- Inherited Core: Sponsorship support
 
 Protocol:
 
-- Extended Trust Proof format
+- Inherited Core: Canonical Trust Proof format with the level's additional assurance requirements
 - Threshold signatures
-- 10-second maximum proof lifetime, including outages; expired at current_time = exp
+- Inherited Core: 10-second maximum proof lifetime, including outages; expired at current_time = exp
 - Federation protocol support
 
 ### Standard Limitations
@@ -212,7 +234,7 @@ Trust Oracle:
 
 Risk Factors:
 
-- All 7 inputs (including Soul)
+- The same five weighted inputs plus the independent Soul veto
 - Full Indigenous Data Sovereignty support
 - Sub-second sensor refresh for critical dimensions
 - Sensor health monitoring and failover
@@ -241,8 +263,8 @@ Agents:
 
 Protocol:
 
-- All Trust Proof formats
-- All signature algorithms
+- Canonical Trust Proof format with named stronger installed profiles
+- Required algorithms of those named profiles; no level-based algorithm negotiation
 - Federation protocol (full)
 - Celestial protocol (extended proofs)
 
@@ -264,12 +286,13 @@ Full conformance additionally requires:
 +---------------------------+-------+----------+--------+
 | Oracle mesh               | -     | 4+ nodes | 5+     |
 | Threshold signatures      | -     | 2-of-3   | 3-of-5 |
-| Context dimensions        | 3+    | 6+       | 7      |
-| Soul veto                 | -     | Yes      | Yes    |
-| Trust tiers               | -     | 5        | 5      |
+| Weighted Risk Factors     | 5     | 5        | 5      |
+| Independent Soul veto     | Yes   | Yes      | Yes    |
+| Trust tiers               | 5     | 5        | 5      |
 | Flight Recorder chaining  | -     | Yes      | Yes    |
 | External anchoring        | -     | -        | Yes    |
 | Federation support        | -     | Yes      | Yes    |
+| Hand-back (declared)      | 5 fam.| 15 fam.  | 16 fam.|
 | Celestial support         | -     | -        | Yes    |
 | Proof lifetime (maximum)  | 10s   | 10s      | 10s    |
 | PEP latency               | -     | < 50ms   | < 15ms |
@@ -280,6 +303,12 @@ Full conformance additionally requires:
 
 Implementations MAY claim partial compliance (e.g., "Standard with Full Flight Recorder") but MUST clearly document deviations.
 
+Historical claims remain interpreted under their tagged release. New component
+claims follow [Component Conformance Profiles](../specifications/component-conformance.md)
+and its versioned role index. Basic, Standard and Full name whole deployments;
+under component-profiles-v1, a calculation library or proof verifier MUST NOT claim a deployment level.
+Component profiles are additive and do not change the one-Core contract.
+
 # Component Requirements
 
 ## Trust Oracle Requirements
@@ -288,13 +317,13 @@ Implementations MAY claim partial compliance (e.g., "Standard with Full Flight R
 
 MUST:
 
-- Accept Risk Factor input
+- Accept all five weighted Risk Factors and the independent Soul veto; apply Core validity and undefined-input handling
 - Validate the deployed Risk Factor weights per [KTP-CORE] Section 6.5 (Domain Weights) before use, including after reconfiguration; reject invalid declarations without silently rescaling them
 - Calculate Risk Factor: R = Σ(w_i × D_i)
 - Calculate E_trust: E_trust = E_base × (1 - R)
 - Generate signed Trust Proofs
 - Require the installed history-with-scoped-readiness policy and current matched operation-scoped readiness under specifications/operational-readiness.md; readiness is not an E_base term or permission to override a veto
-- Support ES256 or Ed25519 signatures
+- Support the canonical Trust Proof base algorithm and any stronger installed profile
 - Expose health check endpoint
 - Log all Trust Proof issuances
 
@@ -307,22 +336,23 @@ SHOULD:
 MAY:
 
 - Support single-node operation
-- Use simplified E_base (static assignment)
+- Use deployment-specific assurance mechanisms consistent with Core; a static E_base MUST NOT replace Core standing semantics
 
 ### Standard Oracle Requirements
 
-All Basic requirements, plus:
+All Basic requirements, including the inherited Core items identified below,
+plus the remaining Standard assurance requirements:
 
 MUST:
 
 - Operate as a consensus mesh with at least 4 authenticated members for f = 1; the default is N = 5, f = 1, q = 4
 - Implement threshold signatures (2-of-3)
 - Protect authoritative state under a reviewed, named and versioned consensus protocol satisfying specifications/oracle-consensus.md; verify committed standing before proof issuance or signing
-- Support all 6 weighted dimensions
-- Support the Soul veto
+- Inherited Core: Support all 5 weighted dimensions
+- Inherited Core: Support the Soul veto
 - Calculate and track dE/dt (Trust velocity)
-- Support agent lineage tracking
-- Calculate Proof of Resilience
+- Inherited Core: Support agent lineage tracking
+- Inherited Core: Calculate Proof of Resilience
 - Implement graceful degradation
 - Support federation protocol
 
@@ -361,7 +391,7 @@ SHOULD:
 
 MUST:
 
-- Support minimum 3 dimensions -  adversarial_pressure - required -  trust_trend - required -  One additional dimension
+- Support all five weighted Risk Factors and the independent Soul veto under Core; Soul MUST NOT be weighted into R
 - Normalize values to 0-1 range
 - Report sensor health status
 - Handle sensor failure gracefully
@@ -374,12 +404,13 @@ SHOULD:
 
 ### Standard Tensor Requirements
 
-All Basic requirements, plus:
+All Basic requirements, including the inherited Core items identified below,
+plus the remaining Standard assurance requirements:
 
 MUST:
 
-- Support all 6 weighted inputs (evidence_density, trust_trend, adversarial_pressure, moment_criticality, update_resistance, attestation_coverage)
-- Support the Soul veto
+- Inherited Core: Support all 5 weighted inputs (evidence_density, trust_trend, adversarial_pressure, update_resistance, attestation_coverage)
+- Inherited Core: Support the Soul veto
 - Feed-level configuration
 - Sensor validation and quality metrics
 - Refresh within 30 seconds
@@ -416,7 +447,10 @@ MUST:
 - Intercept all protected requests
 - Validate Trust Proof signature
 - Check Trust Proof expiration
-- Enforce Zeroth Law (A <= E_trust)
+- Enforce Zeroth Law (A <= E)
+- Check Soul before capacity; preserve prior vetoes and restrictive undefined-input handling
+- Derive supervision and tightenedConstraints and enforce all five Core tiers
+- Support action risk classification under the installed semantic profile
 - Return appropriate HTTP status codes
 - Log all decisions
 
@@ -428,13 +462,13 @@ SHOULD:
 
 ### Standard PEP Requirements
 
-All Basic requirements, plus:
+All Basic requirements, including the inherited Core items identified below,
+plus the remaining Standard assurance requirements:
 
 MUST:
 
-- Enforce Trust Tiers (all 5)
-- Check Soul constraint (S = 0)
-- Support action risk classification
+- Inherited Core: Enforce Trust Tiers (all 5)
+- Inherited Core: Check Soul constraint (S = 0)
 - Graceful degradation on Oracle failure
 - Report decisions to Flight Recorder
 - Include full context in denial responses
@@ -537,13 +571,14 @@ SHOULD:
 
 ### Standard Agent Requirements
 
-All Basic requirements, plus:
+All Basic requirements, including the inherited Core items identified below,
+plus the remaining Standard assurance requirements:
 
 MUST:
 
 - Maintain trajectory chain
-- Support lineage (Sponsored, Independent, Guarantor)
-- Handle tier transitions
+- Inherited Core: Support lineage (Sponsored, Independent, Guarantor)
+- Inherited Core: Handle tier transitions
 - Support delegation (if human or delegating)
 - Implement graceful degradation
 
@@ -562,7 +597,7 @@ MUST:
 - Complete trajectory verification
 - Cross-zone identity portability
 - Attestation chain support
-- Extended proof support (celestial)
+- Celestial support without extending the canonical ordinary-proof lifetime
 
 SHOULD:
 
@@ -573,104 +608,47 @@ SHOULD:
 
 ## Trust Proof Format
 
+All levels use the same [Canonical Trust Proof Contract](../specifications/trust-proof.md)
+and [closed v3 schema](../schemas/trust-proof.json). Its complete signed
+[fixtures](../specifications/conformance/trust-proof-v3.json) are the only wire
+examples here. Levels do not omit required claims, change nesting, or extend
+proof lifetime. Declared assurance, threshold signing and stronger cryptographic
+requirements are additional prerequisites, not different base artifacts.
+
 ### Basic Trust Proof
 
-Format: JWT (RFC 7519)
-
-Required claims:
-
-~~~
-   {
-     "iss": "oracle-identifier",
-     "sub": "agent-identifier",
-     "iat": 1732547000,
-     "exp": 1732547060,
-     "ktp": {
-       "e_base": 72,
-       "e_trust": 68,
-       "r": 0.056
-     }
-   }
-~~~
-
-Signature: ES256 or Ed25519
+Implement the canonical base profile, including ES256 interoperability and all
+required and conditionally required claims. TP_CLEAR permits further action
+checks; TP_VETO and TP_UNDETERMINED deny execution despite valid signatures.
 
 ### Standard Trust Proof
 
-All Basic claims, plus:
-
-~~~
-   {
-     "ktp": {
-       "e_base": 72,
-       "e_trust": 68,
-       "r": 0.056,
-       "de_dt": -0.5,
-       "tier": "analyst",
-       "soul": 0,
-       "sigma": 3.2,
-       "trajectory_hash": "sha256:abc...",
-       "context": {
-         "evidence_density": 0.45,
-         "trust_trend": 0.32,
-         "adversarial_pressure": 0.28,
-         "moment_criticality": 0.15,
-         "update_resistance": 0.52,
-         "attestation_coverage": 0.10
-       }
-     }
-   }
-~~~
-
-Signature: Threshold (2-of-3)
+Use the same canonical artifact with this level's additional operational and
+threshold-signing requirements. A quorum string alone is not evidence of those
+requirements. Extra algorithms require a named installed cryptographic profile.
 
 ### Full Trust Proof
 
-All Standard claims, plus:
-
-~~~
-   {
-     "ktp": {
-       ...
-       "lineage": {
-         "type": "guarantor",
-         "generation": 8,
-         "sponsor": null
-       },
-       "resilience": {
-         "score": 0.87,
-         "events": 12,
-         "ledger_hash": "sha256:def..."
-       },
-       "attestations": [
-         {
-           "issuer": "zone:blue-primary",
-           "timestamp": "2025-11-24T00:00:00Z",
-           "type": "behavior",
-           "signature": "sig:..."
-         }
-       ]
-     }
-   }
-~~~
-
-Signature: Threshold (3-of-5) with key rotation support
+Use the same canonical artifact with this level's stronger cryptographic,
+key-rotation and operational requirements. Optional claims remain those named
+by the schema; a Full label does not introduce a second wire format or a
+longer lifetime.
 
 ## Zeroth Law Enforcement
 
 ### Enforcement Requirements (All Levels)
 
-The Zeroth Law (A <= E_trust) MUST be enforced as follows:
+The Zeroth Law (A <= E) MUST be enforced as follows:
 
-1. Extract E_trust from Trust Proof
+1. Obtain E: for a software agent, E_trust from the Trust Proof; for a person, the operational E the reviewed adapter authenticates ([KTP-CORE] Section 4.1 (Definition))
 2. Determine action risk (A) from classification
-3. Apply the input checks of [KTP-CORE] Section 6.7 (Aggregation Algorithm) and resolve undefined inputs restrictively under [KTP-CORE] Section 6.8 (Undefined Inputs); veto if no finite, non-negative, comparable A and E_trust remain
-4. If E_trust = 0 or A > E_trust: supervision = silent_veto (Silent Veto); STOP before division or profile evaluation
-5. Compute the Zeroth Law margin from A and E_trust
+3. Apply the input checks of [KTP-CORE] Section 6.7 (Aggregation Algorithm) and resolve undefined inputs restrictively under [KTP-CORE] Section 6.8 (Undefined Inputs); veto if no finite, non-negative, comparable A and E remain
+4. If E = 0 or A > E: supervision = silent_veto (Silent Veto); STOP before division or profile evaluation
+5. Compute the Zeroth Law margin from A and E
 6. If margin <= M_veto: supervision = silent_veto (Silent Veto)
 7. Otherwise: derive supervision and tightenedConstraints from the margin per [KTP-CORE] Section 6.7 (Aggregation Algorithm), then proceed to other checks
 
-Declared thresholds MUST satisfy the finite-number and 0 <= M_veto < M_allow requirements of [KTP-CORE] Section 6.7 (Aggregation Algorithm). An invalid declaration MUST NOT authorize execution. Omitting the declaration retains the existing zero-threshold default, including its veto at A = E_trust. The independent capacity veto is checked regardless of thresholds, and supervision MUST NOT lower any prior veto.
+Declared thresholds MUST satisfy the finite-number and 0 <= M_veto < M_allow requirements of [KTP-CORE] Section 6.7 (Aggregation Algorithm). An invalid declaration MUST NOT authorize execution. Omitting the declaration retains the existing zero-threshold default, including its veto at A = E. The independent capacity veto is checked regardless of thresholds, and supervision MUST NOT lower any prior veto.
 
 The substrate-independent boundary cases are published in specifications/conformance/capacity-gate-v1.json. Implementations MUST satisfy their admission and supervision requirements in addition to the applicable substrate vectors. These cases do not define the formula for A or E_trust.
 
@@ -678,15 +656,15 @@ Implementation MUST NOT:
 
 - Allow override of Zeroth Law
 - Skip Zeroth Law check under any condition
-- Modify A or E_trust to force allow
+- Modify A or E to force allow
 
 Implementation MUST:
 
 - Log all Zeroth Law evaluations
-- Include A and E_trust in denial response
+- Include A and E in denial response
 - Provide remediation guidance in denial
 
-### Soul Constraint (Standard and Full)
+### Soul Constraint (All Levels)
 
 Before Zeroth Law evaluation:
 
@@ -702,7 +680,7 @@ Soul Veto MUST:
 
 ## Tier Transitions
 
-### Tier Boundaries (Standard and Full)
+### Tier Boundaries (All Levels)
 
 Implementations MUST use these boundaries:
 
@@ -738,22 +716,33 @@ SHOULD:
 
 ### Signature Algorithms
 
+For native Trust Proofs, every level MUST implement the canonical base ES256
+capability. Additional JOSE algorithms use independently installed named
+profiles under the canonical contract, Section 2. A level's required or
+recommended algorithm remains required or recommended through its named
+profile; selecting the base capability does not waive that level's floor.
+
 Basic Level:
 
-- ES256 (ECDSA with P-256 and SHA-256) - REQUIRED
-- Ed25519 - RECOMMENDED
+- ES256 (ECDSA with P-256 and SHA-256) - REQUIRED base capability
+- Named Ed25519 profile (JOSE `EdDSA`, bound to the Ed25519 curve) - RECOMMENDED
 
 Standard Level:
 
-- ES256 - REQUIRED
-- Ed25519 - REQUIRED
+- ES256 - REQUIRED base capability
+- Named Ed25519 profile (JOSE `EdDSA`, bound to the Ed25519 curve) - REQUIRED
 - Threshold signatures - REQUIRED
 
 Full Level:
 
-- All Standard algorithms
-- ES384 (ECDSA with P-384) - RECOMMENDED
+- All Standard algorithms and required named profiles
+- Named ES384 profile (ECDSA with P-384 and SHA-384) - RECOMMENDED
 - Key rotation support - REQUIRED
+
+Crypto's stronger selected level, threshold signing and key-management
+requirements still apply. They cannot be waived by selecting a weaker base
+verification result. This does not change signature requirements for other
+artifact types.
 
 ### Hash Functions
 
@@ -885,6 +874,12 @@ scripts/readiness.py and scripts/test-readiness.py exercise supported declaratio
 
 ### Risk Factor Unit Tests
 
+Every level MUST run the common native-v3 Core suite, including
+specifications/conformance/core-levels-v1.json, the referenced capacity and
+canonical proof suites, and the same Core/provider vectors. Test identifiers
+listed under a stronger level add assurance coverage; they MUST NOT make an
+inherited Core behavior optional at Basic.
+
 Basic:
 
 - CT-B-001: Dimension normalization (proposed)
@@ -892,9 +887,11 @@ Basic:
 - CT-B-003: Sensor failure handling (proposed)
 - CT-B-004: Configuration loading (proposed)
 
+- CT-B-005: All five weighted inputs and independent Soul veto; restrictive undefined inputs (specified: specifications/conformance/core-levels-v1.json)
+
 Standard:
 
-- CT-S-001: All 7 input support (proposed)
+- CT-S-001: Inherited five weighted inputs plus independent Soul support (proposed)
 - CT-S-002: Retired. Risk Domains are informative and R has one definition, KTP-CORE Section 5.2; the number is not reused
 - CT-S-003: Feed weighting (proposed)
 - CT-S-004: Soul veto logic (proposed)
@@ -914,6 +911,7 @@ Basic:
 - PEP-B-002: Zeroth Law enforcement (specified: specifications/conformance/capacity-gate-v1.json)
 - PEP-B-003: Denial response format (proposed)
 - PEP-B-004: Logging completeness (proposed)
+- PEP-B-005: Soul, prior veto, all five tiers, supervision and tightenedConstraints (specified: specifications/conformance/core-levels-v1.json)
 
 Standard:
 
@@ -1028,6 +1026,24 @@ Standard/Full:
 - CHAOS-002: Random sensor failure (proposed)
 - CHAOS-003: Network latency injection (proposed)
 - CHAOS-004: Clock skew injection (proposed)
+
+## The Principles the Suite Is Organized By
+
+This section is informative. Version 3.0.0 organizes its conformance suite by nine principles. Eight are Elinor Ostrom's design principles for enduring commons (Governing the Commons, 1990). The ninth, repair as infrastructure, is this specification's own. For each principle the table names where the set states the requirement and which vector suites in specifications/conformance/ are published for it. The table adds no requirement. A suite listed here is published; the listing does not say that any implementation has run it.
+
+| Principle | Where the requirement is stated | Vector suites |
+|-----------|---------------------------------|---------------|
+| 1. Clear boundaries | [KTP-ZONES] Section 4.2 (Zone Boundary) | zone-boundary-v1.json |
+| 2. Rules fit local conditions | Section 9.2 (Claim Format); specifications/software-substrate-execution-profile.md | claims-substrate-v1.json, software-substrate-execution-v1.json |
+| 3. Collective choice by the governed | [KTP-GOVERNANCE] Section 11.4 (Who May Open an Amendment); [KTP-GOVERNANCE] Section 11.5 (How an Amendment Binds, and What It Cannot Reach) | charter-amendment-v1.json |
+| 4. Monitoring by participants | [KTP-CORE] Section 7.6 (Execution Observation); [KTP-AUDIT] Section 3.4 (Decision Outcome); specifications/consequential-action-execution-and-evidence.md | execution-observation-v1.json, consequential-action-execution-v1.json |
+| 5. Graduated sanctions | [KTP-REPAIR] Section 4.4 (The Cost) | breach-reconciliation-v1.json |
+| 6. Conflict resolution | [KTP-REPAIR] Section 4.5 (Required, Not Invoked); specifications/hand-back.md | breach-reconciliation-v1.json, hand-back-v1.json |
+| 7. Minimal recognition of the right to organize | [KTP-FEDERATION] Section 10.2 (Policy Coordination); [KTP-GOVERNANCE] Section 11.3 (Amendment Constraints) | recognition-v1.json |
+| 8. Nested enterprises | [KTP-ZONES] Section 3.7 (Nested Zones); [KTP-FEDERATION] Section 1.4 (The Rule); [KTP-FEDERATION] Section 7.4 (What Crosses) | nested-zones-v1.json, federation-v1.json |
+| 9. Repair as infrastructure | [KTP-REPAIR] Section 4.1 (Standing) | breach-reconciliation-v1.json |
+
+Principles 5, 6 and 9 share one suite because KTP-REPAIR states all three.
 
 # Claim Status
 
@@ -1148,15 +1164,30 @@ Version negotiation required for federation.
 
 # Conformance Claims
 
+## Component Role Claims
+
+Implementers MAY make a scoped claim using
+specifications/component-conformance.md, schemas/component-claim.json and
+specifications/conformance/component-profiles-v1.json. The claim names its
+published release tag, versioned role profile, exact build, installed
+declaration digest and tagged vector suites. Evidence status follows Section "Claim Status". Component evidence does not
+establish a whole-deployment claim; enforcement and assembly require actual
+path evidence. The fixtures in component-claims-v1.json test metadata only.
+
+Whole-deployment claims use Section "Claim Format", including its substrate
+declaration.
+
 ## Claim Format
 
 Conformance claims MUST follow this format:
 
-"[Product Name] [Version] claims KTP [Level] per [KTP-CONFORMANCE] [Version]: [status label], [specified test IDs run and passed] of [specified test IDs for the level], [proposed test IDs not run]; evidence at [URL]; [Date]."
+"[Product Name] [Version] claims KTP [Level][, with hand-back] under [Substrate Profile] per [KTP-CONFORMANCE] [Version]: [status label], [specified test IDs run and passed] of [specified test IDs for the level], [proposed test IDs not run]; evidence at [URL]; [Date]."
 
 Example:
 
-"AcmeTrust 2.1 claims KTP Basic per KTP-CONFORMANCE 3.0.0: tested, 3 of 3 specified test IDs passed, 22 proposed test IDs not run; evidence at https://example.com/acmetrust/2.1/conformance; 2026-12-15."
+"AcmeTrust 2.1 claims KTP Basic under software-substrate-execution-v1 per KTP-CONFORMANCE 3.0.0: tested, 5 of 5 specified test IDs passed, 22 proposed test IDs not run; evidence at https://example.com/acmetrust/2.1/conformance; 2026-12-15."
+
+A conformance claim MUST name the substrate profile the implementation is claimed under, by the profile's versioned identifier, and the specified test IDs of the claimed level are run under that profile. A claim that names no substrate profile is a claim about no substrate and MUST NOT be made. A claim that names a substrate profile this set does not carry is not a claim under this specification. An implementation that declares the hand-back capability (specifications/hand-back.md) says so in the claim, and the families that bind at its level are those that specification lists.
 
 ## Checking a Claim
 
@@ -1195,7 +1226,7 @@ Conformance does not guarantee security:
 
 ## Human Eligibility and Privacy Evidence Conformance
 
-Deployments accepting human actions or human-origin delegation MUST satisfy specifications/human-eligibility.md and install the authenticated human_policy binding. Human eligibility is separate from software-agent standing and scoped readiness. A person label supplied by a request MUST NOT choose the verification path; the actual executing actor remains independently authenticated. Capacity, Soul, current grants and all ordinary-proof freshness requirements remain mandatory.
+Deployments accepting human actions or human-origin delegation MUST satisfy specifications/human-eligibility.md and install the authenticated human_policy binding. Human eligibility is separate from standing, a software agent's or a person's, and from scoped readiness. A person label supplied by a request MUST NOT choose the verification path; the actual executing actor remains independently authenticated. Capacity, the Trust Tier restriction on what a person executes, Soul, current grants and all ordinary-proof freshness requirements remain mandatory.
 
 All deployments retaining personal evidence MUST satisfy specifications/privacy-evidence.md, including purpose boundaries, meaningful correction, limited retention, and truthful verification after erasure. Existing signed records MUST NOT be redacted in place. Schema validity and reference helper success establish neither identity nor legal compliance nor production erasure.
 

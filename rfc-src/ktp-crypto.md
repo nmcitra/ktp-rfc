@@ -1,7 +1,7 @@
 ---
 title: "Kinetic Trust Protocol (KTP) - Cryptographic Specification"
 abbrev: "KTP-CRYPTO"
-date: 2026-10-14
+date: 2026-12-01
 category: exp
 ipr: trust200902
 
@@ -984,7 +984,7 @@ mesh consensus, key custody, or a stronger selected profile.
 
 ## Readiness Attestation and Decision Formats
 
-Readiness artifacts MUST follow specifications/operational-readiness.md and the unreleased readiness-v1 schemas: schemas/readiness-profile.json, schemas/readiness-attestation.json, and schemas/readiness-decision.json. The complete attestation or decision object excluding exactly signature is its JCS payload. The compact JWS protected header contains exactly alg, kid, and typ, also encoded as JCS; typ is respectively "ktp-readiness-attestation-v1" or "ktp-readiness-decision-v1". Every other field and nested value participates in the signature.
+Readiness artifacts MUST follow specifications/operational-readiness.md and the readiness-v1 schemas: schemas/readiness-profile.json, schemas/readiness-attestation.json, and schemas/readiness-decision.json. The complete attestation or decision object excluding exactly signature is its JCS payload. The compact JWS protected header contains exactly alg, kid, and typ, also encoded as JCS; typ is respectively "ktp-readiness-attestation-v1" or "ktp-readiness-decision-v1". Every other field and nested value participates in the signature.
 
 Apply the strict UTF-8, canonical JSON/base64url, signature encoding, integer-token, timestamp, low-s, and trusted key/algorithm requirements of specifications/trajectory-signatures.md. The independently trusted registry MUST authorize the signing key for the exact assessor or decision-issuer role, subject, and scope; an artifact cannot supply its own trust anchor. Key validity must cover issuance through expiry, and known revocation takes precedence. Supported classical signatures do not establish required threshold participation, hybrid signing, key custody, or full Level 3 conformance.
 

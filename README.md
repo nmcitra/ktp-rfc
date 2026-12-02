@@ -1,8 +1,8 @@
 # Kinetic Trust Protocol (KTP) — RFC Series
 
-**Version**: 2.1.0 *Gödel* · **Status**: Draft specification — NMCITRA  
+**Version**: 3.0.0 *Ostrom* · **Status**: Draft specification — NMCITRA  
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22293630.svg)](https://doi.org/10.5281/zenodo.22293630)  
-**First published**: November 2025 · **This release**: 3 September 2026
+**First published**: November 2025 · **This release**: 10 December 2026
 
 Draft specifications developed by the New Mexico Cyber Intelligence & Threat
 Response Alliance (NMCITRA). They have not been submitted to the IETF and do
@@ -204,15 +204,16 @@ never moved — but v2 text uses these names only.
 | God Mode *(retired)* | **Admin Mode** | `TRUST_TIER_ADMIN`, OpenAPI `admin` |
 | Single-letter input symbols | The JSON key **is** the name | `risk_factors`, five named keys, `soul` as veto, `moment_criticality` a demand input |
 
-[`MIGRATION.md`](MIGRATION.md) sorts every change into wire-format breaks,
-behavior breaks, and prose changes. [`CHANGELOG.md`](CHANGELOG.md) records what
-forced each one, and [`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md) is
-the release narrative.
+[`MIGRATION.md`](MIGRATION.md) has one guide per major release: v2.1.0 to
+v3.0.0 first, then v1.0.1 to v2.0.0. [`CHANGELOG.md`](CHANGELOG.md) records what
+forced each change. [`RELEASE-NOTES-v3.0.0.md`](RELEASE-NOTES-v3.0.0.md) is
+the v3.0.0 release narrative, and
+[`RELEASE-NOTES-v2.0.0.md`](RELEASE-NOTES-v2.0.0.md) is v2.0.0's.
 
 ## Schemas
 
-Seventeen JSON Schemas in [`schemas/`](schemas/). Each file's `$id` identifies its
-versioned canonical namespace. The unreleased transaction-record and deployment
+Thirty-four JSON Schemas in [`schemas/`](schemas/), five of them the published v2 files kept unchanged. Each file's `$id` identifies its
+versioned canonical namespace. The v3 transaction-record and deployment
 formats use `/specs/schemas/v3/`; readiness objects use `/specs/schemas/readiness-v1/`.
 Human eligibility and erasure accounting use `/specs/schemas/human-eligibility-v1/`;
 encrypted evidence storage uses `/specs/schemas/privacy-v1/`.

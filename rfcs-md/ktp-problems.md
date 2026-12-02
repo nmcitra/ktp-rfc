@@ -59,7 +59,7 @@ The seven original problems plus additional identified issues:
 | 6  | Standard Oil Monopoly        | Governance     | EXTERNAL   |
 | 7  | Legal Black Box              | Law            | EXTERNAL   |
 | 8  | Quantum Cliff                | Cryptography   | BOUNDED    |
-| 9  | Agent Collusion              | Game Theory    | MITIGATED  |
+| 9  | Agent Collusion              | Game Theory    | MITIGATED* |
 | 10 | Jurisdictional Fragmentation | Law/Policy     | EXTERNAL   |
 | 11 | Time Oracle Attack           | Security       | MITIGATED  |
 | 12 | Cultural Trust Relativism    | Sociology      | OPEN       |
@@ -69,6 +69,8 @@ The seven original problems plus additional identified issues:
 ~~~
 
 - Problem 3 marked with asterisk: The technical mitigation exists, but the ethical question of acceptable tradeoffs remains EXTERNAL.
+
+- Problem 9 marked with asterisk: Oracle co-signature ([KTP-IDENTITY], Co-Signature Requirements) and the declared peer share ([KTP-CORE], Peer Signals) are specified; the velocity and graph analysis in its response are described here and not required by any document in the set. [KTP-CORE] GOODHART-006 recommends that federated zones share behavioral statistics to detect gaming.
 
 ======================================================================== PROBLEM 1: THE HEISENBERG PENALTY (OBSERVER EFFECT) ========================================================================
 
@@ -1222,9 +1224,9 @@ CURRENT RESPONSE:
 
 1. Attestation value depends on attester's E_base—low-trust agents cannot boost each other significantly
 
-1. Velocity analysis detects unusual attestation patterns
+1. Velocity analysis detects unusual attestation patterns (described here; no document in the set requires it)
 
-1. Graph analysis identifies attestation cliques
+1. Graph analysis identifies attestation cliques (described here; no document in the set requires it)
 
 Mathematical constraint:
 
@@ -1730,7 +1732,7 @@ KTP implements multiple countermeasures that make gaming expensive, detectable, 
 
 1. Behavioral Unpredictability (GOODHART-002) - Random weight variations within bounds - Unannounced emphasis shifts - Cannot optimize against unknown weights - Still deterministically verifiable after the fact
 
-1. Adversity Requirements (GOODHART-003) - E_base > 60 requires crisis-time attestations (R > 0.5) - E_base > 80 requires R > 0.7 attestations - Cannot manufacture crises without harming self - Zone-wide crisis verification required
+1. Adversity Requirements (GOODHART-003) - E_base > 60 requires crisis-time attestations (R at or above 0.5) - E_base > 80 requires attestations at R at or above 0.7 - Cannot manufacture crises without harming self - Zone-wide crisis verification required
 
 1. Peer Validation (GOODHART-004) - Co-transaction success rate (externally observed) - Sponsor reputation (cannot force good sponsors to stake) - Zone endorsements (cannot forge) - 10-20% of E_base from peer signals
 
@@ -1861,7 +1863,7 @@ Reference: KTP-PRIVACY §10.6, §11.5; KTP-GOVERNANCE §3.1.5
 | 6  | Standard Oil Monopoly     | EXTERNAL   | Governance/community |
 | 7  | Legal Black Box           | EXTERNAL   | Legal precedent      |
 | 8  | Quantum Cliff             | BOUNDED    | PQC standardization  |
-| 9  | Agent Collusion           | MITIGATED  | Graph analysis       |
+| 9  | Agent Collusion           | MITIGATED* | Graph analysis       |
 | 10 | Jurisdictional Fragment.  | EXTERNAL   | International law    |
 | 11 | Time Oracle Attack        | MITIGATED  | Time source security |
 | 12 | Cultural Trust Relativism | OPEN       | Anthropology/ethics  |

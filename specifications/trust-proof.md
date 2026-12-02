@@ -1,6 +1,6 @@
 # Canonical Trust Proof Contract
 
-**Status: unreleased normative companion.**
+**Status: normative companion, released in v3.0.0.**
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and
 "MAY" are interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
@@ -27,8 +27,7 @@ through a copied example. This profile supplies no formula for A or E.
 In this set, **native v3** means an implementation or artifact that satisfies
 this canonical v3 Trust Proof contract and the applicable v3 specifications,
 without substituting a legacy wire format or legacy semantic profile. The
-term names conformance to these contracts; it does not assert that the
-unreleased v3 specification set has been approved or published.
+term names conformance to these contracts.
 
 A **legacy adapter** is an explicitly authorized boundary component that
 interprets a historical artifact under the immutable tagged release that

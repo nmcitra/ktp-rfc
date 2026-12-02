@@ -1,6 +1,12 @@
-# Migrating from v1.0.1 to v2.0.0
+# Migrating from v2.1.0 to v3.0.0
 
-**Proposed, unreleased native-v3 conformance-level migration (v2.1.0 baseline):**
+For implementers pinned to `v2.1.0`.
+
+v3.0.0 is a MAJOR release under [`VERSIONING.md`](VERSIONING.md). Each entry below
+names what an implementation changes. Full detail on what forced each change is in
+[`CHANGELOG.md`](CHANGELOG.md).
+
+**Native-v3 conformance-level migration (v2.1.0 baseline):**
 Basic, Standard and Full remain three conformance levels, each adding deployment
 assurance to the same Core. A v2.1.0 Basic deployment with three weighted inputs,
 no Soul gate and a sixty-second proof retains the identity `legacy-v2.1-basic`;
@@ -13,7 +19,7 @@ before making a native claim. Preserve historical signed bytes and their release
 meaning; any explicitly authorized legacy verifier remains separate, with no
 automatic fallback from native-v3 verification.
 
-**Unreleased v3 PoR boundary migration (from v2.1.0):**
+**v3 PoR boundary migration (from v2.1.0):**
 Use the exact intervals in [KTP-IDENTITY] Section 5.2 (Friction Categories).
 GOODHART-003 now includes exact-boundary attestations: an attestation at exactly
 R = 0.5 counts toward E_base above 60, and one at exactly R = 0.7 counts
@@ -35,7 +41,7 @@ profile and record any credit change with the same provenance. The vectors
 specify new ordinary successes, not retroactive issuance or automatic changes
 to graceful-degradation or recovery attestations.
 
-**Unreleased v3 sponsored-identifier migration (from v2.1.0):**
+**v3 sponsored-identifier migration (from v2.1.0):**
 The old-to-new vocabulary mapping is in [KTP-IDENTITY] Section 9.2.3
 (Old-to-new vocabulary mapping). The identifier segment formerly called
 sponsor_id is now sponsor_ref; the bond field sponsor_id remains a complete
@@ -86,7 +92,7 @@ Replay protection changes from SHOULD to MUST: implement request-ID reservation,
 replay-domain uniqueness and issuer/JTI collision checks under
 [request-binding.md, Replay-domain uniqueness and collisions](specifications/request-binding.md#6-replay-domain-uniqueness-and-collisions).
 
-**Unreleased Portable Decision Geometry migration:**
+**Portable Decision Geometry migration:**
 Retain historical v2.1 records in their original formats, with their original
 signatures and provenance. They remain historical records; do not invent missing
 inputs, profile/source evidence, undefined-state metadata, associations, margin
@@ -137,7 +143,7 @@ effect-evidence claim is added; target-execution evidence remains separate.
 
 
 
-**Unreleased Closed External Root migration:**
+**Closed External Root migration:**
 Preserve published v2.1 proof bytes and signatures under their original release.
 A nullable property bag, missing discriminator/reason or credit-bearing none
 is not a native proof projection. Reissue from authoritative complete signed
@@ -156,7 +162,7 @@ reviewed adapter's operational E. Count signed acts for the trajectory-length
 ceiling. A person bond ends at closure, never a generation transition.
 
 
-**Unreleased canonical v3 Trust Proof migration (v2.1.0 baseline):**
+**Canonical v3 Trust Proof migration (v2.1.0 baseline):**
 Adopt [Canonical Trust Proof Contract](specifications/trust-proof.md) and the
 v3 trust-proof schema together. Change Core's old ktp+jwt type/media subtype to
 ktp-trust-proof+jwt; use the one closed payload, explicit version and gate
@@ -179,7 +185,7 @@ ingress_path claim and receipt verification with KTP-ZONES Sections 6.6
 (Ingress Path) and 7.4 (Egress Shaping); an unavailable receipt verifier
 cannot cause a nested proof to be accepted.
 
-**Unreleased demand supplier migration:**
+**Demand supplier migration:**
 Follow [Core L14](rfc-src/ktp-core.md#l14-the-criticality-of-the-moment-is-a-demand-side-input-and-the-specification-says-so)'s five-factor/demand-side migration, then replace the smaller demand
 row with the complete [supplier contract](specifications/demand-supplier.md).
 Increment the installed profile version and digest; reacquire independently
@@ -190,7 +196,7 @@ values read restrictively as the most critical moment, without fabricating an
 observation or changing R. Historical profiles and bytes retain their release
 meaning; no active fallback to the old declaration is permitted.
 
-**Unreleased software-substrate migration (D-009, #124 / #131):** Implementations
+**Software-substrate migration (D-009, #124 / #131):** Implementations
 opting into [the software-substrate profile](specifications/software-substrate-execution-profile.md)
 use `software-substrate-execution-v1` and `ktp-software-substrate-decision-v1`;
 the suffix versions the identifier, not the KTP release. Install the declared
@@ -203,7 +209,7 @@ Implementations not declaring this profile gain no obligations from D-009 alone;
 independent v3 requirements still apply. The vectors specify contract expectations,
 not a runtime conformance claim.
 
-**Unreleased Risk Domains migration:** R has one definition. Old → new: a
+**Risk Domains migration:** R has one definition. Old → new: a
 Risk Factor computed as the node/neighborhood/global composite of Sensors
 Section 2.3 → the weighted sum of the five inputs, Core Section 5.2, with the
 weights of Core Section 6.5; node, neighborhood, and global as levels of R →
@@ -216,7 +222,7 @@ weighted sums commute: such an implementation changes where it aggregates, not
 what it reports. One that used different factor weights per scope picks one
 declared set.
 
-**Unreleased F11 human/privacy migration:** Replace general human Trust Scores,
+**F11 human/privacy migration:** Replace general human Trust Scores,
 ranked tiers and human-to-agent score inheritance with
 [operation-specific eligibility](specifications/human-eligibility.md). Install
 an independently approved `human_policy` binding, criteria, issuers, review route,
@@ -243,13 +249,13 @@ revocation and accepted-version floors, or render old authority unusable if the
 required state cannot be retained/reconstructed under applicable rules. No
 permanent personal archive or automatic clean-slate enrollment is introduced.
 
-**Unreleased person-standing migration:** A person is a subject of KTP-Core as
+**Person-standing migration:** A person is a subject of KTP-Core as
 an account in a zone. Old → new: the External Root was a term in the E_base
 composition supplied by an instrument → it is the person behind the instrument,
 with an employer, a licensing body or a board as the terminator behind them;
 trajectory had three shapes, all software agents → a fourth shape, a person's
 signed acts; the human E_base was a six-term weighted sum (v2.1.0) and then no
-score at all (unreleased) → a person's E_base is composed under Core Section
+score at all (in the v3 drafts) → a person's E_base is composed under Core Section
 5.1 from signed acts and the person's root instrument (the terminator's
 standing, or a bond another person posts); a human sponsor's bond staked no
 personal balance → it stakes the person's own standing (a stake, not the v2.1.0
@@ -266,7 +272,7 @@ it is declared on the proof, and the root projection names the person and the
 institutional terminator. Eligibility (above) stays a separate requirement.
 Legacy general human scores still do not convert into anything.
 
-**Unreleased L11 direction-rule migration:** An implementation that carries
+**L11 direction-rule migration:** An implementation that carries
 norm content through the carriage interface must add three things. It records
 the no-norm result for each evaluation, what this specification produces with
 no norm content applied, so that a void or unverifiable adjudication token has a
@@ -282,7 +288,7 @@ the gate it answers and is not evidence of capacity; implementations that let a
 verdict lower supervision or raise capacity stop conforming. The token payload
 is `schemas/adjudication-token.json`.
 
-**Unreleased readiness migration:** Implementers adopting the current draft
+**Readiness migration:** Implementers
 must additionally install the v3 deployment profile and
 [operational readiness contract](specifications/operational-readiness.md).
 Replace `standing_decay_rate` with the authenticated `standing_policy` binding;
@@ -301,10 +307,10 @@ expiry where necessary. Assessment duration never extends ordinary authorization
 Changes that affect a protected emergency evaluation profile still require its
 existing amendment process; this migration is no waiver. The original published
 v2 deployment schema is archived as `schemas/deployment-profile-legacy-v2.json`.
-These are unreleased format/behavior changes; the historical instructions below
+These are v3.0.0 format and behavior changes; the historical instructions below
 continue to describe their named release only.
 
-**Unreleased consequential-action migration (D-012, #129 / #139):** Deployments
+**Consequential-action migration (D-012, #129 / #139):** Deployments
 opting into [the execution/evidence companion](specifications/consequential-action-execution-and-evidence.md)
 revalidate at release and preserve replay identity, request fingerprint,
 checkpoints and unresolved reservations across recovery. Declare aggregate
@@ -317,10 +323,8 @@ state. An implementation must not map `no_effect` to dispatch or release a
 reservation on it. D-012 is opt-in and does not itself change obligations
 for implementations that do not declare it; independent v3 requirements remain.
 
-**Unreleased trajectory-format migration:** The current draft additionally
-introduces `ktp-trajectory-v3`, independently of the historical release guide
-below. This does not publish a new release or move any tag. Implementers adopting
-the draft MUST follow [complete trajectory signatures](specifications/trajectory-signatures.md):
+**Trajectory-format migration:** v3.0.0 introduces
+`ktp-trajectory-v3`. Implementers MUST follow [complete trajectory signatures](specifications/trajectory-signatures.md):
 preserve original legacy bytes; independently revalidate carried standing;
 authorize a checkpoint binding the old lineage/head, preserved archive, new
 chain/genesis, approved state, and profile; enforce a durable accepted-format
@@ -329,36 +333,7 @@ Renaming fields, re-signing old assertions, or selecting archive mode MUST NOT
 convert legacy records into evidence of fully authenticated v3 history. Failed
 migration verification pauses the transition without discarding the archive.
 
-For implementers pinned to `v1.0.1-provenance`.
-
-v2.0.0 is a MAJOR release under [`VERSIONING.md`](VERSIONING.md). The break is
-deliberate and **there is no dual-accept period**: an implementation reads v1
-or it reads v2. No rename or negotiation machinery exists anywhere in the set,
-so there is nothing to switch on.
-
-Your v1.0.1 pin keeps working. A published tag is never moved, so the text you
-built against stays reachable at that tag permanently, and a normative
-reference that names v1.0.1 in its title stays accurate for the version it
-pins — do not rewrite such a title to match v2 vocabulary, because that
-misquotes the tag.
-
-This document has three parts:
-
-1. **[Wire-format breaks](#1-wire-format-breaks)** — a token on the wire
-   changes. Your code fails, or worse, silently accepts the wrong thing.
-2. **[Behavior breaks](#2-behavior-breaks)** — the shapes are unchanged and the
-   numbers are not. Your code runs and computes a different answer.
-3. **[Prose changes](#3-prose-changes)** — nothing to implement, but the
-   document you cite may have moved or been renamed.
-
-Full detail on what forced each change is in [`CHANGELOG.md`](CHANGELOG.md).
-Two defects in v1.0.x that you should treat as live until you migrate are in
-[`SECURITY-NOTES.md`](SECURITY-NOTES.md).
-
----
-
-
-**Unreleased KTP-REPAIR migration:** A deployment adds five things. It records,
+**KTP-REPAIR migration:** A deployment adds five things. It records,
 for each actor, whether its trajectory is in Breach and the anchor of the breach
 record, by the three entries KTP-REPAIR enumerates; it treats no Silent Veto as
 a breach. It adds the `reconciliation` Flight Recorder record type with the
@@ -389,6 +364,236 @@ demonstrating capacity.
 An implementation of Relational's repair process that began at "parties agree
 repair is needed" changes that phase: the breaching party seeks, the affected
 party may attend. Nothing else in Relational changes.
+
+**Federation-rule migration:** A federated deployment checks its
+agreements against the required and forbidden cells. A clause that delegates
+a veto, requires acceptance of a foreign evaluation, coordinates evaluation
+inputs, sets a factor above one or one the receiver did not sign, or binds an
+act inside the other zone is void on the day the rule lands; the agreement
+stands without it. A factor the deployment applied because the other side
+applied the same one is not signed and is not applied: each direction is
+re-signed by the zone that receives. A hub stops issuing evaluations for its
+spokes and stops setting their inbound factors. Arbitration awards that
+directed a zone to permit an act are reread as awards on standing in the
+federation or on evidence. Severance procedures that isolated or directed
+agents inside the other zone are rewritten to end the severing zone's own
+acceptance. A deployment whose evaluation stopped when a federation link
+dropped must evaluate without it. Every federation decision is signed by the
+body that made it, and a subject whose standing a federation decision changed
+has the zone's review route.
+
+**Charter-amendment migration:** A deployment publishes, in its
+charter, the route by which a lineage bound by a rule opens the amendment
+process, the deadline by which the governing authority attends a filing, and,
+in its profile, the recurrence at which the route opens. Its amendment
+procedure gains three checks it did not have: that the amendment cites the
+records it answers and, for a constant, the measurements; that making it is
+evaluated as the governor's own act before it is in force; and that it touches
+nothing on the floor, which now names the route, the recurrence, a veto, and
+what no repair tier may change beside the immutable elements. An amendment in
+flight on the day this lands is evaluated under these checks at ratification.
+No wire change.
+
+**Execution-observation migration:** A deployment that reported a
+denial as "not executed" reports it as unverified until an execution
+observation bound to the decision says otherwise. A recorder that carried an
+executed flag on the decision record moves it to the bound observation. A
+monitor that saw a denied action dispatch records a conformance failure and
+opens a breach record. No change to the Trust Proof. Vocabulary: *Execution
+Observation* is a new term with no predecessor; the record it names is the
+observation of specifications/consequential-action-execution-and-evidence.md
+or a declared equivalent.
+
+**Boundary migration:** Every deployment profile adds the `boundary`
+object: the resources the zone's authority covers, the subjects entitled to
+hold standing, the outside parties its acts may affect with the review route
+each is owed, the jurisdictions, and the limits of its authority. A profile
+without it is not a conformant v3 profile, and a zone without it makes no
+conformance claim. Zone Gateways deny acts on undeclared resources and standing
+to unentitled subjects. No wire change to the Trust Proof.
+
+## `moment_criticality` leaves the Risk Factor
+
+The criticality of the moment is no longer a weighted term in `R`. It is a
+demand-side input: it raises the demand an action presents (`A`) and never
+lowers `R` or raises `E`. Section 2.10 of the v2.0.0 guide below describes the v2 state, in which
+the value was supplied by the action request; that state is replaced.
+
+| v2.1.0 | v3 |
+|---|---|
+| `moment_criticality`, a weighted Risk Factor input | `moment_criticality`, a demand input declared under `demand_inputs` |
+| six weights summing to 1.0 | five weights summing to 1.0, renormalized proportionally to two decimals with the rounding residual on the largest remaining weight |
+| supplied by the action request's context | supplied by a declared party that is not the requester |
+| `risk_factors.moment_criticality` required on the wire | absent from `risk_factors`; carried nowhere in the Trust Proof |
+
+An implementation computes `R` over five inputs, declares a supplier for the
+demand input in the deployment profile, and reads an absent, stale,
+unverifiable or differently bound value as the most critical moment.
+
+Three schemas change shape, so they take v3 identifiers:
+`https://kinetic-trust-protocol.net/specs/schemas/v3/risk-factors.json`;
+`https://kinetic-trust-protocol.net/specs/schemas/v3/trust-proof.json`, whose
+`context` is that object; and
+`https://kinetic-trust-protocol.net/specs/schemas/v3/sensor-config.json`, whose
+`dimension` no longer lists `moment_criticality`. The published v2 files stay
+unchanged at their v2 identifiers and are kept as
+`schemas/risk-factors-legacy-v2.json`, `schemas/trust-proof-legacy-v2.json` and
+`schemas/sensor-config-legacy-v2.json`, so a v2 proof, record or configuration
+still validates against the schema it was issued under.
+
+## Missing evidence and fixed aggregation slots
+
+Remove `default_on_failure` from active sensor configurations, including veto
+configurations, and the old fraction-of-feeds dimension fallback. Adopt the
+[explicit layer states](specifications/missing-evidence.md) and their per-layer
+`undefined_inputs` entries. Continuity requires declared independently current
+redundant evidence filling fixed-weight aggregation slots and satisfying the
+same signal's complete population rule;
+there is no estimator alternative. Any required unknown signal makes the
+factor unobservable with a separate maximum-stress decision reading, not a
+measurement. Increment configuration/profile versions and digests, reacquire
+current observations, and preserve historical v2.1 records under their original
+release. Do not rename old fallback numbers or cached data into current
+observations; legacy handling cannot weaken active missing-evidence rules.
+
+Backup continuity requires independently established equivalent coverage, not only
+a current source in another failure domain. Cooler subsets do not replace a
+missing population. Reject mappings that reuse one observation across slots,
+including primary/backup aliases. A changed reading alone is not evidence of
+invalidity and does not authorize replay of the last current value.
+
+## Conformance claims (#163)
+
+| v2.1.0 | 3.0.0 |
+|---|---|
+| Certification | Conformance Claim, carrying a Status Label |
+| Self-Certification | a claim labelled `tested` |
+| Third-Party Certification | a claim labelled `independently reproduced` |
+| certification body, registry, revocation | none; a withdrawn claim is marked, never deleted |
+| "conforms to … self-certified on" | "claims … : <label>, <n> of <m> specified test IDs passed, <k> proposed test IDs not run; evidence at <URL>" |
+| 87 test IDs, unlabelled | 5 `specified`, 82 `proposed`; a proposed ID cannot be counted toward a claim |
+| Full: third-party certification | Full: independent reproduction of its specified test IDs |
+
+**Substrate-profile migration:** A conformance claim adds the
+substrate profile it is made under, by its versioned identifier, after the
+level. A published claim that names no substrate profile is restated with one
+or withdrawn; a claim on a substrate the set carries no profile for waits for
+that profile to enter the set. No wire change. Vocabulary: *Substrate Profile*
+is a new term with no predecessor; the software-substrate execution profile
+(#124) is its first instance.
+
+## The composition limit
+
+Core gains L15: composition across requests is not yet required, and no
+conformant implementation may present a per-request limit as a bound on the
+combined consequence of several requests. Nothing in the evaluation changes.
+What changes is a claim: an implementation that has said its per-request limits
+bound combined consequence stops saying so, or composes consequences across
+requests and says that under its own status label. The published case set is
+the test, cited by name and tag.
+
+**Federation-crossing migration:** A federated deployment applies
+each signed factor to the Base Trust the sending zone attests, not to the
+foreign proof's E_trust, and computes its own Risk Factor; a gateway that
+copied a foreign E_trust through the factor changes its arithmetic. Any
+implementation of the forward or backward propagation formulas stops writing
+deltas into another zone's measure: it exports breach records and withdrawn
+attestations as exposure to every zone the subject has reached, exports a
+record that a reconciliation was anchored to the same zones, and admits
+positive attestations under a policy it declares. A zone attests for a subject
+only the standing earned within it, so a deployment keeps what it admitted at
+ingress apart from what the subject earned after. The terms *Forward
+Propagation*, *Backward Propagation* and *Trust Path* are retired; the mapping
+is in KTP-FEDERATION Section 7.4. A deployment that
+sponsors across a link records every such bond in the sponsor's home zone or
+the bond is void. No wire change to the Trust Proof; the trust-proof exchange
+response gains the attested and local quantities as shown in Transport.
+
+**Recognition migration:** A federation that conditions membership
+on a recognized local rule removes the condition or carries the rule into the
+agreement by amendment. A charter whose amendments have narrowed any class's
+standing to open, contest, or object restores it; the narrowing clauses are
+void. No wire change.
+
+**Hand-back migration:** Nothing changes for an implementation that
+does not declare the hand-back. A declarer adds the `hand_back` section to its
+deployment profile, naming each recipient's capacity binding, registers a hand-back template for each (subject,
+consequence class) before minting, and answers identities with no standing
+with one code and one body. Vocabulary: Hand-Back, Clearance, Lease,
+Consequence Class, Managed Identity, Unmanaged Identity, Delegator, Recourse
+and Hysteresis Ledger are new terms with no predecessors; `specifications/hand-back.md`
+is their home.
+
+**Celestial degradation migration:** An implementation that offers
+KTP-CELESTIAL's exponential degradation curve computes its constant as `ln(2) /
+half_life`, so an Extended Trust Proof's e_trust halves every half-life. One
+coded to the text of v1.0.0 through v2.1.0, `ln(0.5) / half_life`, raised
+e_trust with time out of contact; its curve now falls. The linear and step
+curves are unchanged. No wire change.
+
+**Definitions migration (#182 §2):** Nothing on the wire changes.
+A document that cites a KTP term cites its home, the one Terminology entry
+that defines it, as the table below names it; an entry for the same term in
+any other document is a pointer and defines nothing. Read "autonomy" and
+"environmental stability" as the plain glosses of A ≤ E, never as the names
+of A and E. Count the Risk Factors as five weighted inputs and the Soul veto.
+Read a Green, Cyan, Blue or Deep Blue Zone as a Blue Zone at that Enforcement
+Class, with the requirements its section of KTP-ZONES sets. A change to the
+specification that affects privacy goes through the process in DECISIONS.md;
+there is no Privacy Working Group or Technical Committee to approve it.
+
+| v2.1.0 | 3.0.0 |
+|---|---|
+| Hibernation Mode, Enforce's head for the fifth tier | Hibernation (KTP-ENFORCE); "Hibernation Mode" points to it |
+| Blue Zone: "a network segment where KTP is fully enforced, including all seven Constitutional Laws" (Zones); "a network segment where KTP is enforced" (Core) | Blue Zone (KTP-ZONES): a zone in which KTP is enforced at a declared Enforcement Class; Blue also names one of the four classes |
+| Green Zone, Cyan Zone, Deep Blue Zone, each its own head (Zones; Green Zone also in Migration) | a Blue Zone at that Enforcement Class, with the requirements of its section of KTP-ZONES; each old head points to Blue Zone |
+| Constitutional Laws ("all seven", in the Deep Blue and Blue requirements) | the class profile; HISTORICAL |
+| Autonomy (A), Attenuation's head | Action Risk (A) (KTP-CORE); "autonomy" stays the law's plain gloss |
+| Environmental Stability (E), Attenuation's head | Effective Trust Score (E_trust) (KTP-CORE); "environmental stability" stays the law's plain gloss |
+| E_base, Attenuation's head | Base Trust (E_base) (KTP-CORE) |
+| "seven inputs"; Soul as "the seventh named measurement" | the Risk Factors (KTP-CORE): five weighted inputs and the Soul veto; Soul is never weighted |
+| Lineage: one agent's evolutionary history, Sponsored → Independent → Guarantor | Lineage (KTP-IDENTITY): a line of agents linked by sponsorship descent, each agent's stage in it, and the party a rule binds |
+| "the Guarantor threshold", intrinsic E_base 80 (KTP-IDENTITY Section 6.4); a stage-3 threshold of `intrinsic_E_base > 80` (Section 2.7 of the v2.0.0 guide below) | one of the bond's closure conditions and no stage boundary: the stage derives from generation alone (KTP-IDENTITY Section 8.4) |
+| Proof of Resilience: an agent's successful transactions, weighted by the friction encountered | Proof of Resilience (KTP-IDENTITY): a subject's conduct under friction (successful acts, graceful degradation and correct recovery), each weighted by the friction under which it was made; routine operation under calm conditions (R <= 0.3) earns no Proof of Resilience attestation |
+| Attestation: issued by the Trust Oracle after a successful transaction (Audit), or confirming some fact about an agent or transaction (Oracle) | Attestation (KTP-ORACLE): a signed statement about a subject, an act or a crossing, by a party that witnessed it or, at the External Root, by the accountable party that stands behind the subject |
+| Legacy System: "predating KTP" (Legacy); "operating before KTP adoption" (Migration) | Legacy System (KTP-LEGACY): in use before this deployment adopted KTP |
+| Silent Veto: denial when A > E_trust (Core; Enforce adds "without human intervention or appeal"); "generates no appeal" and "no explanation beyond the numbers" (constitution, Article IV) | Silent Veto (KTP-ENFORCE): denial when A > E, for any subject; a correctly evaluated veto cannot be overridden, and explanation, review and factual correction remain available |
+| Soul Veto: denial when sovereignty constraints are violated (Core, Enforce) | Soul Veto (KTP-CORE): the denial when a declared framework finds a constraint violated or cannot answer, as KTP-SENSORS already required; Enforce's entry points to it |
+| Action Risk (A), Effective Trust Score (E_trust), Risk Factor (R), Trust Tier, Trajectory Chain, Sponsorship Bond, Adaptive Dormancy, Zeroth Law, Policy Decision Point (PDP), Policy Enforcement Point (PEP), Trust Proof and Threshold Signature, each defined in two documents | one definition each: Trust Tier, Adaptive Dormancy, PDP and PEP in KTP-ENFORCE, Sponsorship Bond in KTP-IDENTITY, Threshold Signature in KTP-CRYPTO, the rest in KTP-CORE; the other entry points to it |
+| Privacy Working Group reviews all changes (PBD-001); Technical Committee approval of a new purpose | the DECISIONS.md process; neither body was ever constituted |
+| no entry | Terminology entries for Trajectory, Risk Factors, Sponsorship, Mass, Context Signals, Kinetic Envelope, Episode, Admin Mode, Operator Mode, Analyst Mode and Observer Mode |
+
+---
+
+# Migrating from v1.0.1 to v2.0.0
+
+For implementers pinned to `v1.0.1-provenance`.
+
+v2.0.0 is a MAJOR release under [`VERSIONING.md`](VERSIONING.md). The break is
+deliberate and **there is no dual-accept period**: an implementation reads v1
+or it reads v2. No rename or negotiation machinery exists anywhere in the set,
+so there is nothing to switch on.
+
+Your v1.0.1 pin keeps working. A published tag is never moved, so the text you
+built against stays reachable at that tag permanently, and a normative
+reference that names v1.0.1 in its title stays accurate for the version it
+pins — do not rewrite such a title to match v2 vocabulary, because that
+misquotes the tag.
+
+This document has three parts:
+
+1. **[Wire-format breaks](#1-wire-format-breaks)** — a token on the wire
+   changes. Your code fails, or worse, silently accepts the wrong thing.
+2. **[Behavior breaks](#2-behavior-breaks)** — the shapes are unchanged and the
+   numbers are not. Your code runs and computes a different answer.
+3. **[Prose changes](#3-prose-changes)** — nothing to implement, but the
+   document you cite may have moved or been renamed.
+
+Full detail on what forced each change is in [`CHANGELOG.md`](CHANGELOG.md).
+Two defects in v1.0.x that you should treat as live until you migrate are in
+[`SECURITY-NOTES.md`](SECURITY-NOTES.md).
+
+---
 
 ## 1. Wire-format breaks
 
@@ -876,212 +1081,3 @@ kramdown-rfc markdown. Only five ship a `.txt` — `ktp-core`, `ktp-identity`,
 asserts Internet-Draft status, which the other 22 disclaim. The 22 render as
 markdown. The summary layer in `rfcs/` is unchanged and **no published URL
 moves**.
-
-**Unreleased federation-rule migration:** A federated deployment checks its
-agreements against the required and forbidden cells. A clause that delegates
-a veto, requires acceptance of a foreign evaluation, coordinates evaluation
-inputs, sets a factor above one or one the receiver did not sign, or binds an
-act inside the other zone is void on the day the rule lands; the agreement
-stands without it. A factor the deployment applied because the other side
-applied the same one is not signed and is not applied: each direction is
-re-signed by the zone that receives. A hub stops issuing evaluations for its
-spokes and stops setting their inbound factors. Arbitration awards that
-directed a zone to permit an act are reread as awards on standing in the
-federation or on evidence. Severance procedures that isolated or directed
-agents inside the other zone are rewritten to end the severing zone's own
-acceptance. A deployment whose evaluation stopped when a federation link
-dropped must evaluate without it. Every federation decision is signed by the
-body that made it, and a subject whose standing a federation decision changed
-has the zone's review route.
-
-**Unreleased charter-amendment migration:** A deployment publishes, in its
-charter, the route by which a lineage bound by a rule opens the amendment
-process, the deadline by which the governing authority attends a filing, and,
-in its profile, the recurrence at which the route opens. Its amendment
-procedure gains three checks it did not have: that the amendment cites the
-records it answers and, for a constant, the measurements; that making it is
-evaluated as the governor's own act before it is in force; and that it touches
-nothing on the floor, which now names the route, the recurrence, a veto, and
-what no repair tier may change beside the immutable elements. An amendment in
-flight on the day this lands is evaluated under these checks at ratification.
-No wire change.
-
-**Unreleased execution-observation migration:** A deployment that reported a
-denial as "not executed" reports it as unverified until an execution
-observation bound to the decision says otherwise. A recorder that carried an
-executed flag on the decision record moves it to the bound observation. A
-monitor that saw a denied action dispatch records a conformance failure and
-opens a breach record. No change to the Trust Proof. Vocabulary: *Execution
-Observation* is a new term with no predecessor; the record it names is the
-observation of specifications/consequential-action-execution-and-evidence.md
-or a declared equivalent.
-
-**Unreleased boundary migration:** Every deployment profile adds the `boundary`
-object: the resources the zone's authority covers, the subjects entitled to
-hold standing, the outside parties its acts may affect with the review route
-each is owed, the jurisdictions, and the limits of its authority. A profile
-without it is not a conformant v3 profile, and a zone without it makes no
-conformance claim. Zone Gateways deny acts on undeclared resources and standing
-to unentitled subjects. No wire change to the Trust Proof.
-
-## 4. Unreleased v3 changes
-
-### 4.1 `moment_criticality` leaves the Risk Factor
-
-The criticality of the moment is no longer a weighted term in `R`. It is a
-demand-side input: it raises the demand an action presents (`A`) and never
-lowers `R` or raises `E`. Section 2.10 above described the v2 state, in which
-the value was supplied by the action request; that state is replaced.
-
-| v2.1.0 | v3 |
-|---|---|
-| `moment_criticality`, a weighted Risk Factor input | `moment_criticality`, a demand input declared under `demand_inputs` |
-| six weights summing to 1.0 | five weights summing to 1.0, renormalized proportionally to two decimals with the rounding residual on the largest remaining weight |
-| supplied by the action request's context | supplied by a declared party that is not the requester |
-| `risk_factors.moment_criticality` required on the wire | absent from `risk_factors`; carried nowhere in the Trust Proof |
-
-An implementation computes `R` over five inputs, declares a supplier for the
-demand input in the deployment profile, and reads an absent, stale,
-unverifiable or differently bound value as the most critical moment.
-
-Three schemas change shape, so they take v3 identifiers:
-`https://kinetic-trust-protocol.net/specs/schemas/v3/risk-factors.json`;
-`https://kinetic-trust-protocol.net/specs/schemas/v3/trust-proof.json`, whose
-`context` is that object; and
-`https://kinetic-trust-protocol.net/specs/schemas/v3/sensor-config.json`, whose
-`dimension` no longer lists `moment_criticality`. The published v2 files stay
-unchanged at their v2 identifiers and are kept as
-`schemas/risk-factors-legacy-v2.json`, `schemas/trust-proof-legacy-v2.json` and
-`schemas/sensor-config-legacy-v2.json`, so a v2 proof, record or configuration
-still validates against the schema it was issued under.
-
-### 4.2 Missing evidence and fixed aggregation slots
-
-Remove `default_on_failure` from active sensor configurations, including veto
-configurations, and the old fraction-of-feeds dimension fallback. Adopt the
-[explicit layer states](specifications/missing-evidence.md) and their per-layer
-`undefined_inputs` entries. Continuity requires declared independently current
-redundant evidence filling fixed-weight aggregation slots and satisfying the
-same signal's complete population rule;
-there is no estimator alternative. Any required unknown signal makes the
-factor unobservable with a separate maximum-stress decision reading, not a
-measurement. Increment configuration/profile versions and digests, reacquire
-current observations, and preserve historical v2.1 records under their original
-release. Do not rename old fallback numbers or cached data into current
-observations; legacy handling cannot weaken active missing-evidence rules.
-
-Backup continuity requires independently established equivalent coverage, not only
-a current source in another failure domain. Cooler subsets do not replace a
-missing population. Reject mappings that reuse one observation across slots,
-including primary/backup aliases. A changed reading alone is not evidence of
-invalidity and does not authorize replay of the last current value.
-
----
-
-# Toward 3.0.0 (unreleased)
-
-Entries here pair each v2.1.0 term with its unreleased replacement. They move into
-the 3.0.0 migration guide when that version is tagged.
-
-## Conformance claims (#163)
-
-| v2.1.0 | 3.0.0 |
-|---|---|
-| Certification | Conformance Claim, carrying a Status Label |
-| Self-Certification | a claim labelled `tested` |
-| Third-Party Certification | a claim labelled `independently reproduced` |
-| certification body, registry, revocation | none; a withdrawn claim is marked, never deleted |
-| "conforms to … self-certified on" | "claims … : <label>, <n> of <m> specified test IDs passed, <k> proposed test IDs not run; evidence at <URL>" |
-| 87 test IDs, unlabelled | 5 `specified`, 82 `proposed`; a proposed ID cannot be counted toward a claim |
-| Full: third-party certification | Full: independent reproduction of its specified test IDs |
-
-**Unreleased substrate-profile migration:** A conformance claim adds the
-substrate profile it is made under, by its versioned identifier, after the
-level. A published claim that names no substrate profile is restated with one
-or withdrawn; a claim on a substrate the set carries no profile for waits for
-that profile to enter the set. No wire change. Vocabulary: *Substrate Profile*
-is a new term with no predecessor; the software-substrate execution profile
-(#124) is its first instance.
-
-## 4. Toward 3.0.0 (unreleased)
-
-### 4.1 The composition limit
-
-Core gains L15: composition across requests is not yet required, and no
-conformant implementation may present a per-request limit as a bound on the
-combined consequence of several requests. Nothing in the evaluation changes.
-What changes is a claim: an implementation that has said its per-request limits
-bound combined consequence stops saying so, or composes consequences across
-requests and says that under its own status label. The published case set is
-the test, cited by name and tag.
-
-**Unreleased federation-crossing migration:** A federated deployment applies
-each signed factor to the Base Trust the sending zone attests, not to the
-foreign proof's E_trust, and computes its own Risk Factor; a gateway that
-copied a foreign E_trust through the factor changes its arithmetic. Any
-implementation of the forward or backward propagation formulas stops writing
-deltas into another zone's measure: it exports breach records and withdrawn
-attestations as exposure to every zone the subject has reached, exports a
-record that a reconciliation was anchored to the same zones, and admits
-positive attestations under a policy it declares. A zone attests for a subject
-only the standing earned within it, so a deployment keeps what it admitted at
-ingress apart from what the subject earned after. The terms *Forward
-Propagation*, *Backward Propagation* and *Trust Path* are retired; the mapping
-is in KTP-FEDERATION Section 7.4. A deployment that
-sponsors across a link records every such bond in the sponsor's home zone or
-the bond is void. No wire change to the Trust Proof; the trust-proof exchange
-response gains the attested and local quantities as shown in Transport.
-
-**Unreleased recognition migration:** A federation that conditions membership
-on a recognized local rule removes the condition or carries the rule into the
-agreement by amendment. A charter whose amendments have narrowed any class's
-standing to open, contest, or object restores it; the narrowing clauses are
-void. No wire change.
-
-**Unreleased hand-back migration:** Nothing changes for an implementation that
-does not declare the hand-back. A declarer adds the `hand_back` section to its
-deployment profile, naming each recipient's capacity binding, registers a hand-back template for each (subject,
-consequence class) before minting, and answers identities with no standing
-with one code and one body. Vocabulary: Hand-Back, Clearance, Lease,
-Consequence Class, Managed Identity, Unmanaged Identity, Delegator, Recourse
-and Hysteresis Ledger are new terms with no predecessors; `specifications/hand-back.md`
-is their home.
-
-**Unreleased Celestial degradation migration:** An implementation that offers
-KTP-CELESTIAL's exponential degradation curve computes its constant as `ln(2) /
-half_life`, so an Extended Trust Proof's e_trust halves every half-life. One
-coded to the text of v1.0.0 through v2.1.0, `ln(0.5) / half_life`, raised
-e_trust with time out of contact; its curve now falls. The linear and step
-curves are unchanged. No wire change.
-
-**Unreleased definitions migration (#182 §2):** Nothing on the wire changes.
-A document that cites a KTP term cites its home, the one Terminology entry
-that defines it, as the table below names it; an entry for the same term in
-any other document is a pointer and defines nothing. Read "autonomy" and
-"environmental stability" as the plain glosses of A ≤ E, never as the names
-of A and E. Count the Risk Factors as five weighted inputs and the Soul veto.
-Read a Green, Cyan, Blue or Deep Blue Zone as a Blue Zone at that Enforcement
-Class, with the requirements its section of KTP-ZONES sets. A change to the
-specification that affects privacy goes through the process in DECISIONS.md;
-there is no Privacy Working Group or Technical Committee to approve it.
-
-| v2.1.0 | 3.0.0 |
-|---|---|
-| Hibernation Mode, Enforce's head for the fifth tier | Hibernation (KTP-ENFORCE); "Hibernation Mode" points to it |
-| Blue Zone: "a network segment where KTP is fully enforced, including all seven Constitutional Laws" (Zones); "a network segment where KTP is enforced" (Core) | Blue Zone (KTP-ZONES): a zone in which KTP is enforced at a declared Enforcement Class; Blue also names one of the four classes |
-| Green Zone, Cyan Zone, Deep Blue Zone, each its own head (Zones; Green Zone also in Migration) | a Blue Zone at that Enforcement Class, with the requirements of its section of KTP-ZONES; each old head points to Blue Zone |
-| Constitutional Laws ("all seven", in the Deep Blue and Blue requirements) | the class profile; HISTORICAL |
-| Autonomy (A), Attenuation's head | Action Risk (A) (KTP-CORE); "autonomy" stays the law's plain gloss |
-| Environmental Stability (E), Attenuation's head | Effective Trust Score (E_trust) (KTP-CORE); "environmental stability" stays the law's plain gloss |
-| E_base, Attenuation's head | Base Trust (E_base) (KTP-CORE) |
-| "seven inputs"; Soul as "the seventh named measurement" | the Risk Factors (KTP-CORE): five weighted inputs and the Soul veto; Soul is never weighted |
-| Lineage: one agent's evolutionary history, Sponsored → Independent → Guarantor | Lineage (KTP-IDENTITY): a line of agents linked by sponsorship descent, each agent's stage in it, and the party a rule binds |
-| "the Guarantor threshold", intrinsic E_base 80 (KTP-IDENTITY Section 6.4); a stage-3 threshold of `intrinsic_E_base > 80` (Section 2.7 above) | one of the bond's closure conditions and no stage boundary: the stage derives from generation alone (KTP-IDENTITY Section 8.4) |
-| Proof of Resilience: an agent's successful transactions, weighted by the friction encountered | Proof of Resilience (KTP-IDENTITY): a subject's conduct under friction (successful acts, graceful degradation and correct recovery), each weighted by the friction under which it was made; routine operation under calm conditions (R <= 0.3) earns no Proof of Resilience attestation |
-| Attestation: issued by the Trust Oracle after a successful transaction (Audit), or confirming some fact about an agent or transaction (Oracle) | Attestation (KTP-ORACLE): a signed statement about a subject, an act or a crossing, by a party that witnessed it or, at the External Root, by the accountable party that stands behind the subject |
-| Legacy System: "predating KTP" (Legacy); "operating before KTP adoption" (Migration) | Legacy System (KTP-LEGACY): in use before this deployment adopted KTP |
-| Silent Veto: denial when A > E_trust (Core; Enforce adds "without human intervention or appeal"); "generates no appeal" and "no explanation beyond the numbers" (constitution, Article IV) | Silent Veto (KTP-ENFORCE): denial when A > E, for any subject; a correctly evaluated veto cannot be overridden, and explanation, review and factual correction remain available |
-| Soul Veto: denial when sovereignty constraints are violated (Core, Enforce) | Soul Veto (KTP-CORE): the denial when a declared framework finds a constraint violated or cannot answer, as KTP-SENSORS already required; Enforce's entry points to it |
-| Action Risk (A), Effective Trust Score (E_trust), Risk Factor (R), Trust Tier, Trajectory Chain, Sponsorship Bond, Adaptive Dormancy, Zeroth Law, Policy Decision Point (PDP), Policy Enforcement Point (PEP), Trust Proof and Threshold Signature, each defined in two documents | one definition each: Trust Tier, Adaptive Dormancy, PDP and PEP in KTP-ENFORCE, Sponsorship Bond in KTP-IDENTITY, Threshold Signature in KTP-CRYPTO, the rest in KTP-CORE; the other entry points to it |
-| Privacy Working Group reviews all changes (PBD-001); Technical Committee approval of a new purpose | the DECISIONS.md process; neither body was ever constituted |
-| no entry | Terminology entries for Trajectory, Risk Factors, Sponsorship, Mass, Context Signals, Kinetic Envelope, Episode, Admin Mode, Operator Mode, Analyst Mode and Observer Mode |

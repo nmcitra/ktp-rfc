@@ -1,6 +1,6 @@
 # Component Conformance Profiles
 
-**Status: unreleased normative companion.**
+**Status: normative companion, released in v3.0.0.**
 
 The key words MUST, MUST NOT, REQUIRED, SHOULD and MAY have BCP 14 meanings.
 

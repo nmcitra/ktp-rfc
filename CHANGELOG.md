@@ -30,7 +30,11 @@ recorded when found rather than held for the release that corrects them), and
 
 ---
 
-## Unreleased — capacity, risk, emergency authorization, Oracle consensus, trajectory signatures, readiness, human eligibility, nested zones, persons as subjects, the demand-side criticality input, conformance claims, the L11 direction rule, and the composition limit
+## 3.0.0 — Ostrom
+
+**Tag:** `v3.0.0` · **Date:** 2026-12-10 · **Previous:** 2.1.0 (`v2.1.0`, 2026-09-03)
+
+Capacity, risk, emergency authorization, Oracle consensus, trajectory signatures, readiness, human eligibility, nested zones, persons as subjects, the demand-side criticality input, conformance claims, the L11 direction rule, and the composition limit.
 
 ### Nested zones
 

@@ -1,0 +1,3225 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An Internet Governed by Structure, Not Policy">
+      
+      
+        <meta name="author" content="NMCITRA">
+      
+      
+        <link rel="canonical" href="https://nmcitra.github.io/ktp-rfc/rfcs/ktp-transport/">
+      
+      
+        <link rel="prev" href="../ktp-crypto/">
+      
+      
+        <link rel="next" href="../ktp-federation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>KTP-Transport - Kinetic Trust Protocol</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Crimson+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Crimson Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="slate" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kinetic-trust-protocol-ktp-transport-specification" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Kinetic Trust Protocol" class="md-header__button md-logo" aria-label="Kinetic Trust Protocol" data-md-component="logo">
+      
+  <img src="../../assets/nmcitra-logo-white.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kinetic Trust Protocol
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              KTP-Transport
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/nmcitra/ktp-rfc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nmcitra/ktp-rfc
+  </div>
+</a>
+      </div>
+    
+    
+      <div class="md-header__social">
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://chrisperkins505.medium.com/" target="_blank" rel="noopener" title="Medium" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M369.4 32c43.4 0 78.6 35.2 78.6 78.6v83.8c-1.9-.1-3.8-.2-5.7-.2h-.4c-10 0-22.3 2.4-31.1 6.8-10 4.6-18.7 11.5-26 20.6-11.8 14.6-18.9 34.3-20.6 56.4-.1.7-.1 1.3-.2 2s-.1 1.2-.1 1.9c-.1 1.2-.1 2.4-.1 3.6 0 1.9-.1 3.8 0 5.8 1.2 50.1 28.2 90.2 76.3 90.2 2.7 0 5.3-.1 7.9-.4v20.4c0 43.4-35.2 78.6-78.6 78.6L78.6 480C35.2 480 0 444.8 0 401.4V110.6C0 67.2 35.2 32 78.6 32zM82.3 138.9l.3.1c13.2 3 19.8 7.4 19.8 23.4v187.2c0 16-6.7 20.4-19.9 23.4l-.3.1v2.8H135v-2.8l-.3-.1c-13.2-3-19.9-7.4-19.9-23.4V173.3l86.1 202.5h4.9l88.6-208.2v186.6c-1.1 12.6-7.8 16.5-19.7 19.2l-.3.1v2.7h91.9v-2.7l-.3-.1c-11.9-2.7-18.7-6.6-19.9-19.2l-.1-191.8h.1c0-16 6.7-20.4 19.9-23.4l.3-.1v-2.7h-72.2l-67 157.4-67-157.4H82.3zM448 340.3c-25.1-7.4-43-35.1-41.2-67.8h41.1v67.8zm-6.4-135.6c2.3 0 4.4.3 6.4.9V263h-40.2c1.5-33.6 13.6-57.9 33.8-58.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://kinetictrust.substack.com/" target="_blank" rel="noopener" title="Substack" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08zM1.46 10.812V24L12 18.11 22.54 24V10.812zM22.54 0H1.46v2.836h21.08z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/cperkins2/" target="_blank" rel="noopener" title="LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:info@nmcitra.org" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20 8-8 5-8-5V6l8 5 8-5m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/nmcitra/ktp-rfc" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../learn/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Learn
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../specifications/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../implement/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Implement
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Kinetic Trust Protocol" class="md-nav__button md-logo" aria-label="Kinetic Trust Protocol" data-md-component="logo">
+      
+  <img src="../../assets/nmcitra-logo-white.png" alt="logo">
+
+    </a>
+    Kinetic Trust Protocol
+  </label>
+  
+    <div class="ktp-nav__path">
+      
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../specifications/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Specifications
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    RFCs
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+    </div>
+  
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nmcitra/ktp-rfc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nmcitra/ktp-rfc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../learn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/core-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/risk-factors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/telemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk & Deflation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/constitution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constitution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learn/use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../specifications/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specifications/blue-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specifications/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/kinetic-envelope.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kinetic Envelope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/deployment-profile.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/emergency-capability.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Capabilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/oracle-consensus.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle Consensus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/trajectory-signatures.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trajectory Signatures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/operational-readiness.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operational Readiness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/human-eligibility.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Human Eligibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/blob/main/specifications/privacy-evidence.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFCs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RFCs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-crypto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Transport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-federation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Federation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Sensors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-human/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Human
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-enforce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Enforce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-repair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Repair
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-legacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Legacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-conformance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Conformance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Governance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Threat Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-attenuation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Attenuation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-celestial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Celestial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Oracle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-relational/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Relational
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-emergency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Emergency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ktp-deprecation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KTP-Deprecation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/nmcitra/ktp-rfc/tree/main/schemas" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../implement/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Implement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implement/trust-flow-viewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Flow Viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implement/experience-calculator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experience Calculator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implement/developer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implement/api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implement/sdks-and-libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDKs & Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implement/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/nmcitra/ktp-rfc/edit/main/docs/rfcs/ktp-transport.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="kinetic-trust-protocol-ktp-transport-specification">Kinetic Trust Protocol (KTP) - Transport Specification<a class="headerlink" href="#kinetic-trust-protocol-ktp-transport-specification" title="Permanent link">&para;</a></h1>
+<p>This document specifies the transport layer for the Kinetic Trust Protocol (KTP). It defines wire formats, API endpoints, message serialization, transport security requirements, and real-time communication patterns.</p>
+<p>The specification covers the Trust Oracle API, Policy Enforcement Point protocols, Flight Recorder submission, Federation messaging, and sensor data transport.</p>
+<h1 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h1>
+<p>The transport layer connects KTP components: Trust Oracles, Policy Enforcement Points, agents, sensors, and Flight Recorders. Without standardized transport, implementations cannot interoperate.</p>
+<p>This specification defines:</p>
+<ul>
+<li>Wire formats for all KTP messages</li>
+<li>API endpoints for all KTP services</li>
+<li>Real-time protocols for Trust Score updates</li>
+<li>Transport security requirements</li>
+<li>Performance expectations</li>
+</ul>
+<h2 id="design-principles">Design Principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
+<p>KTP transport follows these principles:</p>
+<ol>
+<li>
+<p>STANDARD PROTOCOLS Build on HTTP/2, gRPC, WebSocket—not custom protocols. Leverage existing infrastructure and tooling.</p>
+</li>
+<li>
+<p>CANONICAL BASE Native v3 uses JSON and exact signed JWS artifacts. Alternative encodings require a separately published, versioned interoperability profile; an implementation preference cannot select a different semantic model.</p>
+</li>
+<li>
+<p>LOW LATENCY Trust Score updates must propagate in milliseconds. Design for real-time, not batch.</p>
+</li>
+<li>
+<p>DEFENSE IN DEPTH Transport security (TLS) is mandatory. Application-layer signatures provide additional protection.</p>
+</li>
+<li>
+<p>GRACEFUL DEGRADATION Network failures should not cause security failures. Fail closed when Trust Oracle is unreachable.</p>
+</li>
+</ol>
+<h2 id="requirements-language">Requirements Language<a class="headerlink" href="#requirements-language" title="Permanent link">&para;</a></h2>
+<p>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174].</p>
+<h1 id="terminology">Terminology<a class="headerlink" href="#terminology" title="Permanent link">&para;</a></h1>
+<p>Request-Response: Synchronous communication pattern where client sends request and waits for response.</p>
+<p>Streaming: Continuous flow of messages over persistent connection.</p>
+<p>Push: Server-initiated message delivery to subscribed clients.</p>
+<p>Wire Format: Binary or text encoding of messages for transmission.</p>
+<p>Endpoint: URL path that accepts specific request types.</p>
+<h1 id="transport-overview">Transport Overview<a class="headerlink" href="#transport-overview" title="Permanent link">&para;</a></h1>
+<h2 id="communication-patterns">Communication Patterns<a class="headerlink" href="#communication-patterns" title="Permanent link">&para;</a></h2>
+<p>KTP uses four communication patterns:</p>
+<ol>
+<li>
+<p>REQUEST-RESPONSE (HTTP/gRPC) -  Trust Proof requests -  Agent registration -  Administrative operations</p>
+</li>
+<li>
+<p>STREAMING (WebSocket/gRPC streams) -  Real-time Trust Score updates -  Sensor data feeds -  Federation heartbeats</p>
+</li>
+<li>
+<p>PUSH (Server-Sent Events/WebSocket) -  Trust Proof invalidation -  Emergency broadcasts -  Key revocation notices</p>
+</li>
+<li>
+<p>ASYNC SUBMISSION (HTTP POST) -  Flight Recorder entries -  Batch sensor data -  Trajectory updates</p>
+</li>
+</ol>
+<h2 id="protocol-stack">Protocol Stack<a class="headerlink" href="#protocol-stack" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>+---------------+------------------------+--------------+
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>| Layer         | Options                | Required     |
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>+---------------+------------------------+--------------+
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>| Application   | KTP messages           | Yes          |
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>| Serialization | JSON / exact JWS       | Required     |
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>| API binding   | HTTP JSON/JWS base     | Required     |
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>| Session       | HTTP/2 / WebSocket     | Per pattern  |
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>| Security      | TLS 1.3                | Yes          |
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>| Transport     | TCP                    | Yes          |
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>| Network       | IPv4 / IPv6            | Yes          |
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>+---------------+------------------------+--------------+
+</code></pre></div>
+<p>Minimum viable implementation:</p>
+<ul>
+<li>JSON over REST over HTTP/2 over TLS 1.3</li>
+</ul>
+<p>Alternative performance encodings and streaming bindings are not substitutes
+for the base profile. Their use for native artifacts requires the separately
+published profiles described in specifications/native-transport.md.</p>
+<h2 id="port-assignments">Port Assignments<a class="headerlink" href="#port-assignments" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>+---------------------+--------------+------------+--------------+
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>| Service             | Default Port | Protocol   | TLS Required |
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>+---------------------+--------------+------------+--------------+
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>| Trust Oracle API    | 8443         | HTTPS      | Yes          |
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>| Trust Oracle gRPC   | 8444         | gRPC       | Yes          |
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>| PEP Authorization   | 8445         | gRPC       | Yes          |
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>| Sensor Aggregator   | 8446         | HTTPS/gRPC | Yes          |
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>| Flight Recorder     | 8447         | HTTPS      | Yes          |
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>| Federation Gateway  | 8448         | HTTPS/gRPC | Yes          |
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>| WebSocket (updates) | 8449         | WSS        | Yes          |
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>+---------------------+--------------+------------+--------------+
+</code></pre></div>
+<p>All ports use TLS. Unencrypted transport is NOT permitted. The gRPC entries
+are historical port conventions, not native-v3 message profiles or requirements
+to implement a protobuf service. A port number does not negotiate an encoding.</p>
+<h1 id="message-serialization">Message Serialization<a class="headerlink" href="#message-serialization" title="Permanent link">&para;</a></h1>
+<p>Native v3 MUST support the <code>ktp-json-jws-v1</code> base profile in
+<a href="../specifications/native-transport.md">Native JSON/JWS Transport</a>. Its <code>v1</code>
+versions this transport profile, not KTP semantics or an HTTP API. The installed
+immutable KTP release identifies the owning artifact contracts. All base
+requests and results MUST satisfy those contracts and the matching schemas;
+Transport does not define parallel copies of their fields.</p>
+<p>Trust Proofs remain exact signed compact JWS bytes. A decoded map, translated
+message or re-encoded payload MUST NOT replace them. Ordinary requests and
+associations follow request-binding.md; portable evaluation and its signed
+boundary carrier follow decision-geometry.md. HTTP status, content negotiation,
+a transport label and a valid proof alone never supply execution permission.</p>
+<p>The v2.1 protobuf, abbreviated OpenAPI, flat proof and authorization enum are
+legacy only. Their definitions remain at the immutable release and in the
+migration references, not as native-v3 examples in this specification.</p>
+<h2 id="json-format">JSON Format<a class="headerlink" href="#json-format" title="Permanent link">&para;</a></h2>
+<p>JSON (RFC 8259) is the required base format for JSON artifacts.</p>
+<p>UTF-8, strict parsing, finite numeric bounds, duplicate-member rejection and
+canonical bytes follow each owning artifact contract. In particular, signed
+claims use their specified NumericDate fields and binary fields use their
+specified encodings; generic ISO dates or Base64 conventions MUST NOT override
+an artifact schema. Content-Type is application/json for JSON bodies and
+application/ktp-trust-proof+jwt for a bare canonical Trust Proof. A signed
+Decision Geometry carrier is a compact JWS with its own protected purpose,
+not a JSON copy of its claims. The base profile defines its carriage below.</p>
+<p>Complete positive and negative artifact examples are the owning signed proof,
+request-binding and Decision Geometry suites. Ellipses or decoded REST summaries
+are not alternative complete wire examples.</p>
+<h2 id="cbor-format">CBOR Format<a class="headerlink" href="#cbor-format" title="Permanent link">&para;</a></h2>
+<p>CBOR does not define an alternative native-v3 proof, ordinary request or
+evaluation format in this specification. A binary encoding MUST NOT rewrite
+signed JWS bytes or silently translate the canonical artifacts. Native artifact
+use requires a separately versioned mapping profile with complete artifacts
+and interoperability vectors. Independent sensor telemetry encodings remain
+subject to their own sensor contract; they do not authorize an action.</p>
+<h2 id="protocol-buffers">Protocol Buffers<a class="headerlink" href="#protocol-buffers" title="Permanent link">&para;</a></h2>
+<p>The old <code>ktp.v1</code> protobuf package is the legacy v2.1 transport profile, not a
+native-v3 message definition. It is available only through the immutable
+<a href="https://github.com/nmcitra/ktp-rfc/blob/v2.1.0/rfc-src/ktp-transport.md#protocol-buffers">v2.1.0 Transport source</a>.
+It MUST NOT be recommended, selected, mechanically renamed or decoded as native
+v3. No replacement protobuf or gRPC schema is defined by this specification.</p>
+<p>A future profile requires its own name/version, complete machine-readable
+artifacts, deterministic mapping to the owning canonical schemas, a named
+builder and positive/negative interoperability vectors. It MUST preserve all
+five named weighted Risk Factors, separately declared demand criticality,
+Soul as an independent gate, complete exact
+signed proof bytes, and supervision plus tightenedConstraints. A derived
+authorization verb is not a stored normative result.</p>
+<h2 id="format-negotiation">Format Negotiation<a class="headerlink" href="#format-negotiation" title="Permanent link">&para;</a></h2>
+<p>Peers MUST establish the KTP release, named transport profile and supported
+artifact contracts from authenticated configuration or explicit authenticated
+negotiation before using native artifacts. The base is <code>ktp-json-jws-v1</code>; its
+version is independent of API paths such as <code>/api/v1</code> or <code>/v1</code>. The complete
+namespace inventory and rejection cases are in specifications/native-transport.md
+and specifications/conformance/native-transport-v1.json.</p>
+<p>HTTP Accept and Content-Type select representation, not semantic versions.
+application/json does not make legacy payload members native. A bare Trust
+Proof uses application/ktp-trust-proof+jwt; a bare Decision Geometry carrier
+uses application/jose and its independently checked protected purpose. A JSON
+wrapper, when explicitly defined by an installed binding, MUST preserve the
+exact compact JWS string and all canonical request/association bytes.</p>
+<p>An unsupported Accept selection cannot trigger legacy or protobuf fallback;
+a server rejects it (406 for an unacceptable response representation, 415 for
+an unsupported request media type). An ambiguous version, unknown profile or
+mismatched artifact contract MUST fail before any authority is inferred.
+Implementation API routing or a content-type header cannot override that gate.</p>
+<h1 id="transport-security">Transport Security<a class="headerlink" href="#transport-security" title="Permanent link">&para;</a></h1>
+<h2 id="tls-requirements">TLS Requirements<a class="headerlink" href="#tls-requirements" title="Permanent link">&para;</a></h2>
+<p>All KTP communication MUST use TLS 1.3 (RFC 8446).</p>
+<p>TLS 1.2 MAY be accepted for legacy compatibility but is NOT RECOMMENDED.</p>
+<p>TLS 1.1 and earlier MUST NOT be used.</p>
+<p>Cipher suite requirements:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>+-------+------------------------------------------------------+
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>| Level | Required Cipher Suites                               |
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>+-------+------------------------------------------------------+
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>| 1     | TLS_AES_128_GCM_SHA256                               |
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>| 2     | TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256 |
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>| 3     | TLS_AES_256_GCM_SHA384                               |
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>+-------+------------------------------------------------------+
+</code></pre></div>
+<p>Certificate requirements:</p>
+<ul>
+<li>ECDSA with P-256 or P-384, or EdDSA with Ed25519</li>
+<li>RSA SHOULD NOT be used for new deployments</li>
+<li>Certificate validity: Maximum 1 year</li>
+<li>OCSP stapling RECOMMENDED</li>
+</ul>
+<h2 id="mutual-tls">Mutual TLS<a class="headerlink" href="#mutual-tls" title="Permanent link">&para;</a></h2>
+<p>Mutual TLS (mTLS) is REQUIRED for:</p>
+<ul>
+<li>Oracle-to-Oracle communication</li>
+<li>PEP-to-Oracle communication</li>
+<li>Federation gateway communication</li>
+</ul>
+<p>Mutual TLS is RECOMMENDED for:</p>
+<ul>
+<li>Agent-to-Oracle communication (alternative: bearer token)</li>
+<li>Sensor-to-Aggregator communication</li>
+</ul>
+<p>Client certificate validation:</p>
+<ol>
+<li>Verify certificate chain to trusted CA</li>
+<li>Check certificate not revoked (OCSP or CRL)</li>
+<li>Extract agent/component identity from certificate</li>
+<li>Validate identity against KTP agent registry</li>
+</ol>
+<h2 id="certificate-requirements">Certificate Requirements<a class="headerlink" href="#certificate-requirements" title="Permanent link">&para;</a></h2>
+<p>KTP uses a dedicated PKI for component authentication.</p>
+<p>Certificate fields:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>+--------------------+---------------------------------------------+
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>| Field              | Content                                     |
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>+--------------------+---------------------------------------------+
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>| Subject CN         | Component identifier                        |
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>| Subject O          | Zone identifier                             |
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>| Subject OU         | Component type (oracle, pep, agent, sensor) |
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>| SAN DNS            | Component hostname(s)                       |
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>| SAN URI            | KTP identifier (e.g., ktp:agent:...)        |
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>| Extended Key Usage | serverAuth, clientAuth                      |
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>+--------------------+---------------------------------------------+
+</code></pre></div>
+<p>Example certificate subject:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>   CN=oracle-alpha-1, O=zone-alpha, OU=oracle
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>   SAN: DNS:oracle-alpha-1.ktp.example.com
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        URI:ktp:oracle:zone-alpha:oracle-alpha-1
+</code></pre></div>
+<h1 id="trust-oracle-api">Trust Oracle API<a class="headerlink" href="#trust-oracle-api" title="Permanent link">&para;</a></h1>
+<h2 id="api-overview">API Overview<a class="headerlink" href="#api-overview" title="Permanent link">&para;</a></h2>
+<p>The Trust Oracle API provides:</p>
+<ul>
+<li>Trust Proof issuance and validation</li>
+<li>Agent registration and management</li>
+<li>Context Signal queries</li>
+<li>Administrative operations</li>
+</ul>
+<p>Base URL: https://oracle.zone.example.com:8443/api/v1</p>
+<p>Here <code>v1</code> is the HTTP API route version only. Endpoint paths below are relative
+to the deployment origin and illustrate the same API namespace; deployments
+MUST publish their exact route mapping rather than concatenate <code>/api/v1</code> and
+<code>/v1</code> prefixes. Neither route selects a KTP release or transport profile.
+Administrative/sensor examples below are API views, not alternative proof,
+ordinary-request or normative decision schemas.</p>
+<p>Authentication:</p>
+<ul>
+<li>mTLS client certificate (preferred)</li>
+<li>Bearer token (JWT signed by Oracle)</li>
+</ul>
+<p>All responses include:</p>
+<ul>
+<li>X-KTP-Request-ID: Unique request identifier</li>
+<li>X-KTP-Zone-ID: Responding zone</li>
+<li>X-KTP-Oracle-ID: Responding Oracle node</li>
+</ul>
+<h2 id="trust-proof-endpoints">Trust Proof Endpoints<a class="headerlink" href="#trust-proof-endpoints" title="Permanent link">&para;</a></h2>
+<h3 id="request-trust-proof">Request Trust Proof<a class="headerlink" href="#request-trust-proof" title="Permanent link">&para;</a></h3>
+<p>POST /v1/trust-proofs</p>
+<p>Request a new Trust Proof for an agent.</p>
+<p>Request: { "agent_id": "agent:guarantor:7gen:optimized:a1b2c3d4", "validity_seconds": 10, "include_context": true }</p>
+<p>A native v3 response carries the exact compact JWS from
+<a href="../specifications/trust-proof.md">Canonical Trust Proof Contract</a>. Any decoded
+summary is an unauthoritative view and MUST NOT substitute for those signed
+bytes. Complete response-proof examples are the canonical signed fixtures;
+this section defines no alternative claims object. Request options such as
+include_context MUST NOT omit a claim required by the canonical schema.</p>
+<p>Response (403 Forbidden): { "error": { "code": "AGENT_HIBERNATING", "message": "Agent is in hibernation mode", "details": { "e_trust": 15, "required_tier": "observer" } } }</p>
+<h3 id="validate-trust-proof">Validate Trust Proof<a class="headerlink" href="#validate-trust-proof" title="Permanent link">&para;</a></h3>
+<p>POST /v1/trust-proofs/validate</p>
+<p>Validate an existing Trust Proof.</p>
+<p>Request: { "jws": "eyJhbGciOiJFZERTQSI...", "expected_agent_id": "agent:guarantor:7gen:optimized:a1b2c3d4", "minimum_tier": "analyst" }</p>
+<p>Native proof validation follows <a href="../specifications/trust-proof.md#5-ordered-verification-and-stable-reasons">trust-proof.md, Section 5</a>. Its stable
+reason and validity/gate result are distinct: a valid veto or undetermined
+assertion cannot authorize execution. These proof-validation results are not
+an action authorization response; request association follows
+specifications/request-binding.md.</p>
+<h3 id="refresh-trust-proof">Refresh Trust Proof<a class="headerlink" href="#refresh-trust-proof" title="Permanent link">&para;</a></h3>
+<p>POST /v1/trust-proofs/{proof_id}/refresh</p>
+<p>Refresh an existing Trust Proof with updated context.</p>
+<p>A successful native refresh returns a newly issued canonical compact JWS;
+it does not amend or extend the old signed proof.</p>
+<h3 id="revoke-trust-proof">Revoke Trust Proof<a class="headerlink" href="#revoke-trust-proof" title="Permanent link">&para;</a></h3>
+<p>DELETE /v1/trust-proofs/{proof_id}</p>
+<p>Explicitly revoke a Trust Proof before expiration.</p>
+<p>Response (204 No Content)</p>
+<h2 id="agent-endpoints">Agent Endpoints<a class="headerlink" href="#agent-endpoints" title="Permanent link">&para;</a></h2>
+<h3 id="register-agent">Register Agent<a class="headerlink" href="#register-agent" title="Permanent link">&para;</a></h3>
+<p>POST /v1/agents</p>
+<p>Register a new agent with the Trust Oracle.</p>
+<p>Request: { "agent_id": "agent:sponsored:acme-deploy:aria:7f8a9b2c", "public_key": "base64...", "algorithm": "eddsa-ed25519", "sponsor_id": "agent:guarantor:5gen:acme-deploy:1234abcd", "lineage": { "type": "sponsored", "generation": 0 }, "metadata": { "name": "Aria", "purpose": "Data processing agent", "owner": "team- data-eng" } }</p>
+<p>Response (201 Created): { "agent_id": "agent:sponsored:acme- deploy:aria:7f8a9b2c", "initial_e_base": 25, "initial_tier": "observer", "sponsorship_bond": { "bond_id": "bond-uuid-12345", "sponsor_stake": 8.7, "expires_at": "2026-11-25T00:00:00Z" }, "credential": { ... agent credential ... } }</p>
+<h3 id="get-agent">Get Agent<a class="headerlink" href="#get-agent" title="Permanent link">&para;</a></h3>
+<p>GET /v1/agents/{agent_id}</p>
+<p>Retrieve agent information.</p>
+<p>Response (200 OK): { "agent_id": "agent:guarantor:7gen:optimized:a1b2c3d4", "lineage": { "type": "guarantor", "generation": 7 }, "current_e_base": 87, "current_e_trust": 74, "current_tier": "operator", "trajectory_summary": { "transaction_count": 1547832, "resilience_score": 12500, "oldest_record": "2024-01-15T10:00:00Z" }, "public_key": "base64...", "key_algorithm": "eddsa-ed25519" }</p>
+<h3 id="update-agent">Update Agent<a class="headerlink" href="#update-agent" title="Permanent link">&para;</a></h3>
+<p>PATCH /v1/agents/{agent_id}</p>
+<p>Update agent metadata or rotate keys.</p>
+<p>Request: { "rotate_key": true, "new_public_key": "base64...", "new_algorithm": "eddsa-ed25519", "metadata": { "purpose": "Updated purpose" } }</p>
+<p>Response (200 OK): { "agent_id": "...", "key_rotation": { "previous_key_id": "key-old", "new_key_id": "key-new", "grace_period_ends": "2025-11-26T12:00:00Z" } }</p>
+<h3 id="deregister-agent">Deregister Agent<a class="headerlink" href="#deregister-agent" title="Permanent link">&para;</a></h3>
+<p>DELETE /v1/agents/{agent_id}</p>
+<p>Deregister an agent (administrative action).</p>
+<p>Response (204 No Content)</p>
+<h2 id="context-signal-endpoints">Context Signal Endpoints<a class="headerlink" href="#context-signal-endpoints" title="Permanent link">&para;</a></h2>
+<h3 id="get-current-context">Get Current Context<a class="headerlink" href="#get-current-context" title="Permanent link">&para;</a></h3>
+<p>GET /v1/context</p>
+<p>Retrieve current zone-wide Context Signals.</p>
+<p>Response (200 OK): { "zone_id": "zone:alpha", "timestamp": "2025-11-25T12:00:00Z", "context": { "evidence_density": 0.12, "trust_trend": 0.08, "adversarial_pressure": 0.22, "update_resistance": 0.18, "attestation_coverage": 0.10, "soul": 0 }, "risk_factor": 0.15, "trend": { "direction": "improving", "velocity": -0.02 } }</p>
+<h3 id="get-context-history">Get Context History<a class="headerlink" href="#get-context-history" title="Permanent link">&para;</a></h3>
+<p>GET /v1/context/history?start=2025-11-25T11:00:00Z&amp;end=2025-11-25T12: 00:00Z&amp;interval=60</p>
+<p>Response (200 OK): { "zone_id": "zone:alpha", "interval_seconds": 60, "data_points": [ { "timestamp": "2025-11-25T11:00:00Z", "context": { ... }, "risk_factor": 0.18 }, { "timestamp": "2025-11-25T11:01:00Z", "context": { ... }, "risk_factor": 0.17 }, ... ] }</p>
+<h2 id="administrative-endpoints">Administrative Endpoints<a class="headerlink" href="#administrative-endpoints" title="Permanent link">&para;</a></h2>
+<h3 id="health-check">Health Check<a class="headerlink" href="#health-check" title="Permanent link">&para;</a></h3>
+<p>GET /v1/health</p>
+<p>Response (200 OK): { "status": "healthy", "oracle_id": "oracle- alpha-1", "zone_id": "zone:alpha", "mesh_status": { "connected_oracles": 5, "threshold_met": true }, "timestamp": "2025-11-25T12:00:00Z" }</p>
+<p>The legacy threshold_met field reports signing-threshold availability only. Connected-node counts and a healthy status MUST NOT authorize protected-state commitments or substitute for authenticated consensus evidence. A mesh MUST establish the installed membership, decision quorum, and required protocol evidence under specifications/oracle-consensus.md. In the default N = 5, f = 1 deployment, q = 4 distinct members are required for protected-state decisions; three available signers do not satisfy that decision quorum.</p>
+<h3 id="get-oracle-status">Get Oracle Status<a class="headerlink" href="#get-oracle-status" title="Permanent link">&para;</a></h3>
+<p>GET /v1/status</p>
+<p>Response (200 OK): { "oracle_id": "oracle-alpha-1", "zone_id": "zone:alpha", "version": "1.0.0", "uptime_seconds": 864000, "statistics": { "proofs_issued_24h": 15000000, "agents_registered": 5432, "current_rps": 250 }, "key_info": { "current_key_id": "oracle- zone-alpha-2025-001", "key_expires_at": "2027-01-01T00:00:00Z", "threshold": "3-of-5" } }</p>
+<p>The key_info.threshold field and threshold values embedded in algorithm identifiers describe cryptographic signing configuration. Implementations claiming mesh agreement MUST separately make the authenticated consensus declaration and installed configuration available as required by specifications/oracle-consensus.md. Proof issuers and honest signers MUST verify applicable committed standing; consumers relying on mesh agreement MUST verify the required evidence and binding to the returned result under the selected protocol. A status response or threshold signature alone does not establish that binding. Protocol-native evidence or a protected envelope MUST bind the zone, installed configuration digest and epoch, view, phase/purpose, sequence/checkpoint position, predecessor/state, and operation or control-payload digest; the named protocol version defines the canonical encoding and evidence format.</p>
+<h3 id="get-public-keys">Get Public Keys<a class="headerlink" href="#get-public-keys" title="Permanent link">&para;</a></h3>
+<p>GET /v1/keys</p>
+<p>Response (200 OK): { "zone_id": "zone:alpha", "keys": [ { "key_id": "oracle-zone-alpha-2025-001", "algorithm": "threshold-frost- ed25519-3of5", "public_key": "base64...", "valid_from": "2025-01-01T00:00:00Z", "valid_until": "2027-01-01T00:00:00Z", "status": "active" }, { "key_id": "oracle-zone-alpha-2024-001", "algorithm": "threshold-frost-ed25519-3of5", "public_key": "base64...", "valid_from": "2024-01-01T00:00:00Z", "valid_until": "2025-01-31T00:00:00Z", "status": "grace_period" } ] }</p>
+<h1 id="policy-enforcement-point-protocol">Policy Enforcement Point Protocol<a class="headerlink" href="#policy-enforcement-point-protocol" title="Permanent link">&para;</a></h1>
+<h2 id="pep-oracle-communication">PEP-Oracle Communication<a class="headerlink" href="#pep-oracle-communication" title="Permanent link">&para;</a></h2>
+<p>PEPs communicate with Oracles for:</p>
+<ol>
+<li>Trust Proof validation</li>
+<li>Authorization decisions (when proof absent)</li>
+<li>Trust Proof caching and refresh</li>
+<li>Revocation list updates</li>
+</ol>
+<p>Communication modes:</p>
+<p>INLINE: PEP makes synchronous call to Oracle for each request</p>
+<ul>
+<li>Simple but adds latency</li>
+<li>Suitable for low-volume, high-security contexts</li>
+</ul>
+<p>CACHED: PEP caches Trust Proofs and validates locally</p>
+<ul>
+<li>Low latency</li>
+<li>Requires cache invalidation protocol</li>
+<li>Suitable for high-volume contexts</li>
+</ul>
+<p>SIDECAR: Separate process manages Oracle communication</p>
+<ul>
+<li>Decoupled from application</li>
+<li>Suitable for service mesh deployments</li>
+</ul>
+<h2 id="authorization-request">Authorization Request<a class="headerlink" href="#authorization-request" title="Permanent link">&para;</a></h2>
+<p>Native v3 ordinary software evaluation MUST use the canonical request and
+association schemas of <a href="../specifications/request-binding.md">Ordinary Request and Trust Proof Association</a>,
+with the exact complete compact Trust Proof. An authenticated adapter maps the
+actual invocation into the complete canonical body; arbitrary transport
+headers, omitted defaults, decoded proof summaries or caller-supplied digests
+cannot change the evaluated request. The companion fixes preimages and failures
+across transports. No legacy request-message or abbreviated OpenAPI sketch
+is accepted as an alternative canonical request. The <code>/v1/authorize</code> route is
+an API route version, not a KTP semantic version. The authenticated binding MUST
+identify where the complete compact proof is carried and bind it to the actual
+canonical request; an arbitrary caller-selected header is insufficient.</p>
+<h2 id="authorization-response">Authorization Response<a class="headerlink" href="#authorization-response" title="Permanent link">&para;</a></h2>
+<p>The normative evaluation result is supervision plus tightenedConstraints,
+recorded in the canonical Decision Geometry of
+<a href="../specifications/decision-geometry.md">Decision Geometry</a>. A local association
+is an unsigned prerequisite. A decision crossing a trust boundary MUST use the
+separately purpose-typed signed Decision Geometry carrier covering the complete
+body, both exact request/proof digests and evaluation context.</p>
+<p>Consumers MUST check key role, installed profile, actual invocation binding,
+current validity, replay and all other restrictions before use. A bare carrier
+uses application/jose; its protected purpose distinguishes it from a Trust
+Proof. Neither carrier validity, an HTTP success status, a copied score nor
+an ALLOWED/DENIED/DEFERRED enum is execution permission. Product-derived verbs
+MUST NOT replace the normative result or remove constraints.</p>
+<p>The legacy authorization enum, protobuf service and flat HTTP result examples
+remain only at v2.1.0. No asynchronous deferral, retry, callback or execution
+receipt format is introduced here.</p>
+<h2 id="inline-vs-sidecar-modes">Inline vs. Sidecar Modes<a class="headerlink" href="#inline-vs-sidecar-modes" title="Permanent link">&para;</a></h2>
+<h3 id="inline-mode">Inline Mode<a class="headerlink" href="#inline-mode" title="Permanent link">&para;</a></h3>
+<p>Application embeds PEP logic directly:</p>
+<p>Application          Trust Oracle |                     | |-- AuthzRequest ----&gt;| |&lt;--- AuthzResponse --| |                     | | (proceed or deny)   |</p>
+<p>Latency: 1-5ms typical Use when: Simplicity preferred, low-volume</p>
+<h3 id="sidecar-mode">Sidecar Mode<a class="headerlink" href="#sidecar-mode" title="Permanent link">&para;</a></h3>
+<p>Separate PEP process (e.g., Envoy filter):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Application     PEP Sidecar     Trust Oracle |               |
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>| |-- Request ---&gt;|                | |               |-- AuthzReq
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>---&gt;| |               |&lt;-- AuthzResp --| |&lt;-- Response --|
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>| |               |                |
+</code></pre></div>
+<p>Additional latency: 0.5-1ms for IPC Use when: Service mesh, polyglot environment</p>
+<h1 id="real-time-communication">Real-Time Communication<a class="headerlink" href="#real-time-communication" title="Permanent link">&para;</a></h1>
+<h2 id="websocket-endpoints">WebSocket Endpoints<a class="headerlink" href="#websocket-endpoints" title="Permanent link">&para;</a></h2>
+<p>WebSocket provides bidirectional real-time communication.</p>
+<p>Endpoint: wss://oracle.zone.example.com:8449/v1/ws</p>
+<p>Connection handshake includes:</p>
+<ul>
+<li>TLS client certificate (mTLS)</li>
+<li>An explicitly selected, separately published native streaming profile</li>
+</ul>
+<p>The old Sec-WebSocket-Protocol token <code>ktp.v1</code> denotes the legacy stream binding
+and MUST NOT negotiate native v3. This specification assigns no replacement stream
+subprotocol. The message/event sketches below describe notification patterns,
+not a complete native streaming profile. Notifications are hints only; they
+MUST NOT establish fresh authority, substitute for canonical proof/decision
+validation or extend an existing proof's expiry.
+- Authorization header with agent credential</p>
+<p>Message format:</p>
+<p>{ "type": "message_type", "id": "message-id", "timestamp": "2025-11-25T12:00:00Z", "payload": { ... } }</p>
+<p>Message types:</p>
+<p>Client → Server:</p>
+<ul>
+<li>subscribe: Subscribe to updates</li>
+<li>unsubscribe: Unsubscribe from updates</li>
+<li>ping: Keep-alive</li>
+</ul>
+<p>Server → Client:</p>
+<ul>
+<li>trust_update: Trust Score changed</li>
+<li>proof_invalidated: Trust Proof revoked</li>
+<li>context_update: Context Signals changed</li>
+<li>emergency: Emergency broadcast</li>
+<li>pong: Keep-alive response</li>
+</ul>
+<h3 id="subscribe-to-trust-updates">Subscribe to Trust Updates<a class="headerlink" href="#subscribe-to-trust-updates" title="Permanent link">&para;</a></h3>
+<p>Client sends: { "type": "subscribe", "id": "sub-001", "payload": { "subscriptions": [ { "type": "agent_trust", "agent_id": "agent:guarantor:7gen:optimized:a1b2c3d4" }, { "type": "zone_context" } ] } }</p>
+<p>Server confirms: { "type": "subscribe_ack", "id": "sub-001", "payload": { "subscription_ids": ["sub-agent-12345", "sub- context-67890"] } }</p>
+<h3 id="trust-update-message">Trust Update Message<a class="headerlink" href="#trust-update-message" title="Permanent link">&para;</a></h3>
+<p>Server pushes when Trust Score changes:</p>
+<p>{ "type": "trust_update", "id": "update-12345", "timestamp": "2025-11-25T12:00:05Z", "payload": { "agent_id": "agent:guarantor:7gen:optimized:a1b2c3d4", "previous_e_trust": 74, "current_e_trust": 73, "previous_tier": "operator", "current_tier": "operator", "tier_changed": false, "trigger": "context_degradation" } }</p>
+<h2 id="server-sent-events">Server-Sent Events<a class="headerlink" href="#server-sent-events" title="Permanent link">&para;</a></h2>
+<p>SSE provides server-to-client streaming over HTTP.</p>
+<p>Endpoint: GET /v1/events</p>
+<p>Query parameters:</p>
+<ul>
+<li>agent_id: Filter to specific agent</li>
+<li>types: Comma-separated event types</li>
+</ul>
+<p>Example: GET /v1/events?types=trust_update,emergency</p>
+<p>Response (text/event-stream):</p>
+<p>event: trust_update id: update-12345 data: {"agent_id":"agent:guarantor:7gen:...","current_e_trust":71}</p>
+<p>event: context_update id: context-67890 data: {"risk_factor":0.18,"trend":"degrading"}</p>
+<p>SSE is simpler than WebSocket but unidirectional. Use when: Client only needs to receive updates, not send.</p>
+<h2 id="grpc-streaming">gRPC Streaming<a class="headerlink" href="#grpc-streaming" title="Permanent link">&para;</a></h2>
+<p>The v2.1 gRPC service/message definitions are legacy. A future native gRPC
+streaming binding requires the separately published named profile, complete
+machine-readable definitions and vectors described above. HTTP/JSON base
+support is mandatory regardless of any optional future streaming support.</p>
+<h2 id="trust-proof-push">Trust Proof Push<a class="headerlink" href="#trust-proof-push" title="Permanent link">&para;</a></h2>
+<p>Trust Oracles can push updated Trust Proofs to agents:</p>
+<ol>
+<li>Agent subscribes via WebSocket or gRPC stream</li>
+<li>Oracle detects Trust Score change</li>
+<li>Oracle pushes new Trust Proof</li>
+<li>Agent updates cached proof</li>
+</ol>
+<p>Delivery can be delayed, lost, duplicated or reordered. Receiving an update
+MUST NOT imply current validity; consumers validate the complete newly issued
+compact JWS under <a href="../specifications/trust-proof.md">trust-proof.md</a> and cannot extend old authority.
+No flat <code>proof</code> object accompanies or substitutes for those exact signed bytes.
+A native push binding MUST define its complete envelope and authenticated
+profile separately; the old abbreviated push sketch is not a native schema.</p>
+<h1 id="sensor-data-transport">Sensor Data Transport<a class="headerlink" href="#sensor-data-transport" title="Permanent link">&para;</a></h1>
+<h2 id="sensor-registration">Sensor Registration<a class="headerlink" href="#sensor-registration" title="Permanent link">&para;</a></h2>
+<p>POST /v1/sensors</p>
+<p>Request: { "sensor_id": "sensor:node:host-001:cpu", "sensor_type": "cpu_utilization", "dimension": "evidence_density", "location": { "host": "host-001", "zone": "zone:alpha" }, "reporting_interval_ms": 1000, "authentication": { "type": "mtls", "certificate_fingerprint": "sha256:abc123..." } }</p>
+<p>Response (201 Created): { "sensor_id": "sensor:node:host-001:cpu", "assigned_aggregator": "aggregator-alpha-1.ktp.example.com:8446", "reporting_endpoint": "/v1/sensors/sensor:node:host-001:cpu/readings", "authentication_token": "eyJhbGciOiJFZERTQSI..." }</p>
+<h2 id="reading-submission">Reading Submission<a class="headerlink" href="#reading-submission" title="Permanent link">&para;</a></h2>
+<p>Individual reading:</p>
+<p>POST /v1/sensors/{sensor_id}/readings</p>
+<p>Request: { "timestamp": "2025-11-25T12:00:00.123Z", "value": 0.42, "confidence": 0.95, "metadata": { "sample_count": 100 } }</p>
+<p>Response (202 Accepted): { "accepted": true, "reading_id": "reading- uuid-12345" }</p>
+<p>Batch readings (preferred for efficiency):</p>
+<p>POST /v1/sensors/{sensor_id}/readings/batch</p>
+<p>Request: { "readings": [ { "timestamp": "2025-11-25T12:00:00.000Z", "value": 0.42 }, { "timestamp": "2025-11-25T12:00:01.000Z", "value": 0.45 }, { "timestamp": "2025-11-25T12:00:02.000Z", "value": 0.43 } ] }</p>
+<p>Response (202 Accepted): { "accepted_count": 3, "rejected_count": 0 }</p>
+<h2 id="aggregation-protocol">Aggregation Protocol<a class="headerlink" href="#aggregation-protocol" title="Permanent link">&para;</a></h2>
+<p>Sensors → Aggregators → Trust Oracle</p>
+<p>Aggregators perform:</p>
+<ul>
+<li>Statistical aggregation (mean, percentile, variance)</li>
+<li>Outlier detection and filtering</li>
+<li>Dimension-specific normalization</li>
+<li>Rate limiting and batching</li>
+</ul>
+<p>Aggregator output to Trust Oracle:</p>
+<p>{ "aggregator_id": "aggregator-alpha-1", "timestamp": "2025-11-25T12:00:05Z", "window_seconds": 5, "dimension": "evidence_density", "risk_domain": "node", "aggregations": [ { "host": "host-001", "value": 0.43, "sample_count": 5, "variance": 0.002, "min": 0.41, "max": 0.45, "p95": 0.44 }, { "host": "host-002", "value": 0.38, "sample_count": 5, "variance": 0.001 } ] }</p>
+<h3 id="empty-and-short-windows">Empty and Short Windows<a class="headerlink" href="#empty-and-short-windows" title="Permanent link">&para;</a></h3>
+<p>An aggregation window may contain no readings.  This is the aggregation boundary's instance of the rule [KTP-CORE] Section 5.9 states as a class: an undefined input MUST NOT resolve toward permission, and substituting a measured value for an undefined one - including zero - is prohibited.  A mean computed over an empty window is such a substitution, and it crosses the wire looking exactly like an observation.</p>
+<p>sample_count is REQUIRED in every aggregation entry.  It is the count of readings the window actually contained, and it carries the fail-closed signal for everything else in the entry.  An aggregator MUST NOT omit it, and MUST NOT report a count it did not observe.</p>
+<p>An aggregation entry MUST omit every statistic its window does not define.  value, min, max and p95 are undefined for a window of zero readings; variance is undefined below two.  The rule is stated over the property rather than over the current field list so that a statistic added later inherits it.</p>
+<p>This is deliberately stronger than flagging.  A consumer that ignores sample_count and reads a flagged value gets a plausible number and no indication that it is fiction; a consumer that ignores sample_count and reads an entry with no value fails at the point of use.  Silence and absence do not separate, and the wire format should not make them look different.</p>
+<p>A consumer MUST NOT treat an aggregation entry as an observation of the environment unless sample_count is greater than zero.  A consumer MUST NOT substitute a value for an omitted statistic - not zero, not the previous window's value, not a dimension default.  An entry with sample_count zero is a report that the environment was not observed, and it MUST be handled under [KTP-CORE] Section 5.9 and counted as unavailable under [KTP-SENSORS] Section 6.2 rather than aggregated into the Risk Factor.</p>
+<p>An aggregator MUST emit an entry for a host whose window was empty rather than dropping the host from the array.  A dropped host and a host that reported calm conditions are indistinguishable to the Oracle, and whoever can suppress a feed also chooses the moment of suppression.</p>
+<h2 id="batching-and-compression">Batching and Compression<a class="headerlink" href="#batching-and-compression" title="Permanent link">&para;</a></h2>
+<p>For high-volume sensor data:</p>
+<p>Content-Encoding: gzip Content-Type: application/json</p>
+<p>Compression does not change the owning sensor schema or artifact semantics.</p>
+<p>Batch size recommendations:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>+--------------------+--------------+----------------+-------------+
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>| Reporting Interval | Batch Size   | Batch Interval | Compression |
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>+--------------------+--------------+----------------+-------------+
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>| 100ms              | 100 readings | 10 seconds     | Required    |
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>| 1 second           | 60 readings  | 60 seconds     | Recommended |
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>| 5 seconds          | 12 readings  | 60 seconds     | Optional    |
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>+--------------------+--------------+----------------+-------------+
+</code></pre></div>
+<h1 id="flight-recorder-transport">Flight Recorder Transport<a class="headerlink" href="#flight-recorder-transport" title="Permanent link">&para;</a></h1>
+<h2 id="record-submission">Record Submission<a class="headerlink" href="#record-submission" title="Permanent link">&para;</a></h2>
+<p>POST /v1/flight-recorder/records</p>
+<p>Submit the complete canonical Decision Geometry, or its complete signed carrier
+when it crosses a trust boundary, under specifications/decision-geometry.md.
+Storage metadata and product-derived views belong outside the canonical body.
+The old decision wrapper with a derived result verb is not the native record.
+Transport acceptance acknowledges receipt only, not execution or durable audit
+assurance beyond the recorder's separately established contract.</p>
+<p>Response (202 Accepted): { "record_id": "fr-uuid-67890", "record_hash": "sha256:def456...", "chain_position": 1547833, "anchor_pending": true }</p>
+<h2 id="batch-submission">Batch Submission<a class="headerlink" href="#batch-submission" title="Permanent link">&para;</a></h2>
+<p>POST /v1/flight-recorder/records/batch</p>
+<p>Request: { "records": [ { ... record 1 ... }, { ... record 2 ... }, { ... record 3 ... } ], "batch_signature": "base64..." }</p>
+<p>Response (202 Accepted): { "accepted_count": 3, "rejected_count": 0, "batch_id": "batch-uuid-12345", "record_ids": [ "fr-uuid-001", "fr- uuid-002", "fr-uuid-003" ] }</p>
+<h2 id="query-interface">Query Interface<a class="headerlink" href="#query-interface" title="Permanent link">&para;</a></h2>
+<p>Flight Recorder queries for audit and forensics.</p>
+<h3 id="query-by-agent">Query by Agent<a class="headerlink" href="#query-by-agent" title="Permanent link">&para;</a></h3>
+<p>GET /v1/flight- recorder/records?agent_id={agent_id}&amp;start={start}&amp;end={end}</p>
+<p>Response (200 OK): { "query": { "agent_id": "agent:guarantor:7gen:optimized:a1b2c3d4", "start": "2025-11-25T11:00:00Z", "end": "2025-11-25T12:00:00Z" }, "total_records": 1250, "returned_records": 100, "cursor": "cursor- abc123", "records": [ { ... }, { ... } ] }</p>
+<h3 id="query-by-decision-result">Query by Decision Result<a class="headerlink" href="#query-by-decision-result" title="Permanent link">&para;</a></h3>
+<p>GET /v1/flight-recorder/records?result=denied&amp;start={start}&amp;end={end}</p>
+<p>Returns all denied actions in time range.</p>
+<h3 id="verify-chain-integrity">Verify Chain Integrity<a class="headerlink" href="#verify-chain-integrity" title="Permanent link">&para;</a></h3>
+<p>POST /v1/flight-recorder/verify</p>
+<p>Request: { "start_record_id": "fr-uuid-001", "end_record_id": "fr- uuid-1000" }</p>
+<p>Response (200 OK): { "verified": true, "records_checked": 1000, "chain_unbroken": true, "signatures_valid": true, "anchors_verified": 5 }</p>
+<h1 id="federation-transport">Federation Transport<a class="headerlink" href="#federation-transport" title="Permanent link">&para;</a></h1>
+<h2 id="zone-discovery">Zone Discovery<a class="headerlink" href="#zone-discovery" title="Permanent link">&para;</a></h2>
+<p>GET /.well-known/ktp-zone</p>
+<p>Discovery MUST distinguish the immutable KTP release from its advertised named
+transport profiles and separately versioned capabilities. Native artifact
+exchange advertises <code>ktp-json-jws-v1</code>, subject to authenticated agreement of its
+owning artifact contracts. The historical capability tokens <code>ktp-core-v1</code>,
+<code>ktp-federation-v1</code> and <code>ktp-celestial-v1</code> do not identify native v3 or this base
+profile. A document advertising only those tokens MUST NOT trigger native
+acceptance or silent fallback. Discovery hints alone are not trusted policy.</p>
+<h2 id="trust-proof-exchange">Trust Proof Exchange<a class="headerlink" href="#trust-proof-exchange" title="Permanent link">&para;</a></h2>
+<p>POST /v1/federation/trust-proof</p>
+<p>Exchange Trust Proof from foreign zone.</p>
+<p>Request: { "foreign_proof_jws": "eyJhbGciOiJFZERTQSI...", "requesting_zone": "zone:beta", "purpose": "cross_zone_access", "requested_action": { "type": "data_read", "target": "database:shared-catalog" } }</p>
+<p>Response (200 OK): { "accepted": true, "local_evaluation": { "attested_e_base": 85, "trust_factor": 0.9, "local_e_base": 76, "local_risk_factor": 0.05, "local_e_trust": 72, "local_tier": "analyst" }, "local_proof_jws": "eyJhbGciOiJFZERTQSI...", "valid_for_seconds": 10 }</p>
+<p>The receiving zone applies the factor it signed for that direction to the Base Trust the foreign proof attests, and computes its own Risk Factor; the foreign proof's E_trust is evidence the receiving zone weighs, never the local quantity ([KTP-FEDERATION]).</p>
+<p>The issued local ordinary proof MUST satisfy the KTP-Core ten-second maximum and iat &lt;= current_time &lt; exp; valid_for_seconds MUST NOT override the signed claims. At current_time = exp it is expired. Federation outages, caches, and invalid or unverifiable time MUST NOT extend ordinary authority.</p>
+<h2 id="federation-heartbeat">Federation Heartbeat<a class="headerlink" href="#federation-heartbeat" title="Permanent link">&para;</a></h2>
+<p>Federated zones exchange heartbeats for liveness.</p>
+<p>The heartbeat is a liveness notification. The old gRPC heartbeat definition is
+legacy; a native streaming profile MUST define its complete envelope separately.
+Heartbeat data MUST NOT substitute for authenticated standing or authorization.</p>
+<p>Heartbeat interval: 10 seconds Timeout threshold: 3 missed heartbeats (30 seconds)</p>
+<p>On timeout: - Increase trust_factor penalty for zone - Alert operators - Continue accepting cached proofs until expiry</p>
+<h1 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h1>
+<h2 id="error-response-format">Error Response Format<a class="headerlink" href="#error-response-format" title="Permanent link">&para;</a></h2>
+<p>All errors use consistent format:</p>
+<p>{ "error": { "code": "ERROR_CODE", "message": "Human-readable message", "details": { ... error-specific details ... }, "request_id": "req-12345", "timestamp": "2025-11-25T12:00:00Z" } }</p>
+<p>HTTP status codes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>+--------+----------------------------+----------------------------+
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>| Status | Meaning                    | Retry?                     |
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>+--------+----------------------------+----------------------------+
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>| 400    | Bad request (client error) | No                         |
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>| 401    | Authentication required    | After re-auth              |
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>| 403    | Forbidden (authorization)  | No (or after trust change) |
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>| 404    | Resource not found         | No                         |
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>| 409    | Conflict                   | Maybe (depends on cause)   |
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>| 429    | Rate limited               | Yes (after Retry-After)    |
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>| 500    | Server error               | Yes (with backoff)         |
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>| 502    | Upstream error             | Yes (with backoff)         |
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>| 503    | Service unavailable        | Yes (after Retry-After)    |
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>| 504    | Timeout                    | Yes                        |
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>+--------+----------------------------+----------------------------+
+</code></pre></div>
+<h2 id="error-codes">Error Codes<a class="headerlink" href="#error-codes" title="Permanent link">&para;</a></h2>
+<p>Every code in this registry is wire-visible unless listed as evidence-only.  An evidence-only code MUST NOT appear in any response returned to the agentic system; it is recorded in the evidence record (see [KTP-AUDIT]) so that its cause reads apart in audit.  The wire response for a decision carrying an evidence-only code is the ordinary response for its supervision level.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Authentication errors (AUTH_*):
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>+--------------+------+-------------------------+
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>| Code         | HTTP | Description             |
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>+--------------+------+-------------------------+
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>| AUTH_MISSING | 401  | No credentials provided |
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>| AUTH_INVALID | 401  | Invalid credentials     |
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>| AUTH_EXPIRED | 401  | Credentials expired     |
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>| AUTH_REVOKED | 401  | Credentials revoked     |
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>+--------------+------+-------------------------+
+</code></pre></div>
+<p>Toward an identity that holds no standing in the zone, a responder SHOULD return one AUTH code and one body whatever the credential's state; the four codes distinguish states for a subject the zone already knows (specifications/hand-back.md).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Authorization errors (AUTHZ_*):
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>+--------------------------+------+--------------------------+
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>| Code                     | HTTP | Description              |
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>+--------------------------+------+--------------------------+
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>| AUTHZ_INSUFFICIENT_TRUST | 403  | A &gt; E (capacity check)   |
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>| AUTHZ_SOUL_VETO          | 403  | Soul constraint violated |
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>| AUTHZ_TIER_INSUFFICIENT  | 403  | Tier too low for action  |
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>| AUTHZ_HIBERNATING        | 403  | Subject in hibernation   |
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>+--------------------------+------+--------------------------+
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Evidence-only codes (never on the wire):
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>+---------------------------+------+----------------------------+
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>| Code                      | HTTP | Description                |
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>+---------------------------+------+----------------------------+
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>| KINETIC_CAPACITY_EXCEEDED | -    | Kinematic veto [KTP-AUDIT] |
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>+---------------------------+------+----------------------------+
+</code></pre></div>
+<p>KINETIC_CAPACITY_EXCEEDED marks a kinematic veto - a silent_veto raised by the kinetic envelope - so that it reads apart from an ordinary limit violation in audit, without disclosing to the agentic system which limit vetoed it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Trust errors (TRUST_*):
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>+-------------------------+------+-------------------------------+
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>| Code                    | HTTP | Description                   |
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>+-------------------------+------+-------------------------------+
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>| TRUST_PROOF_EXPIRED     | 400  | Trust Proof has expired       |
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>| TRUST_PROOF_INVALID_SIG | 400  | Signature verification failed |
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>| TRUST_PROOF_REVOKED     | 400  | Trust Proof was revoked       |
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>| TRUST_AGENT_UNKNOWN     | 404  | Agent not registered          |
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>+-------------------------+------+-------------------------------+
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Federation errors (FED_*):
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>+--------------------+------+---------------------------------+
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>| Code               | HTTP | Description                     |
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>+--------------------+------+---------------------------------+
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>| FED_ZONE_UNKNOWN   | 404  | Foreign zone not recognized     |
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>| FED_ZONE_UNTRUSTED | 403  | Trust factor below minimum      |
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>| FED_PROOF_REJECTED | 400  | Foreign proof validation failed |
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>+--------------------+------+---------------------------------+
+</code></pre></div>
+<h2 id="retry-behavior">Retry Behavior<a class="headerlink" href="#retry-behavior" title="Permanent link">&para;</a></h2>
+<p>Clients SHOULD implement retry with exponential backoff:</p>
+<p>base_delay = 100ms max_delay = 30s max_retries = 5</p>
+<p>delay = min(base_delay * 2^attempt, max_delay) + random_jitter</p>
+<p>Retry-After header: When present, client MUST wait specified duration before retry.</p>
+<p>Retry-After: 5</p>
+<p>Or with date:</p>
+<p>Retry-After: Wed, 25 Nov 2025 12:01:00 GMT</p>
+<h1 id="performance-requirements">Performance Requirements<a class="headerlink" href="#performance-requirements" title="Permanent link">&para;</a></h1>
+<p>Latency targets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>+--------------------------------+---------+---------+---------+
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>| Operation                      | Level 1 | Level 2 | Level 3 |
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>+--------------------------------+---------+---------+---------+
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>| Trust Proof issuance           | &lt; 50ms  | &lt; 20ms  | &lt; 10ms  |
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>| Trust Proof validation         | &lt; 5ms   | &lt; 2ms   | &lt; 1ms   |
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>| Authorization decision         | &lt; 20ms  | &lt; 10ms  | &lt; 5ms   |
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>| Trust Score update propagation | &lt; 5s    | &lt; 1s    | &lt; 100ms |
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>| Sensor reading ingestion       | &lt; 100ms | &lt; 50ms  | &lt; 20ms  |
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>+--------------------------------+---------+---------+---------+
+</code></pre></div>
+<p>Throughput targets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>+-------------------------------+---------+---------+---------+
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>| Operation                     | Level 1 | Level 2 | Level 3 |
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>+-------------------------------+---------+---------+---------+
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>| Trust Proofs/second           | 100     | 1,000   | 10,000  |
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>| Authorization requests/second | 100     | 1,000   | 10,000  |
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>| Sensor readings/second        | 1,000   | 10,000  | 100,000 |
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>| Flight Recorder records/sec   | 100     | 1,000   | 10,000  |
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>+-------------------------------+---------+---------+---------+
+</code></pre></div>
+<h1 id="security-considerations">Security Considerations<a class="headerlink" href="#security-considerations" title="Permanent link">&para;</a></h1>
+<h2 id="transport-security_1">Transport Security<a class="headerlink" href="#transport-security_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>All communication MUST use TLS 1.3 - Certificate pinning RECOMMENDED for Oracle connections - Private keys MUST NOT be transmitted</li>
+</ul>
+<h2 id="message-integrity">Message Integrity<a class="headerlink" href="#message-integrity" title="Permanent link">&para;</a></h2>
+<ul>
+<li>All Trust Proofs are signed at application layer - Flight Recorder entries are cryptographically chained - Message manipulation detectable even if TLS compromised</li>
+</ul>
+<h2 id="replay-protection">Replay Protection<a class="headerlink" href="#replay-protection" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Trust Proofs include timestamps and short validity - Ordinary request IDs, replay domains and reservations MUST satisfy specifications/request-binding.md; logging or a nonce alone does not satisfy that contract</li>
+</ul>
+<h2 id="denial-of-service">Denial of Service<a class="headerlink" href="#denial-of-service" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Rate limiting REQUIRED on all endpoints - Connection limits per client - Request size limits enforced</li>
+</ul>
+<h1 id="iana-considerations">IANA Considerations<a class="headerlink" href="#iana-considerations" title="Permanent link">&para;</a></h1>
+<h2 id="well-known-uri-registration">Well-Known URI Registration<a class="headerlink" href="#well-known-uri-registration" title="Permanent link">&para;</a></h2>
+<p>URI suffix: ktp-zone Change controller: IETF Specification document: This document</p>
+<h2 id="media-type-registration">Media Type Registration<a class="headerlink" href="#media-type-registration" title="Permanent link">&para;</a></h2>
+<p>Media type: application/ktp-trust-proof+jwt Encoding: compact JWT/JWS
+Specification: specifications/trust-proof.md; this transport supplies no
+alternate artifact contract.</p>
+<h1 id="protocol-buffer-definitions">Protocol Buffer Definitions<a class="headerlink" href="#protocol-buffer-definitions" title="Permanent link">&para;</a></h1>
+<p>The legacy definitions are preserved in the immutable
+<a href="https://github.com/nmcitra/ktp-rfc/blob/v2.1.0/rfc-src/ktp-transport.md#protocol-buffer-definitions">v2.1.0 appendix</a>,
+commit 15520035267546e1035aad7beea0cc3cf9ef8f2c. They are not native-v3 examples
+or a recommended encoding. See specifications/native-transport.md and
+MIGRATION.md for negotiated isolation and migration; no stored bytes are rewritten.</p>
+<h1 id="openapi-specification">OpenAPI Specification<a class="headerlink" href="#openapi-specification" title="Permanent link">&para;</a></h1>
+<p>The abbreviated legacy surface is preserved only in the immutable
+<a href="https://github.com/nmcitra/ktp-rfc/blob/v2.1.0/rfc-src/ktp-transport.md#openapi-specification">v2.1.0 appendix</a>.
+There is no complete native OpenAPI artifact in this specification. A future one
+requires a separately named/versioned profile, complete machine-readable
+artifact, deterministic canonical mapping, builder and interoperability vectors.
+An API document cannot weaken the owning request, proof or result contract.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+
+<footer class="ktp-footer">
+  <div class="ktp-footer__inner">
+    <div class="ktp-footer__grid">
+      <section class="ktp-footer__brand">
+        <div class="ktp-footer__title">Kinetic Trust Protocol</div>
+        <p class="ktp-footer__tagline">
+          Trust governed by structure at machine speed. Measurable constraints. Constitutional safety.
+        </p>
+        <div class="ktp-footer__cta">
+          <a class="md-button md-button--primary ktp-footer__button ktp-footer__button--substack" href="https://kinetictrust.substack.com/subscribe?simple=true&next=https://kinetictrust.substack.com/">
+            Sign Up on<span class="ktp-footer__platform">Substack</span>
+          </a>
+          <br>
+          <a class="md-button ktp-footer__button ktp-footer__button--medium" href="https://medium.com/@chrisperkins505">
+            Follow on<span class="ktp-footer__platform">Medium</span>
+          </a>
+        </div>
+        <p class="ktp-footer__note">
+          KTP is a public protocol initiative. Governance, safety constraints, and empirical trust
+          are designed to scale across ecosystems without sacrificing human intent.
+        </p>
+      </section>
+
+      <section class="ktp-footer__nav">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/ktp-rfc/learn/">Learn Home</a></li>
+          <li><a href="/ktp-rfc/learn/getting-started/">Getting Started</a></li>
+          <li><a href="/ktp-rfc/learn/risk-factors/">Risk Factors</a></li>
+          <li><a href="/ktp-rfc/learn/telemetry/">Telemetry</a></li>
+          <li><a href="/ktp-rfc/learn/use-cases/">Use Cases</a></li>
+        </ul>
+      </section>
+
+      <section class="ktp-footer__nav">
+        <h4>Specifications</h4>
+        <ul>
+          <li><a href="/ktp-rfc/specifications/">Specs Home</a></li>
+          <li><a href="/ktp-rfc/specifications/blue-zones/">Blue Zones</a></li>
+          <li><a href="/ktp-rfc/specifications/identity/">Identity</a></li>
+          <li><a href="/ktp-rfc/rfcs/">RFCs</a></li>
+          <li><a href="/ktp-rfc/schemas/">Schemas</a></li>
+        </ul>
+      </section>
+
+      <section class="ktp-footer__nav">
+        <h4>Implement</h4>
+        <ul>
+          <li><a href="/ktp-rfc/implement/">Implement Home</a></li>
+          <li><a href="/ktp-rfc/implement/api-reference/">API Reference</a></li>
+          <li><a href="/ktp-rfc/implement/sdks-and-libraries/">SDKs & Libraries</a></li>
+          <li><a href="/ktp-rfc/implement/examples/">Examples</a></li>
+        </ul>
+      </section>
+
+      <section class="ktp-footer__nav">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/ktp-rfc/">Home</a></li>
+          <li><a href="https://github.com/nmcitra/ktp-rfc/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          <li><a href="https://github.com/nmcitra/ktp-rfc/discussions">Discussions</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="ktp-footer__bottom">
+      <div class="ktp-footer__bottom-left">
+        Copyright &copy; 2026 New Mexico Cyber Intelligence & Threat Response Alliance
+      </div>
+      <div class="ktp-footer__bottom-right">
+        <span class="ktp-footer__bottom-tagline">Built for constitutional trust in autonomous systems.</span>
+        
+          <div class="ktp-footer__social">
+            
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://chrisperkins505.medium.com/" target="_blank" rel="noopener" title="Medium" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M369.4 32c43.4 0 78.6 35.2 78.6 78.6v83.8c-1.9-.1-3.8-.2-5.7-.2h-.4c-10 0-22.3 2.4-31.1 6.8-10 4.6-18.7 11.5-26 20.6-11.8 14.6-18.9 34.3-20.6 56.4-.1.7-.1 1.3-.2 2s-.1 1.2-.1 1.9c-.1 1.2-.1 2.4-.1 3.6 0 1.9-.1 3.8 0 5.8 1.2 50.1 28.2 90.2 76.3 90.2 2.7 0 5.3-.1 7.9-.4v20.4c0 43.4-35.2 78.6-78.6 78.6L78.6 480C35.2 480 0 444.8 0 401.4V110.6C0 67.2 35.2 32 78.6 32zM82.3 138.9l.3.1c13.2 3 19.8 7.4 19.8 23.4v187.2c0 16-6.7 20.4-19.9 23.4l-.3.1v2.8H135v-2.8l-.3-.1c-13.2-3-19.9-7.4-19.9-23.4V173.3l86.1 202.5h4.9l88.6-208.2v186.6c-1.1 12.6-7.8 16.5-19.7 19.2l-.3.1v2.7h91.9v-2.7l-.3-.1c-11.9-2.7-18.7-6.6-19.9-19.2l-.1-191.8h.1c0-16 6.7-20.4 19.9-23.4l.3-.1v-2.7h-72.2l-67 157.4-67-157.4H82.3zM448 340.3c-25.1-7.4-43-35.1-41.2-67.8h41.1v67.8zm-6.4-135.6c2.3 0 4.4.3 6.4.9V263h-40.2c1.5-33.6 13.6-57.9 33.8-58.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://kinetictrust.substack.com/" target="_blank" rel="noopener" title="Substack" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08zM1.46 10.812V24L12 18.11 22.54 24V10.812zM22.54 0H1.46v2.836h21.08z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/cperkins2/" target="_blank" rel="noopener" title="LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:info@nmcitra.org" target="_blank" rel="noopener" title="Email" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20 8-8 5-8-5V6l8 5 8-5m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/nmcitra/ktp-rfc" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.title", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="../../javascripts/telemetry-table-details.js"></script>
+      
+        <script src="../../javascripts/particle-physics.js"></script>
+      
+        <script src="../../javascripts/animated-stats.js"></script>
+      
+        <script src="../../javascripts/scroll-animations.js"></script>
+      
+        <script src="../../javascripts/tensor-visualization.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

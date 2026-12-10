@@ -665,6 +665,18 @@ Properties:
 - Rotation: Rare (5+ years) or upon compromise
 - Used only to sign subordinate keys
 
+### Evaluator Signing Keys
+
+Purpose: sign the separately typed Decision Geometry carrier described in
+specifications/decision-geometry.md. The key type is `evaluator_signing`, and
+the verification role is `decision-geometry-evaluator`. An independently
+approved deployment/evaluation profile MUST bind the public key identifier,
+evaluator identity, audience, permitted algorithm and curve, validity interval
+and current revocation source before use. The carrier cannot install that
+binding. Oracle, agent and other key roles do not confer this role implicitly;
+key custody, strength and lifecycle requirements of the selected cryptographic
+level still apply.
+
 ## Key Generation
 
 ### Randomness Requirements
@@ -921,48 +933,20 @@ For Level 3, dedicated (non-cloud) HSMs are RECOMMENDED due to the Hypervisor Op
 
 ## Trust Proof Format
 
-Trust Proofs use JWS (JSON Web Signature) format per RFC 7515.
-
-Header: { "alg": "ES256", "typ": "ktp-trust-proof+jwt", "kid": "oracle-zone-alpha-2025-001", "ktp_level": 2, "threshold": "3of5" }
-
-Payload: { "iss": "zone:alpha", "sub": "agent:guarantor:7gen:optimized:a1b2c3d4", "aud": "zone:alpha", "iat": 1700000000, "exp": 1700000010, "nbf": 1700000000, "jti": "proof-uuid-12345",
-
-~~~
-     "e_base": 87,
-     "e_trust": 74,
-     "risk_factor": 0.15,
-     "tier": "operator",
-~~~
-
-~~~
-     "context": {
-       "evidence_density": 0.12,
-       "trust_trend": 0.08,
-       "adversarial_pressure": 0.22,
-       "moment_criticality": 0.05,
-       "update_resistance": 0.18,
-       "attestation_coverage": 0.10,
-       "soul": 0
-     },
-~~~
-
-~~~
-     "lineage": {
-       "type": "guarantor",
-       "generation": 7,
-       "trajectory_hash": "sha256:abc123..."
-     }
-   }
-~~~
-
-Signature:
-
-- For single-Oracle: Standard JWS signature
-- For threshold: Aggregated threshold signature
+Native v3 Trust Proofs MUST follow
+[Canonical Trust Proof Contract](../specifications/trust-proof.md), Sections
+2–5, and its complete signed fixtures. It fixes the one protected header,
+JOSE algorithm identifiers, closed payload, conditional claims, ten-second cap,
+ordered verification and stable failure reasons. No alternate payload or
+ktp_level/threshold header members are defined here. ES256 support is the base
+interoperability requirement; selected stronger cryptographic requirements in
+this document remain binding. Ed25519 uses JOSE `EdDSA` under an installed named
+profile. Successful base verification is not evidence of threshold participation,
+mesh consensus, key custody, or a stronger selected profile.
 
 ## Readiness Attestation and Decision Formats
 
-Readiness artifacts MUST follow specifications/operational-readiness.md and the unreleased readiness-v1 schemas: schemas/readiness-profile.json, schemas/readiness-attestation.json, and schemas/readiness-decision.json. The complete attestation or decision object excluding exactly signature is its JCS payload. The compact JWS protected header contains exactly alg, kid, and typ, also encoded as JCS; typ is respectively "ktp-readiness-attestation-v1" or "ktp-readiness-decision-v1". Every other field and nested value participates in the signature.
+Readiness artifacts MUST follow specifications/operational-readiness.md and the readiness-v1 schemas: schemas/readiness-profile.json, schemas/readiness-attestation.json, and schemas/readiness-decision.json. The complete attestation or decision object excluding exactly signature is its JCS payload. The compact JWS protected header contains exactly alg, kid, and typ, also encoded as JCS; typ is respectively "ktp-readiness-attestation-v1" or "ktp-readiness-decision-v1". Every other field and nested value participates in the signature.
 
 Apply the strict UTF-8, canonical JSON/base64url, signature encoding, integer-token, timestamp, low-s, and trusted key/algorithm requirements of specifications/trajectory-signatures.md. The independently trusted registry MUST authorize the signing key for the exact assessor or decision-issuer role, subject, and scope; an artifact cannot supply its own trust anchor. Key validity must cover issuance through expiry, and known revocation takes precedence. Supported classical signatures do not establish required threshold participation, hybrid signing, key custody, or full Level 3 conformance.
 

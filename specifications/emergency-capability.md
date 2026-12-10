@@ -1,6 +1,6 @@
 # Emergency Capabilities and Protected Policy Changes
 
-**Status: unreleased normative companion.** This document governs separately authorized emergency actions when ordinary Trust Proof issuance is unavailable. Declaring an emergency grants no authority.
+**Status: normative companion, released in v3.0.0.** This document governs separately authorized emergency actions when ordinary Trust Proof issuance is unavailable. Declaring an emergency grants no authority.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and "MAY" in this document are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
 

@@ -1,6 +1,6 @@
 # Consequential-action execution and evidence
 
-**Status: unreleased normative companion.** Decision: D-012 ([#129](https://github.com/nmcitra/ktp-rfc/issues/129)). Original compatibility baseline: **KTP `v2.1.0`**; this companion targets the unreleased v3 set and depends on the software-substrate profile. This additive, opt-in contract has no independent release number, tag, or DOI and makes no change to KTP core.
+**Status: normative companion, released in v3.0.0.** Decision: D-012 ([#129](https://github.com/nmcitra/ktp-rfc/issues/129)). Original compatibility baseline: **KTP `v2.1.0`**; this companion targets the unreleased v3 set and depends on the software-substrate profile. This additive, opt-in contract has no independent release number, tag, or DOI and makes no change to KTP core.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
 

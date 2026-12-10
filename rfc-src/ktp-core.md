@@ -2,7 +2,7 @@
 title: "Kinetic Trust Protocol (KTP) - Core Specification"
 abbrev: "KTP-CORE"
 docname: draft-perkins-ktp-core-00
-date: 2026-11-30
+date: 2026-12-01
 category: exp
 ipr: trust200902
 
@@ -2318,9 +2318,9 @@ The canonical schema is the published file, not this appendix.
 
 Location: https://kinetic-trust-protocol.net/specs/schemas/v3/trust-proof.json
 
-SHA-256 of the canonical file at the time this document was produced: e8989538f4587f6b70e59a69f3b7ef682abe662b15d94329b62e342f98afb3d9
+SHA-256 of the canonical file at the time this document was produced: 4362c0bd25a4181ddf9f2f8ad4427130855566228e97a8c07d844ba85ecac936
 
-The file carries the unreleased closed v3 claims and explicit gate/version
+The file carries the closed v3 claims and explicit gate/version
 contract, with fixed absolute references to the existing Risk Factor and Soul
 schemas. The canonical companion defines conditions JSON Schema cannot check.
 The released v2.1.0 artifact remains available at its immutable tag; a legacy

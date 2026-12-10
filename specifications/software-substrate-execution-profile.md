@@ -1,6 +1,6 @@
 # Software-substrate execution profile
 
-**Status: unreleased normative companion.** Decision: [#124](https://github.com/nmcitra/ktp-rfc/issues/124), D-009. This optional profile declares the software substrate anticipated by the kinetic envelope. Its identifier is `software-substrate-execution-v1`; `-v1` versions the identifier, not a release number. The profile has no independent release number, tag or DOI. A release of the KTP set MUST identify the exact specification, schema and vector revisions it contains.
+**Status: normative companion, released in v3.0.0.** Decision: [#124](https://github.com/nmcitra/ktp-rfc/issues/124), D-009. This optional profile declares the software substrate anticipated by the kinetic envelope. Its identifier is `software-substrate-execution-v1`; `-v1` versions the identifier, not a release number. The profile has no independent release number, tag or DOI. A release of the KTP set MUST identify the exact specification, schema and vector revisions it contains.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174).
 

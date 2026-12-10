@@ -22,7 +22,7 @@ A declaration does not fix a value the specification left open by accident — i
 
 A profile is identified by `profile_id` and `version`. Records produced under a profile reference it as `<profile_id>@<version>` — this is the **normalization-profile identifier** that `[KTP-AUDIT]` §3.2's `sensor_health` block carries (per #72), which is how a stored record self-flags the class of unit-mismatch defect that motivated it: a value computed under one profile must not be replayed against another.
 
-The active, unreleased schema identifier is `https://kinetic-trust-protocol.net/specs/schemas/v3/deployment-profile.json`. The byte-preserved published v2 schema remains at [`deployment-profile-legacy-v2.json`](../schemas/deployment-profile-legacy-v2.json), retaining its original v2 identifier and SHA-256 `c0087dc3662b8ef1988f7d612a779ca38f2b771454a45fc33abaaed6f2ebb3f2`. Archival validation does not authorize active use or a fallback from the required standing policy.
+The active schema identifier is `https://kinetic-trust-protocol.net/specs/schemas/v3/deployment-profile.json`. The byte-preserved published v2 schema remains at [`deployment-profile-legacy-v2.json`](../schemas/deployment-profile-legacy-v2.json), retaining its original v2 identifier and SHA-256 `c0087dc3662b8ef1988f7d612a779ca38f2b771454a45fc33abaaed6f2ebb3f2`. Archival validation does not authorize active use or a fallback from the required standing policy.
 
 | section | declares | required |
 |---|---|---|
@@ -153,7 +153,7 @@ A profile with no `boundary` is not a conformant v3 profile, and a zone that dec
 
 ## Historical standing and scoped readiness
 
-The active v3 deployment profile MUST declare `standing_policy` with exactly `mode`, `profile_id`, positive integer `version`, and `digest`. The mode is exactly `history-with-scoped-readiness-v1`; the remaining fields identify the independently approved readiness profile defined by [`operational-readiness.md`](operational-readiness.md) and [`readiness-profile.json`](../schemas/readiness-profile.json). Missing or unverifiable policy, a missing declaration, and an older profile MUST NOT select a permissive default. This unreleased schema namespace and policy mode do not announce a production release or authorize installation.
+The active v3 deployment profile MUST declare `standing_policy` with exactly `mode`, `profile_id`, positive integer `version`, and `digest`. The mode is exactly `history-with-scoped-readiness-v1`; the remaining fields identify the independently approved readiness profile defined by [`operational-readiness.md`](operational-readiness.md) and [`readiness-profile.json`](../schemas/readiness-profile.json). Missing or unverifiable policy, a missing declaration, and an older profile MUST NOT select a permissive default.
 
 Historical Proof of Resilience is retained without automatic subtraction for elapsed time or inactivity. Authenticated findings may invalidate historical claims through appended corrections; they do not rewrite previously authenticated records. Current readiness is a separate prerequisite for the actual operation and exact subject configuration, not another global score or an additional component of E_base. It is assessed under independently approved criteria by a competent accountable assessor. It adds no standing credit and cannot override any current veto.
 

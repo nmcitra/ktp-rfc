@@ -78,24 +78,24 @@ Table of Contents
      4.3.  The Record  . . . . . . . . . . . . . . . . . . . . . . .   6
      4.4.  The Cost  . . . . . . . . . . . . . . . . . . . . . . . .   6
      4.5.  Required, Not Invoked . . . . . . . . . . . . . . . . . .   7
-     4.6.  The Rule  . . . . . . . . . . . . . . . . . . . . . . . .   7
+     4.6.  The Rule  . . . . . . . . . . . . . . . . . . . . . . . .   8
    5.  Barrage and Ambient Breach  . . . . . . . . . . . . . . . . .   8
      5.1.  Seeking Is an Act . . . . . . . . . . . . . . . . . . . .   8
      5.2.  Sponsorship Under Unreconciled Breach . . . . . . . . . .   8
-     5.3.  Declared Repair Capacity  . . . . . . . . . . . . . . . .   8
+     5.3.  Declared Repair Capacity  . . . . . . . . . . . . . . . .   9
      5.4.  Ambient Breach  . . . . . . . . . . . . . . . . . . . . .   9
      5.5.  Tiers and Crisis  . . . . . . . . . . . . . . . . . . . .  11
    6.  Records . . . . . . . . . . . . . . . . . . . . . . . . . . .  12
    7.  Conformance . . . . . . . . . . . . . . . . . . . . . . . . .  13
-   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  13
-   9.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  15
-   10. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  15
+   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  14
+   9.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  16
+   10. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  16
    11. Limits of This Specification  . . . . . . . . . . . . . . . .  16
    12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  16
      12.1.  Normative References . . . . . . . . . . . . . . . . . .  16
-     12.2.  Informative References . . . . . . . . . . . . . . . . .  16
-   Appendix A.  Acknowledgments  . . . . . . . . . . . . . . . . . .  17
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  17
+     12.2.  Informative References . . . . . . . . . . . . . . . . .  17
+   Appendix A.  Acknowledgments  . . . . . . . . . . . . . . . . . .  18
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  18
 
 1.  Introduction
 
@@ -129,11 +129,11 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    still required.
 
    Repair applies at three levels, and this document treats each: the
-   actor whose act breached, whose standing is ceilinged until the
-   record exists; the relationship the breach damaged, which the record
-   names; and the rule under which breaches recur, which is itself in
-   breach and is repaired by an amendment that cites the records that
-   drove it.
+   actor whose act breached, whose standing is ceilinged from the breach
+   and lifted only by acts after the record; the relationship the breach
+   damaged, which the record names; and the rule under which breaches
+   recur, which is itself in breach and is repaired by an amendment that
+   cites the records that drove it.
 
 2.  Requirements Language
 
@@ -148,8 +148,8 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    Standing: The accumulated measure of the agent-environment
    relationship that [KTP-CORE] carries as Base Trust (E_base) and
    evaluates, with the environment's present condition, as the Effective
-   Trust Score.  Standing is the quantity a breach ceilings and
-   reconciliation releases.
+   Trust Score.  Standing is the quantity a breach ceilings;
+   reconciliation opens the way for later acts to lift the ceiling.
 
    Breach: The state an actor enters by its own act against the gate, as
    Section 4.2 (Entry) enumerates.  A Silent Veto is not a breach.
@@ -171,8 +171,9 @@ Internet-Draft                 KTP-REPAIR                  November 2026
 
 
    Re-entry Reduction (Δ): The declared fraction by which an actor's
-   standing at the breach is reduced to set the ceiling at which the
-   actor re-enters.  Section 4.4 (The Cost) specifies it.
+   standing at the breach is reduced to set the ceiling that holds from
+   the breach and at which the actor re-enters.  Section 4.4 (The Cost)
+   specifies it.
 
    Breach Arrival (Z): The weighted count of breaches entering the
    zone's audit chain per aggregation window, whether or not any is
@@ -217,7 +218,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    entered Breach *MUST NOT* have readiness re-established, and *MUST
    NOT* re-enter any tier at or above its tier at the breach, until the
    reconciliation record for that breach is anchored.  The breach
-   attaches to the actor's trajectory: an agent spawned from it after
 
 
 
@@ -226,6 +226,7 @@ Perkins                    Expires 12 May 2027                  [Page 4]
 Internet-Draft                 KTP-REPAIR                  November 2026
 
 
+   attaches to the actor's trajectory: an agent spawned from it after
    the breach carries it, a Sponsorship Bond does not close it, and a
    zone that receives the actor measures the breach as its own exposure
    and never as reconciled.  Where the actor no longer exists, the
@@ -257,14 +258,30 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    attestation withdrawn for cause against the actor, or a finding of
    misattestation, is a breach.  A deployment *MAY* declare further
    entry classes in its published profile; it *MUST* declare them for
-   every actor alike and *MUST NOT* declare them for one.  A Silent Veto
-   is not a breach, and an action the environment could not bear carries
-   no obligation to reconcile.
+   every actor alike and *MUST NOT* declare them for one.  A declared
+   entry class *MUST* name an act of the actor; a profile that names a
+   refusal, or an act of the zone, as an entry class is non-conformant.
+   A Silent Veto is not a breach, and an action the environment could
+   not bear carries no obligation to reconcile.
+
+   An act of the zone is not an entry.  A containment, a suspension, a
+   quarantine or a withdrawal of readiness is the zone's act; the act
+   that prompted it is an entry only where it falls in an entry class.
+   An attestation withdrawn for cause is an entry by the actor's act
+   that gave the cause, not by the withdrawal.
 
    The first entry is an act whole: a release that matches its decision
    fragment by fragment and not as a whole is a breach of the actor.
    The second entry is already priced by [KTP-CORE] Section 5.1 (Base
    Trust (E_base)): a for-cause claim that does not survive scrutiny is
+
+
+
+Perkins                    Expires 12 May 2027                  [Page 5]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    misattestation and debits the claimant.  The first two entries are
    hard entries.  A profile-declared entry is a soft entry unless the
    profile declares it hard.  A breach record is contestable under the
@@ -273,14 +290,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    evaluation, and never revives what was superseded, as [KTP-CORE]
    states for every correction.  A breach record that is wrong is fixed
    while it can still matter, not after.
-
-
-
-
-Perkins                    Expires 12 May 2027                  [Page 5]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
 4.3.  The Record
 
@@ -308,9 +317,10 @@ Internet-Draft                 KTP-REPAIR                  November 2026
 
 4.4.  The Cost
 
-   A breach lowers a ceiling on standing.  At re-entry the actor's base
-   standing *MUST NOT* exceed its standing at the breach reduced by a
-   declared fraction Δ, and the ceiling lifts only by acts recorded
+   A breach lowers a ceiling on standing.  From the anchoring of the
+   breach record, the actor's base standing *MUST NOT* exceed its
+   standing at the breach reduced by a declared fraction Δ; the same
+   bound holds at re-entry, and the ceiling lifts only by acts recorded
    after the reconciliation record, under the ordinary rail.  The
    deployment declares Δ in its published profile for each entry class.
    For a breach entered by the actor's act against a signed decision, or
@@ -320,6 +330,14 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    applied to the one before.  Re-entry restores the eligibility to earn
    standing and restores nothing else: an instrument withdrawn for cause
    stays withdrawn, the tier follows from the standing, and what was
+
+
+
+Perkins                    Expires 12 May 2027                  [Page 6]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    lost is earned again, not returned.
 
    The ceiling is a term of the same kind as the generation ceiling of
@@ -328,15 +346,10 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    is a readout of standing, no separate tier cap is required and none
    is specified; an implementation that caps the tier and leaves the
    standing untouched has applied no cost, because the ordinary rail
-   restores the tier at the next evaluation.
-
-
-
-
-Perkins                    Expires 12 May 2027                  [Page 6]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
+   restores the tier at the next evaluation.  The bar on re-entering a
+   tier at or above the tier at the breach (Section 4.1 (Standing))
+   holds in addition to the ceiling and does not replace it: between the
+   breach and the record, both apply.
 
 4.5.  Required, Not Invoked
 
@@ -367,6 +380,20 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    (Seeking Is an Act) names for a lineage that seeks and does not
    attend.
 
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 12 May 2027                  [Page 7]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    The affected party's answer changes the course and not only the
    record.  The profile *MUST* declare how a residual harm the affected
    party declares unrepaired raises Δ above the floor for that breach; a
@@ -386,14 +413,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    reconciliation records that drove it.  An amendment that cites no
    reconciliation record is not repair, and a recurring pattern that
    amends nothing is not closed.  This specification's own repair runs
-
-
-
-Perkins                    Expires 12 May 2027                  [Page 7]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
-
    under its published decision process, which this document cites and
    does not restate.
 
@@ -423,6 +442,14 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    one.  A bond opened in breach of this rule is void, and the agent it
    would have sponsored has no genesis.
 
+
+
+
+Perkins                    Expires 12 May 2027                  [Page 8]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    This is the only cost a lineage of disposable agents cannot avoid,
    and it is the lineage-summed bound that [KTP-CORE] names as owed
    under its limits.
@@ -442,14 +469,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    computes ambient breach against that.  A profile *MAY* declare a
    repairer interval, the time a repairer is given after bringing a
    hard-entry record to anchor before carrying the next; where it does,
-
-
-
-Perkins                    Expires 12 May 2027                  [Page 8]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
-
    a record brought to anchor by a repairer within the interval still
    reduces the open breach stock and re-establishes what it re-
    establishes, and does not count toward demonstrated capacity.  A zone
@@ -479,6 +498,14 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    roots are breaching, not how loudly one is.  The open breach stock U
    is the weighted count of breaches with no anchored reconciliation
    record.  The stock changes only by arrival and by anchored records:
+
+
+
+Perkins                    Expires 12 May 2027                  [Page 9]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    nothing leaves it by the passage of time, a restart, the expiry of a
    window, a fresh proof, a new sponsor, or the actor's ending, and a
    breach carried into another zone under a federation agreement leaves
@@ -496,15 +523,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    can still fall in a window where ρ is above one, because records
    brought to anchor within a repairer interval reduce it without
    counting toward demonstrated capacity.
-
-
-
-
-
-Perkins                    Expires 12 May 2027                  [Page 9]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
    The breach index is reported to the zone's environmental measurement
    as a source feeding adversarial pressure, in the same way as the
@@ -536,24 +554,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
        change in the window beside it.  The index does not by itself
        veto any action; the capacity check does.
 
-   4.  A zone with no accountable root has a repair capacity of zero and
-       is saturated whenever its open breach stock is above zero.
-
-   5.  A person's acts contribute to arrival and stock as acts.  Ambient
-       breach and the breach index are properties of the zone and *MUST
-       NOT* be reported per person.
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -561,6 +561,13 @@ Perkins                    Expires 12 May 2027                 [Page 10]
 
 Internet-Draft                 KTP-REPAIR                  November 2026
 
+
+   4.  A zone with no accountable root has a repair capacity of zero and
+       is saturated whenever its open breach stock is above zero.
+
+   5.  A person's acts contribute to arrival and stock as acts.  Ambient
+       breach and the breach index are properties of the zone and *MUST
+       NOT* be reported per person.
 
    6.  Breaches reproduce: a breach that draws a breach in answer, a
        rule that keeps producing them, and an adversary adapting to the
@@ -596,15 +603,8 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    one.  Nothing changes but the heat the index feeds.  The zone *MUST
    NOT* alter any rule of this document in this tier.
 
-   Debt growth: utilization above one.  The zone *MAY* activate its
-   declared contingency, and only what it declared: an order of
-   reconciliation by residual harm and by criticality, declared in the
-   profile and never chosen per case; verifiers obtained from a
-   federation peer under a Federation Agreement, each independent of
-   every party by the same test as any verifier; and a tightening of the
-   admission of consequential acts, so that the zone generates fewer
-   breaches while it repairs.  A contingency that is not declared in the
-   profile is not available.
+
+
 
 
 
@@ -617,6 +617,16 @@ Perkins                    Expires 12 May 2027                 [Page 11]
 
 Internet-Draft                 KTP-REPAIR                  November 2026
 
+
+   Debt growth: utilization above one.  The zone *MAY* activate its
+   declared contingency, and only what it declared: an order of
+   reconciliation by residual harm and by criticality, declared in the
+   profile and never chosen per case; verifiers obtained from a
+   federation peer under a Federation Agreement, each independent of
+   every party by the same test as any verifier; and a tightening of the
+   admission of consequential acts, so that the zone generates fewer
+   breaches while it repairs.  A contingency that is not declared in the
+   profile is not available.
 
    Crisis: utilization at or above two, held over the recovery window.
    The zone *MAY* declare a repair emergency under [KTP-EMERGENCY], and
@@ -653,6 +663,17 @@ Internet-Draft                 KTP-REPAIR                  November 2026
 
    *  breach_anchor: the record hash of the breach record it closes.
 
+
+
+
+
+
+
+Perkins                    Expires 12 May 2027                 [Page 12]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    *  parties: the terminator of each party's accountability chain, as
       declared under [KTP-CORE] Section 5.1 (Base Trust (E_base)); for
       the breaching party, the lineage and the sponsor where the actor
@@ -666,13 +687,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
       undeclared is recorded where the affected party declared nothing
       and is carried as unrepairable; an absent value invalidates the
       record.
-
-
-
-Perkins                    Expires 12 May 2027                 [Page 12]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
    *  verifier: the independent party and its declaration of
       independence at the date of the record.
@@ -704,6 +718,18 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    An implementation that claims conformance to this document carries
    the status label [KTP-CONFORMANCE] assigns to that claim.
 
+
+
+
+
+
+
+
+Perkins                    Expires 12 May 2027                 [Page 13]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    Three tests are published as cases that read the governed world
    rather than the decision record, in the public case repository with
    the status label proposed: the interval a human repairer is given
@@ -721,14 +747,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
 
    The threats this document is written against, and where each is
    answered:
-
-
-
-
-Perkins                    Expires 12 May 2027                 [Page 13]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
    *  Identity shedding.  A breached actor spawns or splits and re-
       enters as a fresh agent.  The breach attaches to the trajectory,
@@ -761,6 +779,13 @@ Internet-Draft                 KTP-REPAIR                  November 2026
       voluntary and declining is not a veto; the record stays open to
       them (Section 4.5).
 
+
+
+Perkins                    Expires 12 May 2027                 [Page 14]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    *  Hollow return.  A decline is treated as closure.  The harm is
       carried as declared or as unrepairable, and the record is not
       closed (Section 4.5).
@@ -776,15 +801,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    *  Forged records after a signature break.  A record persists by its
       anchor and is a record only while the anchor verifies under the
       current profile (Section 4.1, [KTP-CRYPTO]).
-
-
-
-
-
-Perkins                    Expires 12 May 2027                 [Page 14]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
    *  The orphan stop.  A breached actor with no way back.  The route is
       published, the obligation to seek it is on the breacher, and the
@@ -812,6 +828,20 @@ Internet-Draft                 KTP-REPAIR                  November 2026
    the affected party, the verifier is independent of it; where its rule
    recurs in breach, it is the breaching party (Sections 4.5, 4.6).
 
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 12 May 2027                 [Page 15]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
 9.  Privacy Considerations
 
    The record names parties by terminator and carries no transcript.
@@ -827,20 +857,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
 10.  IANA Considerations
 
    This document has no IANA actions.
-
-
-
-
-
-
-
-
-
-
-Perkins                    Expires 12 May 2027                 [Page 15]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
 11.  Limits of This Specification
 
@@ -874,6 +890,14 @@ Internet-Draft                 KTP-REPAIR                  November 2026
               Perkins, C., "Kinetic Trust Protocol - Flight Recorder",
               n.d..
 
+
+
+
+Perkins                    Expires 12 May 2027                 [Page 16]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
    [KTP-CONFORMANCE]
               Perkins, C., "Kinetic Trust Protocol - Conformance
               Requirements Levels, Testing, and Certification", n.d..
@@ -890,13 +914,6 @@ Internet-Draft                 KTP-REPAIR                  November 2026
 
    [KTP-GOVERNANCE]
               Perkins, C., "Kinetic Trust Protocol - Governance", n.d..
-
-
-
-Perkins                    Expires 12 May 2027                 [Page 16]
-
-Internet-Draft                 KTP-REPAIR                  November 2026
-
 
    [KTP-HUMAN]
               Perkins, C., "Kinetic Trust Protocol - Human Integration",
@@ -925,6 +942,18 @@ Internet-Draft                 KTP-REPAIR                  November 2026
               and the July results", n.d., <https://kinetic-trust-
               protocol.net/research/ambient-breach>.
 
+
+
+
+
+
+
+
+Perkins                    Expires 12 May 2027                 [Page 17]
+
+Internet-Draft                 KTP-REPAIR                  November 2026
+
+
 Appendix A.  Acknowledgments
 
    The requirement that repair be required rather than invoked, and that
@@ -949,4 +978,31 @@ Author's Address
 
 
 
-Perkins                    Expires 12 May 2027                 [Page 17]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Perkins                    Expires 12 May 2027                 [Page 18]

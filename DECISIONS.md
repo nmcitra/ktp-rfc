@@ -562,3 +562,14 @@ library or a proof verifier claims the component profile it implements and
 MUST NOT claim a deployment level. The first review window was restarted on
 2026-10-31. PR #199 merges in the order the v3.0.0 release proposal states.
 Provenance: proposed by @martherus, who wrote PR #199.
+
+### D-046 · Local and imported person standing join at the larger, never the sum
+Published 2026-11-07 · MAJOR · floor 2026-12-21 · review-by 2027-02-03 · approved 2026-12-27
+Source: issue #216
+Decision: Approved as proposed. A receiving zone keeps the standing a person
+earned there apart from each standing it admitted from another zone. Each
+import is bounded by its agreement before the comparison. The zone uses the
+greatest single one, never a sum, and then applies its own ceilings and
+vetoes. A zone attests only what was earned within it. The text lands in the
+next major release.
+Provenance: proposed by @martherus.

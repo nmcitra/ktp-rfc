@@ -193,7 +193,7 @@ Environmental state is captured through 1,644 measurements organized into seven 
     </div>
     <div class="dimension-card-mini-content">
       <strong>moment_criticality</strong>
-      <span>Temporal decay</span>
+      <span>Criticality of the moment; raises A</span>
     </div>
   </a>
   <a href="../risk-factors/#__tabbed_2_6" class="dimension-card-mini">

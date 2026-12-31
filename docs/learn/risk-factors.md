@@ -59,7 +59,7 @@ The Risk Factors are five weighted inputs and the Soul veto. This page also cove
     </div>
     <div class="dimension-card-mini-content">
       <strong>trust_trend</strong>
-      <span>Velocity of trust change</span>
+      <span>Speed and direction of data flow</span>
     </div>
   </a>
   <a href="#__tabbed_2_3" class="dimension-card-mini">
@@ -86,7 +86,7 @@ The Risk Factors are five weighted inputs and the Soul veto. This page also cove
     </div>
     <div class="dimension-card-mini-content">
       <strong>moment_criticality</strong>
-      <span>Temporal context and decay</span>
+      <span>Criticality of the moment; raises A</span>
     </div>
   </a>
   <a href="#__tabbed_2_6" class="dimension-card-mini">
@@ -326,7 +326,6 @@ Every signal entering the system falls into one of four categories. Each categor
       <div class="signal-tensor-group">
         <span class="signal-tensor-label">Primary</span>
         <a href="#__tabbed_2_1" class="dimension-tag">evidence_density</a>
-        <a href="#__tabbed_2_5" class="dimension-tag">moment_criticality</a>
       </div>
       <div class="signal-tensor-group">
         <span class="signal-tensor-label">Secondary</span>
@@ -916,7 +915,6 @@ Every signal entering the system is classified by three fundamental questions ab
     <div class="arq-card-feeds">
       <span class="arq-card-feeds-label">Projects into</span>
       <span class="arq-feed-tag">evidence_density</span>
-      <span class="arq-feed-tag">moment_criticality</span>
     </div>
   </div>
   <div class="arq-card">
@@ -978,7 +976,7 @@ Each ARQ classification feeds specific Risk Factor inputs. The mapping is not 1:
     <tbody>
       <tr>
         <td>Availability</td>
-        <td><span class="dimension-tag">evidence_density</span> <span class="dimension-tag">moment_criticality</span></td>
+        <td><span class="dimension-tag">evidence_density</span></td>
         <td>trust_trend</td>
         <td>Latency, packet loss, reachability, handshake success</td>
       </tr>
@@ -1066,34 +1064,34 @@ Each dimension has a distinct signal signature and behavioral effect. Click any 
       </div>
       <div class="dimension-hero-content">
         <strong>trust_trend</strong>
-        <em>The velocity of trust change</em>
+        <em>How fast the system is moving</em>
       </div>
     </div>
 
     ### How It Works
 
-    trust_trend captures the **rate and direction of change** in an agent's trust posture. It's not about where you are—it's about where you're heading and how fast.
+    trust_trend measures the **speed and direction of data flow**: how fast the system is moving. A low reading means an idle system with room to spare. A high reading means a busy one, close to saturation.
 
-    Positive momentum (improving trust trajectory) can accelerate permission grants. Negative momentum (declining trust) triggers early intervention before thresholds are crossed. The system watches the derivative, not just the value.
+    A fast system is harder to turn. Sudden stops and sharp changes of direction carry more risk, so a higher trust_trend raises R and lowers the trust available for every action.
 
     <div class="dimension-signals" markdown>
 
     | Signal Source | Example Signals | Influence |
     |---------------|-----------------|-----------|
-    | Trust Deltas | Score changes per window, trend direction | Primary |
-    | Volatility | Swing magnitude, oscillation frequency | Primary |
-    | Step Changes | Sudden jumps, threshold crossings | Secondary |
+    | Flow | Transactions per second, packet velocity, throughput | Primary |
+    | Saturation | Share of link bandwidth in use | Primary |
+    | Queues | Pending messages | Secondary |
 
     </div>
 
     !!! tip "Behavioral Pattern"
-        **Direction matters more than position.** An agent at E=60 with positive momentum may be granted more than one at E=75 with negative momentum. The system anticipates where you'll be, not just where you are.
+        **The score sets the limit.** An agent at E=75 has a higher limit than one at E=60, even while its score is falling. How the score itself is moving is a separate measure, [Trust Velocity](core-concepts.md#trust-velocity). A falling score may bring an early warning or an early denial. A rising score grants nothing early.
 
     !!! warning "Failure Mode"
-        **Oscillation whiplash.** Rapidly swinging between states—even if averaging to a good score—signals instability. The tensor penalizes agents that can't hold a steady course.
+        **Turning too fast.** A saturated system that stops or changes direction suddenly is where small mistakes spread. Course corrections cost the most exactly when the system is busiest.
 
     <div class="dimension-interacts" markdown>
-    **Interacts with:** [evidence_density](#__tabbed_2_1) (momentum × mass = force), [update_resistance](#__tabbed_2_3) (high inertia dampens momentum swings), [moment_criticality](#__tabbed_2_5) (recent momentum weighted higher)
+    **Interacts with:** [evidence_density](#__tabbed_2_1) (momentum × mass = force), [update_resistance](#__tabbed_2_3) (a change is harder to absorb when the system is already moving fast)
     </div>
 
     <div class="dimension-links" markdown>
@@ -1216,34 +1214,34 @@ Each dimension has a distinct signal signature and behavioral effect. Click any 
       </div>
       <div class="dimension-hero-content">
         <strong>moment_criticality</strong>
-        <em>Temporal context and signal decay</em>
+        <em>Where the act falls in time</em>
       </div>
     </div>
 
     ### How It Works
 
-    moment_criticality captures **temporal context, signal freshness, and decay functions**. Not all history is equal—recent signals carry more weight than stale ones, and the scoring layer applies exponential decay to age out old data.
+    moment_criticality measures **how critical this moment is**: where the proposed act falls relative to an event. A failure at kickoff costs more than the same failure at 3:00 AM.
 
-    moment_criticality also encodes session context. Long-lived sessions shift baselines differently than ephemeral requests. The tensor understands that an agent's behavior at hour 1 of a session may differ from hour 8—and accounts for it.
+    It is not a Risk Factor and does not enter R. It belongs to the act, so it sits on the A side of A ≤ E. A deployment that uses it declares it as a demand input, and it can only raise A.
 
     <div class="dimension-signals" markdown>
 
     | Signal Source | Example Signals | Influence |
     |---------------|-----------------|-----------|
-    | Freshness | Signal age, last-seen timestamps | Primary |
-    | Session | Session duration, activity windows | Primary |
-    | History | Historical baselines, trend windows | Secondary |
+    | Events | Event schedules, mission timers | Raises A |
+    | Maintenance | Maintenance windows | Raises A |
+    | Calendar | Business hours | Raises A |
 
     </div>
 
     !!! tip "Behavioral Pattern"
-        **Recency dominates.** A clean last hour matters more than a clean last month. The tensor implements exponential decay—old signals fade, giving agents the ability to recover from past mistakes.
+        **Same act, different moment.** Restarting a server at 3:00 AM and restarting it during the event are the same act with different demands. The second needs more trust.
 
     !!! warning "Failure Mode"
-        **Stale signal poisoning.** If the Risk Factors rely on outdated data, it may grant trust based on conditions that no longer exist. moment_criticality decay prevents this, but gaps in telemetry can still mislead.
+        **An undeclared schedule.** A deployment that never declares its critical moments treats them like any other hour. The input helps only where the schedule is declared.
 
     <div class="dimension-interacts" markdown>
-    **Interacts with:** [trust_trend](#__tabbed_2_2) (recent momentum weighted higher), [evidence_density](#__tabbed_2_1) (old mass decays without fresh signals), [attestation_coverage](#__tabbed_2_6) (observation freshness affects confidence)
+    **Acts on:** A, the risk of the action. It does not combine with the Risk Factors.
     </div>
 
     <div class="dimension-links" markdown>
@@ -1293,7 +1291,7 @@ Each dimension has a distinct signal signature and behavioral effect. Click any 
         **Blind spot exploitation.** Attackers may target gaps in observation coverage. The tensor flags low-visibility zones and may require additional attestation before granting high-privilege actions.
 
     <div class="dimension-interacts" markdown>
-    **Interacts with:** [adversarial_pressure](#__tabbed_2_4) (observed heat weighted higher), [moment_criticality](#__tabbed_2_5) (stale attestations decay), [soul](#__tabbed_2_7) (Soul constraints require explicit observer confirmation)
+    **Interacts with:** [adversarial_pressure](#__tabbed_2_4) (observed heat weighted higher), [soul](#__tabbed_2_7) (Soul constraints require explicit observer confirmation)
     </div>
 
     <div class="dimension-links" markdown>

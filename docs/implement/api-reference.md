@@ -532,7 +532,7 @@ openapi-generator-cli generate \
   -o ./ktp-client-ts
 ```
 
-Or use our official SDKs from [SDKs & Libraries](sdks-and-libraries.md).
+Official SDKs are planned and not yet available. See [SDKs & Libraries](sdks-and-libraries.md) for status.
 
 ---
 

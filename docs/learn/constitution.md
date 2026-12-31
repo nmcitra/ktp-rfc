@@ -351,11 +351,17 @@ The model rejects global directories and passports. It replaces them with lineag
     - Cannot exceed sponsor's Trust Score
     - Actions count toward sponsor's reputation
 
-    **Autonomous Phase**
+    **Independent Phase**
 
-    - Accumulated Proof of Resilience
-    - Cryptographically signed evidence of success under stress
+    - Operates independently within constraints
+    - Building its own Proof of Resilience
+    - Trust Score based on its own trajectory
+
+    **Guarantor Phase**
+
     - Full autonomous operation
+    - Extensive Proof of Resilience
+    - May sponsor new agents, and is liable for them
 
 === "Proof"
     !!! success "Trust is Earned Through Survival"

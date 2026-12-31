@@ -213,7 +213,7 @@ What drives Risk Deflation up:
 
 - Open vulnerabilities or failed controls (patch gaps, weak TLS, bad secrets)
 - Adversarial signals (DDoS indicators, anomaly spikes, tampering)
-- Contextual pressure (regulated data, high-stakes phase, critical audience)
+- Gaps in observation (missing attestations, thin telemetry)
 
 !!! example "Risk Deflation in Action"
     **Clean environment:** An agent scores 90 on base performance. With no risk factors (R = 0), its effective trust stays at 90.

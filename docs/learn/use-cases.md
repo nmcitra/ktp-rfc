@@ -241,12 +241,12 @@ Each model maintains a Trajectory Chain(1) recording its full history:
 New institutions joining the network operate as Sponsored agents, with limited contribution rights until they demonstrate reliability:(1)
 { .annotate }
 
-1. :material-star-four-points-circle: Lineage phases (Sponsored, Independent, Guarantor) determine agent capabilities. See [KTP-IDENTITY](../rfcs/ktp-identity.md) Section 8.
+1. :material-star-four-points-circle: An agent's generation sets its lineage phase and caps its E_base. What it may do at any moment follows from E_trust. The contribution rights below are this network's own policy. See [KTP-IDENTITY](../rfcs/ktp-identity.md) Section 8.
 
 | Lineage Phase | Contribution Rights |
 |---------------|---------------------|
-| Sponsored (Gen 1-3) | Read-only, sandbox training |
-| Independent (Gen 4-6) | Contribute with review |
+| Sponsored (Gen 0-2) | Read-only, sandbox training |
+| Independent (Gen 3-6) | Contribute with review |
 | Guarantor (Gen 7+) | Full contribution rights |
 
 ### Relevant Specifications
@@ -261,14 +261,17 @@ New institutions joining the network operate as Sponsored agents, with limited c
 
 ### Pattern 1: Gradual Trust Building
 
-New agents start with minimal trust and earn autonomy through demonstrated reliability:
+New agents start with minimal trust and earn autonomy through demonstrated reliability. Each generation caps E_base, and each step takes a minimum time:
 
 ```
-Week 1:  E_base = 0.15 (Sponsored, read-only)
-Week 4:  E_base = 0.30 (Low-risk actions)
-Week 12: E_base = 0.55 (Moderate autonomy)
-Week 24: E_base = 0.75 (High autonomy)
+Day 0:    Generation 0, E_base at most 25 (Sponsored)
+Day 90:   Generation 1, E_base at most 35 (Sponsored)
+Day 180:  Generation 2, E_base at most 45 (Sponsored)
+Day 545:  Generation 3, E_base at most 55 (Independent)
+Day 1085: Generation 6, E_base at most 85 (Independent)
 ```
+
+These are the earliest possible days. The cap is a limit, and the score below it still has to be earned.
 
 ### Pattern 2: Environmental Adaptation
 
